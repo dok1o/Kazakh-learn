@@ -17,6 +17,8 @@ const nextConfig: NextConfig = {
   output: "export",
   trailingSlash: true,
   images: { unoptimized: true },
+  // exposed to the client so recorded-audio URLs (public/audio/…) work under the sub-path
+  env: { NEXT_PUBLIC_BASE_PATH: basePath },
   ...(basePath ? { basePath } : {}),
 };
 export default nextConfig;

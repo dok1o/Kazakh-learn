@@ -1,13 +1,52 @@
 /* Audio, validation, SRS — small, honest, testable modules. */
 "use client";
 
-/** Speak Kazakh text via Web Speech API. Prefers a kk-KZ voice,
- *  falls back to a Cyrillic-capable voice. Returns false when
- *  no speech synthesis is available (UI shows an honest notice). */
+import { recordingsFor } from "./wordAudio";
+
+/* ---------- recorded audio (native speaker) ---------- */
+let currentAudio: HTMLAudioElement | null = null;
+let playToken = 0;
+
+function stopAllAudio() {
+  playToken++;
+  if (currentAudio) {
+    currentAudio.pause();
+    currentAudio = null;
+  }
+  if (typeof window !== "undefined" && "speechSynthesis" in window) window.speechSynthesis.cancel();
+}
+
+function playRecordings(urls: string[], rate: number) {
+  const token = playToken;
+  const playAt = (i: number) => {
+    if (token !== playToken || i >= urls.length) return;
+    const a = new Audio(urls[i]);
+    // slow-mode (rate < 1) slows the recording a little, keeping pitch
+    a.playbackRate = rate < 0.8 ? 0.75 : 1;
+    a.preservesPitch = true;
+    a.onended = () => { if (token === playToken) setTimeout(() => playAt(i + 1), 250); };
+    currentAudio = a;
+    a.play().catch(() => { /* autoplay blocked: user can tap again */ });
+  };
+  playAt(0);
+}
+
+/** Speak Kazakh text. Words with a native-speaker recording
+ *  (src/lib/wordAudio.ts) are played from that recording; anything else
+ *  goes to the Web Speech API, preferring a kk-KZ voice and falling back
+ *  to a Cyrillic-capable voice. Returns false when nothing can play
+ *  (UI shows an honest notice). */
 export function speak(text: string, opts?: { rate?: number; lang?: string }): boolean {
-  if (typeof window === "undefined" || !("speechSynthesis" in window)) return false;
+  if (typeof window === "undefined") return false;
+  const recordings = typeof Audio !== "undefined" ? recordingsFor(text) : null;
+  if (recordings) {
+    stopAllAudio();
+    playRecordings(recordings, opts?.rate ?? 1);
+    return true;
+  }
+  if (!("speechSynthesis" in window)) return false;
   try {
-    window.speechSynthesis.cancel();
+    stopAllAudio();
     const u = new SpeechSynthesisUtterance(text);
     const voices = window.speechSynthesis.getVoices();
     const lang = opts?.lang ?? "kk-KZ";
@@ -26,8 +65,11 @@ export function speak(text: string, opts?: { rate?: number; lang?: string }): bo
   }
 }
 
-export function speechAvailable(): boolean {
-  return typeof window !== "undefined" && "speechSynthesis" in window;
+/** True if `text` can be played: a recording exists or speech synthesis is available. */
+export function speechAvailable(text?: string): boolean {
+  if (typeof window === "undefined") return false;
+  if (text && typeof Audio !== "undefined" && recordingsFor(text)) return true;
+  return "speechSynthesis" in window;
 }
 
 /** Answer validation: Unicode-normalised, case-insensitive,
