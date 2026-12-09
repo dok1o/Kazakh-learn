@@ -86,7 +86,7 @@ export function AudioButton({ text, size = "md", variant = "sky", label }: {
   useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
   const play = (e?: React.MouseEvent) => {
     e?.stopPropagation();
-    if (!speechAvailable()) { setUnavailable(true); return; }
+    if (!speechAvailable(text)) { setUnavailable(true); return; }
     const ok = speak(text);
     if (!ok) { setUnavailable(true); return; }
     setPlaying(true);

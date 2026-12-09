@@ -55,7 +55,7 @@ See `.env.example` and `supabase/schema.sql` for the planned cloud phase.
 | Pronunciation lab | The 9 special letters (Ә Ғ Қ Ң Ө Ұ Ү Һ І) with articulation hints + listening-contrast quiz (Қ/К, Ө/О, Ү/Ұ, Ң/Н) |
 | Stories | 3 interactive dialogues with in-story replies and comprehension checks |
 | Progress | XP, gentle streak, weekly activity, achievements tied to real milestones. Hearts are informational and never block learning |
-| Audio | Real speech via Web Speech API (kk-KZ voice preferred, Cyrillic voice fallback, honest unavailable state). No silent buttons, no fake pronunciation scores |
+| Audio | 76 core words play native-speaker recordings (`public/audio/words/*.mp3`, mapped in `src/lib/wordAudio.ts`; matched case- and punctuation-insensitively, word pairs like «қала → қалалар» play both clips). Everything else uses the Web Speech API (kk-KZ voice preferred, Cyrillic voice fallback, honest unavailable state). No silent buttons, no fake pronunciation scores |
 
 ## Architecture
 
@@ -90,7 +90,7 @@ as an official standard.
 
 ## Roadmap (next most valuable)
 
-1. Professional native-speaker audio recordings behind the existing audio interface.
+1. Native-speaker recordings for the remaining words and example sentences (add the mp3 + one line in `src/lib/wordAudio.ts`).
 2. Supabase Auth + sync (schema included) with guest-progress migration.
 3. FSRS upgrade for the scheduler; lesson analytics for content difficulty.
 4. Chapters 4–8, placement assessment, speaking practice with a real ASR provider.
