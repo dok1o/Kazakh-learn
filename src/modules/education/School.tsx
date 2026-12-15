@@ -1,5 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
+import Curriculum from "./Curriculum";
+import Classroom from "./Classroom";
 import {
   initialPlan,
   schoolPlanSchema,
@@ -43,9 +45,11 @@ export default function School() {
       <h1 className="editorial-title mt-4">{p(state.locale, "education")}</h1>
       <p className="notice mt-7">
         {ru
-          ? "Личный учебный план, не официальная школьная программа. Проверенный каталог учебников ещё не подключён. Укажите тему вручную с преподавателем. Выбор класса сохраняет предпочтения, но не означает наличие готового курса для этого класса."
-          : "A personal study planner, not an official school curriculum. No verified textbook catalogue is connected. Enter a topic with your teacher. Selecting a grade saves your preference; it does not imply a complete grade-specific course."}
+          ? "Личный учебный план, не официальная школьная программа. Ниже доступен частичный каталог метаданных и пилот 11 класса. Укажите тему вручную с преподавателем. Выбор класса сохраняет предпочтения, но не означает наличие готового курса для этого класса."
+          : "A personal study planner, not an official school curriculum. A partial metadata catalogue and grade 11 pilot are available below. Enter a topic with your teacher. Selecting a grade saves your preference; it does not imply a complete grade-specific course."}
       </p>
+      <Curriculum />
+      <Classroom />
       <form
         className="grid sm:grid-cols-2 gap-5 mt-8"
         onSubmit={(e) => {

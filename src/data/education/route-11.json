@@ -1,0 +1,159 @@
+{
+  "id": "399-annex84-11-nonkk",
+  "grade": 11,
+  "medium": "non-kk",
+  "subject": "Қазақ тілі мен әдебиеті",
+  "track": "both",
+  "sourceUrl": "https://old.adilet.zan.kz/rus/docs/V2200029767#z34826",
+  "textbookIds": [
+    "216-ru-11-2020-7",
+    "216-ru-11-2020-8",
+    "216-ru-11-2020-9"
+  ],
+  "note": "Kazakh display titles and author spelling are editorial renderings awaiting native review; Russian source titles are preserved. This is a program route, NOT a verified textbook table of contents.",
+  "units": [
+    {
+      "id": "g11-u01",
+      "quarter": 1,
+      "title": "Қазіргі қоғамдағы әлеуметтік теңсіздік",
+      "sourceTitle": "Социальное неравенство в современном обществе",
+      "literatureReference": "Ерболат Әбікенұлы — «Пәтер іздеп жүр едік»",
+      "sourceUrl": "https://old.adilet.zan.kz/rus/docs/V2200029767#z34826",
+      "status": "structured",
+      "materials": "pending",
+      "teacherVerified": false
+    },
+    {
+      "id": "g11-u02",
+      "quarter": 1,
+      "title": "Экология. Мұнай және атом өнеркәсібі",
+      "sourceTitle": "Экология. Нефть и атомная индустрия",
+      "literatureReference": "Гаухар Сейтжан — «Қара алтыны халқымның»",
+      "sourceUrl": "https://old.adilet.zan.kz/rus/docs/V2200029767#z34826",
+      "status": "structured",
+      "materials": "pending",
+      "teacherVerified": false
+    },
+    {
+      "id": "g11-u03",
+      "quarter": 1,
+      "title": "Тіл. Өнер. Әдебиет",
+      "sourceTitle": "Язык. Искусство. Литература",
+      "literatureReference": "Ілияс Жансүгіров — «Күй»",
+      "sourceUrl": "https://old.adilet.zan.kz/rus/docs/V2200029767#z34826",
+      "status": "structured",
+      "materials": "pending",
+      "teacherVerified": false
+    },
+    {
+      "id": "g11-u04",
+      "quarter": 2,
+      "title": "Қоғамдағы жұмыссыздық мәселесі",
+      "sourceTitle": "Проблема безработицы в обществе",
+      "literatureReference": "Ыбырай Алтынсарин — «Атымтай жомарт»",
+      "sourceUrl": "https://old.adilet.zan.kz/rus/docs/V2200029767#z34826",
+      "status": "structured",
+      "materials": "pending",
+      "teacherVerified": false
+    },
+    {
+      "id": "g11-u05",
+      "quarter": 2,
+      "title": "Тәуелсіз елдің өткені мен келешегі",
+      "sourceTitle": "Прошлое и будущее независимой страны",
+      "literatureReference": "Дүкенбай Досжан — «Төрт патшаны көрген кейуана»",
+      "sourceUrl": "https://old.adilet.zan.kz/rus/docs/V2200029767#z34826",
+      "status": "structured",
+      "materials": "pending",
+      "teacherVerified": false
+    },
+    {
+      "id": "g11-u06",
+      "quarter": 2,
+      "title": "Ұлттық театр — өнер ордасы",
+      "sourceTitle": "Национальный театр - храм искусства",
+      "literatureReference": "Сәбит Оразбай — «Өмірдің өзі театр»",
+      "sourceUrl": "https://old.adilet.zan.kz/rus/docs/V2200029767#z34826",
+      "status": "structured",
+      "materials": "pending",
+      "teacherVerified": false
+    },
+    {
+      "id": "g11-u07",
+      "quarter": 3,
+      "title": "Туризм: экотуризм",
+      "sourceTitle": "Туризм: экотуризм",
+      "literatureReference": "Сәкен Сейфуллин — «Көкшетау»; Ілияс Жансүгіров — «Жетісу суреттері»",
+      "sourceUrl": "https://old.adilet.zan.kz/rus/docs/V2200029767#z34826",
+      "status": "structured",
+      "materials": "pending",
+      "teacherVerified": false
+    },
+    {
+      "id": "g11-u08",
+      "quarter": 3,
+      "title": "Әлемдегі ерлер мен әйелдердің құқықтары мен теңдігі",
+      "sourceTitle": "Права и равенство мужчин и женщин в мире",
+      "literatureReference": "Мұхтар Әуезов — «Абай жолы», 1–2 кітап",
+      "sourceUrl": "https://old.adilet.zan.kz/rus/docs/V2200029767#z34826",
+      "status": "structured",
+      "materials": "pending",
+      "teacherVerified": false
+    },
+    {
+      "id": "g11-u09",
+      "quarter": 3,
+      "title": "Жастар мәселесі",
+      "sourceTitle": "Тревоги молодежной проблемы",
+      "literatureReference": "Мұхтар Әуезов — «Абай жолы», 3–4 кітап",
+      "sourceUrl": "https://old.adilet.zan.kz/rus/docs/V2200029767#z34826",
+      "status": "structured",
+      "materials": "pending",
+      "teacherVerified": false
+    },
+    {
+      "id": "g11-u10",
+      "quarter": 3,
+      "title": "Жаһандық мәселелер: көші-қон саясаты",
+      "sourceTitle": "Глобальные проблемы: миграционная политика",
+      "literatureReference": "Қабдеш Жұмаділов — «Қаздар қайтып барады»",
+      "sourceUrl": "https://old.adilet.zan.kz/rus/docs/V2200029767#z34826",
+      "status": "structured",
+      "materials": "pending",
+      "teacherVerified": false
+    },
+    {
+      "id": "g11-u11",
+      "quarter": 4,
+      "title": "Толеранттылық — ел бірлігі",
+      "sourceTitle": "Толерантность – единство народа",
+      "literatureReference": "Сайын Мұратбеков — «Телі өскен ұл»",
+      "sourceUrl": "https://old.adilet.zan.kz/rus/docs/V2200029767#z34826",
+      "status": "structured",
+      "materials": "pending",
+      "teacherVerified": false
+    },
+    {
+      "id": "g11-u12",
+      "quarter": 4,
+      "title": "Ұлт мұраты — ұлттық қауіпсіздік",
+      "sourceTitle": "Цель нации – национальная безопасность",
+      "literatureReference": "Несіпбек Айтұлы — «Бәйтерек»",
+      "sourceUrl": "https://old.adilet.zan.kz/rus/docs/V2200029767#z34826",
+      "status": "structured",
+      "materials": "pending",
+      "teacherVerified": false
+    },
+    {
+      "id": "g11-u13",
+      "quarter": 4,
+      "title": "Бос уақыт — қоғам дамуының көрсеткіші",
+      "sourceTitle": "Свободное время – показатель развития общества",
+      "literatureReference": "Мұқағали Мақатаев — «Сағатым қайда, сағатым?»",
+      "sourceUrl": "https://old.adilet.zan.kz/rus/docs/V2200029767#z34826",
+      "status": "structured",
+      "materials": "pending",
+      "teacherVerified": false
+    }
+  ]
+}

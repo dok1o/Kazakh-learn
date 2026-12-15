@@ -167,3 +167,55 @@ test("lesson automated accessibility", async ({ page }) => {
     .analyze();
   expect(results.violations).toEqual([]);
 });
+test("source-linked grade 11 route opens original lesson with honest review status", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.locator(".direction").nth(1).getByRole("button").click();
+  await expect(
+    page.getByRole("heading", {
+      name: "Grade 11 · Kazakh language and literature",
+    }),
+  ).toBeVisible();
+  await page
+    .getByRole("button", { name: "Жетісуға жауапты саяхат · original lesson" })
+    .click();
+  await expect(
+    page.getByText("Awaiting teacher review. No official grade.", {
+      exact: false,
+    }),
+  ).toBeVisible();
+  await expect(
+    page.getByText("Сынып Жетісуға саяхат жоспарын талқылады.", {
+      exact: false,
+    }),
+  ).toBeVisible();
+  await expect(
+    page.getByText("Есімше: табиғатты қорғайтын саяхатшы;", { exact: false }),
+  ).toBeVisible();
+});
+
+for (const width of widths) {
+  test(`grade 11 pilot remains readable at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/");
+    await page.locator(".direction").nth(1).getByRole("button").click();
+    await page
+      .getByRole("button", {
+        name: "Жетісуға жауапты саяхат · original lesson",
+      })
+      .click();
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= window.innerWidth,
+      ),
+    ).toBe(true);
+    const inputs = page.locator("input,textarea,select");
+    for (let i = 0; i < (await inputs.count()); i++)
+      expect(
+        await inputs
+          .nth(i)
+          .evaluate((el) => parseFloat(getComputedStyle(el).fontSize)),
+      ).toBeGreaterThanOrEqual(16);
+  });
+}

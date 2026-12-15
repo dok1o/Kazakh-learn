@@ -40,6 +40,7 @@ export default function Live({ draft }: { draft?: LessonDraft }) {
   const { state } = useStore();
   const ru = state.locale !== "en";
   const [roomId, setRoomId] = useState("");
+  const [presentation, setPresentation] = useState(false);
   const [room, setRoom] = useState<Room | null>(null);
   const [code, setCode] = useState("");
   const [answer, setAnswer] = useState("");
@@ -68,21 +69,60 @@ export default function Live({ draft }: { draft?: LessonDraft }) {
       setMessage("Invalid room response");
       return;
     }
-    setRoom(parsed.data);
+    setRoom((previous) =>
+      previous?.id === parsed.data.id &&
+      previous.revision > parsed.data.revision
+        ? previous
+        : parsed.data,
+    );
     setMessage("");
   }, [roomId]);
   useEffect(() => {
-    if (!roomId) return;
+    if (!roomId || !supabase) return;
+    const client = supabase;
     let cancelled = false;
-    let timeout: ReturnType<typeof setTimeout>;
-    const tick = async () => {
-      await refresh();
-      if (!cancelled) timeout = setTimeout(tick, 2500);
+    let connected = false;
+    let inflight = false;
+    let pending = false;
+    // Coalesce bursts; never accept broadcast payloads as state.
+    const reconcile = async () => {
+      if (cancelled) return;
+      if (inflight) {
+        pending = true;
+        return;
+      }
+      inflight = true;
+      do {
+        pending = false;
+        await refresh();
+      } while (pending && !cancelled);
+      inflight = false;
     };
-    tick();
+    const channel = client
+      .channel(`room:${roomId}`, { config: { private: true } })
+      .on("broadcast", { event: "invalidate" }, () => {
+        void reconcile();
+      })
+      .subscribe((status) => {
+        connected = status === "SUBSCRIBED";
+        if (connected) void reconcile(); // recover events missed during reconnect
+      });
+    void reconcile();
+    // Slow bounded recovery only, primary transport is private Realtime.
+    const fallback = setInterval(() => {
+      if (!connected) void reconcile();
+    }, 30000);
+    const recover = () => {
+      if (document.visibilityState === "visible") void reconcile();
+    };
+    document.addEventListener("visibilitychange", recover);
+    window.addEventListener("online", recover);
     return () => {
       cancelled = true;
-      clearTimeout(timeout);
+      clearInterval(fallback);
+      document.removeEventListener("visibilitychange", recover);
+      window.removeEventListener("online", recover);
+      void client.removeChannel(channel);
     };
   }, [roomId, refresh]);
   useEffect(() => {
@@ -129,6 +169,52 @@ export default function Live({ draft }: { draft?: LessonDraft }) {
       if (error) throw error;
       await refresh();
     });
+  if (presentation && room)
+    return (
+      <section
+        ref={root}
+        className="bg-paper text-ink min-h-[80dvh] p-6 sm:p-12 flex flex-col justify-center"
+        style={{ aspectRatio: "16 / 9" }}
+      >
+        <p className="eyebrow">
+          TIL · {Math.min(room.stage + 1, room.total)} / {room.total}
+        </p>
+        <h2 className="text-3xl sm:text-5xl font-semibold mt-5">
+          {room.title}
+        </h2>
+        {room.state === "Lobby" && (
+          <p className="text-2xl mt-6">
+            {ru ? "Ожидаем начала занятия" : "Waiting for the lesson"}
+          </p>
+        )}
+        {room.task && (
+          <article className="mt-8">
+            <h3 className="text-2xl sm:text-4xl">{room.task.title}</h3>
+            <p
+              className="text-xl sm:text-3xl whitespace-pre-wrap leading-relaxed mt-6"
+              lang="kk"
+            >
+              {room.task.text}
+            </p>
+          </article>
+        )}
+        {room.explanation && (
+          <p className="text-xl mt-6 whitespace-pre-wrap">{room.explanation}</p>
+        )}
+        <p className="mt-6 text-lg">
+          {ru ? "Участников" : "Participants"}: {room.participants}
+        </p>
+        <button
+          className="underline mt-8 self-start text-base"
+          onClick={() => {
+            setPresentation(false);
+            if (document.fullscreenElement) void document.exitFullscreen();
+          }}
+        >
+          {ru ? "Выйти из презентации" : "Exit presentation"}
+        </button>
+      </section>
+    );
   if (!supabase)
     return (
       <section className="mt-8 notice">
@@ -153,8 +239,8 @@ export default function Live({ draft }: { draft?: LessonDraft }) {
       </h2>
       <p className="text-sm text-ink2 mt-3">
         {ru
-          ? "Вход обязателен. Синхронизация через серверный опрос каждые 2,5 секунды; это не WebSocket Realtime. Вернитесь после обрыва сети — текущее задание восстановится. Код действует 4 часа."
-          : "Sign-in required. Server polling every 2.5 seconds, not WebSocket Realtime. Reconnect after a network interruption to recover the current task. Codes expire after 4 hours."}
+          ? "Вход обязателен. Защищённые уведомления Realtime; состояние повторно читается из БД. При отсутствии соединения — резервный опрос раз в 30 секунд. Вернитесь после обрыва сети — текущее задание восстановится. Код действует 4 часа."
+          : "Sign-in required. Private Realtime invalidations; authoritative state is read from the database. A 30-second fallback runs only while disconnected. Reconnect after a network interruption to recover the current task. Codes expire after 4 hours."}
       </p>
       {!room && (
         <div className="grid gap-4 mt-6">
@@ -230,11 +316,10 @@ export default function Live({ draft }: { draft?: LessonDraft }) {
             </div>
             <button
               className="underline"
-              onClick={() =>
-                root.current
-                  ?.requestFullscreen()
-                  .catch(() => setMessage("Fullscreen unavailable"))
-              }
+              onClick={() => {
+                setPresentation(true);
+                root.current?.requestFullscreen().catch(() => {});
+              }}
             >
               {ru ? "Режим доски" : "Presentation mode"}
             </button>

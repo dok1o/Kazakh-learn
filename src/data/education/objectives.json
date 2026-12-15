@@ -1,0 +1,202 @@
+[
+  {
+    "id": "11.1.1.1",
+    "grade": 11,
+    "subject": "Қазақ тілі мен әдебиеті",
+    "medium": "non-kk",
+    "track": "both",
+    "skill": "listening",
+    "sourceText": "уметь прогнозировать по отрывкам текстов, извлекая необходимую информацию из текста",
+    "sourceLanguage": "ru",
+    "sourceUrl": "https://old.adilet.zan.kz/rus/docs/V2200029767#z34826",
+    "locator": "Приложение 84, §2, пункт 17",
+    "status": "structured",
+    "difficulty": "teacher-to-confirm",
+    "exerciseTypes": [
+      "short-response",
+      "discussion",
+      "revision"
+    ],
+    "rubric": [
+      "Мазмұн мен дәлел",
+      "Құрылым",
+      "Тілдік норма"
+    ],
+    "lastChecked": "2026-10-20"
+  },
+  {
+    "id": "11.1.2.1",
+    "grade": 11,
+    "subject": "Қазақ тілі мен әдебиеті",
+    "medium": "non-kk",
+    "track": "both",
+    "skill": "listening",
+    "sourceText": "слушая текст, уметь записывать (конспектировать) основные идеи (информацию), и систематизировать информацию",
+    "sourceLanguage": "ru",
+    "sourceUrl": "https://old.adilet.zan.kz/rus/docs/V2200029767#z34826",
+    "locator": "Приложение 84, §2, пункт 17",
+    "status": "structured",
+    "difficulty": "teacher-to-confirm",
+    "exerciseTypes": [
+      "short-response",
+      "discussion",
+      "revision"
+    ],
+    "rubric": [
+      "Мазмұн мен дәлел",
+      "Құрылым",
+      "Тілдік норма"
+    ],
+    "lastChecked": "2026-10-20"
+  },
+  {
+    "id": "11.2.5.1",
+    "grade": 11,
+    "subject": "Қазақ тілі мен әдебиеті",
+    "medium": "non-kk",
+    "track": "both",
+    "skill": "speaking",
+    "sourceText": "уверенно и бегло говорить с использованием языковых (вербальных) и невербальных элементов, занимающих важное место в публичных выступлениях",
+    "sourceLanguage": "ru",
+    "sourceUrl": "https://old.adilet.zan.kz/rus/docs/V2200029767#z34826",
+    "locator": "Приложение 84, §2, пункт 17",
+    "status": "structured",
+    "difficulty": "teacher-to-confirm",
+    "exerciseTypes": [
+      "short-response",
+      "discussion",
+      "revision"
+    ],
+    "rubric": [
+      "Мазмұн мен дәлел",
+      "Құрылым",
+      "Тілдік норма"
+    ],
+    "lastChecked": "2026-10-20"
+  },
+  {
+    "id": "11.3.1.1",
+    "grade": 11,
+    "subject": "Қазақ тілі мен әдебиеті",
+    "medium": "non-kk",
+    "track": "both",
+    "skill": "reading",
+    "sourceText": "определить детальной информации из текста, факта и точки зрения, второстепенной мысли, обсуждение влияния предоставленной информации на читателя и позиции автора",
+    "sourceLanguage": "ru",
+    "sourceUrl": "https://old.adilet.zan.kz/rus/docs/V2200029767#z34826",
+    "locator": "Приложение 84, §2, пункт 17",
+    "status": "structured",
+    "difficulty": "teacher-to-confirm",
+    "exerciseTypes": [
+      "short-response",
+      "discussion",
+      "revision"
+    ],
+    "rubric": [
+      "Мазмұн мен дәлел",
+      "Құрылым",
+      "Тілдік норма"
+    ],
+    "lastChecked": "2026-10-20"
+  },
+  {
+    "id": "11.3.5.1",
+    "grade": 11,
+    "subject": "Қазақ тілі мен әдебиеті",
+    "medium": "non-kk",
+    "track": "both",
+    "skill": "reading",
+    "sourceText": "дать критический анализ по содержанию текста на основе материалов из дополнительных научно-справочных источников",
+    "sourceLanguage": "ru",
+    "sourceUrl": "https://old.adilet.zan.kz/rus/docs/V2200029767#z34826",
+    "locator": "Приложение 84, §2, пункт 17",
+    "status": "structured",
+    "difficulty": "teacher-to-confirm",
+    "exerciseTypes": [
+      "short-response",
+      "discussion",
+      "revision"
+    ],
+    "rubric": [
+      "Мазмұн мен дәлел",
+      "Құрылым",
+      "Тілдік норма"
+    ],
+    "lastChecked": "2026-10-20"
+  },
+  {
+    "id": "11.4.2.1",
+    "grade": 11,
+    "subject": "Қазақ тілі мен әдебиеті",
+    "medium": "non-kk",
+    "track": "both",
+    "skill": "writing",
+    "sourceText": "написать эссе с обоснованным использованием необходимой информации и аргументацией своей мысли по поднятому вопросу (эссе \"согласие/несогласие\", дискуссионное эссе, аргументативное эссе)",
+    "sourceLanguage": "ru",
+    "sourceUrl": "https://old.adilet.zan.kz/rus/docs/V2200029767#z34826",
+    "locator": "Приложение 84, §2, пункт 17",
+    "status": "structured",
+    "difficulty": "teacher-to-confirm",
+    "exerciseTypes": [
+      "short-response",
+      "discussion",
+      "revision"
+    ],
+    "rubric": [
+      "Мазмұн мен дәлел",
+      "Құрылым",
+      "Тілдік норма"
+    ],
+    "lastChecked": "2026-10-20"
+  },
+  {
+    "id": "11.4.6.1",
+    "grade": 11,
+    "subject": "Қазақ тілі мен әдебиеті",
+    "medium": "non-kk",
+    "track": "both",
+    "skill": "writing",
+    "sourceText": "уметь писать языковые единицы по контексту в соответствии с орфографической нормой, использовать знаки препинания на уровне текста",
+    "sourceLanguage": "ru",
+    "sourceUrl": "https://old.adilet.zan.kz/rus/docs/V2200029767#z34826",
+    "locator": "Приложение 84, §2, пункт 17",
+    "status": "structured",
+    "difficulty": "teacher-to-confirm",
+    "exerciseTypes": [
+      "short-response",
+      "discussion",
+      "revision"
+    ],
+    "rubric": [
+      "Мазмұн мен дәлел",
+      "Құрылым",
+      "Тілдік норма"
+    ],
+    "lastChecked": "2026-10-20"
+  },
+  {
+    "id": "11.5.1.5",
+    "grade": 11,
+    "subject": "Қазақ тілі мен әдебиеті",
+    "medium": "non-kk",
+    "track": "both",
+    "skill": "grammar",
+    "sourceText": "уметь различать в текстах причастные обороты, уместно использовать их при составлении устных и письменных текстов",
+    "sourceLanguage": "ru",
+    "sourceUrl": "https://old.adilet.zan.kz/rus/docs/V2200029767#z34826",
+    "locator": "Приложение 84, §2, пункт 17",
+    "status": "structured",
+    "difficulty": "teacher-to-confirm",
+    "exerciseTypes": [
+      "short-response",
+      "discussion",
+      "revision"
+    ],
+    "rubric": [
+      "Мазмұн мен дәлел",
+      "Құрылым",
+      "Тілдік норма"
+    ],
+    "lastChecked": "2026-10-20"
+  }
+]

@@ -1,0 +1,229 @@
+[
+  {
+    "id": "216-ru-1-2021-1",
+    "grade": 1,
+    "subject": "Қазақ тілі",
+    "title": "Қазақ тілі",
+    "medium": "ru",
+    "track": "general",
+    "authors": [
+      "А. Хазимова",
+      "Б. Салыхова",
+      "М. Бейсебекова"
+    ],
+    "publisher": "Алматыкітап баспасы",
+    "year": 2021,
+    "parts": [],
+    "officialUrl": "https://old.adilet.zan.kz/rus/docs/V2000020708",
+    "electronicUrl": null,
+    "admission": "consolidated-listing-historical-effectivity-review-pending",
+    "effectiveFrom": null,
+    "effectivityNote": "Row-level publication/effectivity review pending; not a legal certification.",
+    "contentStatus": "metadata-captured-historical-review-pending",
+    "lastChecked": "2026-10-20"
+  },
+  {
+    "id": "216-ru-5-2017-2",
+    "grade": 5,
+    "subject": "Қазақ тілі мен әдебиеті",
+    "title": "Қазақ тілі мен әдебиеті. Бәйшешек",
+    "medium": "ru",
+    "track": "general",
+    "authors": [
+      "Ф. Оразбаева",
+      "Ж. Дәулетбекова",
+      "А. Рауандина",
+      "Р. Рахметова",
+      "Қ. Жайлаубаева"
+    ],
+    "publisher": "Көкжиек-Горизонт",
+    "year": 2017,
+    "parts": [
+      1,
+      2
+    ],
+    "officialUrl": "https://old.adilet.zan.kz/rus/docs/V2000020708",
+    "electronicUrl": null,
+    "admission": "consolidated-listing-historical-effectivity-review-pending",
+    "effectiveFrom": null,
+    "effectivityNote": "Row-level publication/effectivity review pending; not a legal certification.",
+    "contentStatus": "metadata-captured-historical-review-pending",
+    "lastChecked": "2026-10-20"
+  },
+  {
+    "id": "216-ru-6-2018-3",
+    "grade": 6,
+    "subject": "Қазақ тілі мен әдебиеті",
+    "title": "Қазақ тілі мен әдебиеті",
+    "medium": "ru",
+    "track": "general",
+    "authors": [
+      "Г. Қосымова",
+      "А. Сатбекова",
+      "К. Берденова",
+      "К. Рахымжанов"
+    ],
+    "publisher": "Мектеп",
+    "year": 2018,
+    "parts": [],
+    "officialUrl": "https://old.adilet.zan.kz/rus/docs/V2000020708",
+    "electronicUrl": null,
+    "admission": "consolidated-listing-historical-effectivity-review-pending",
+    "effectiveFrom": null,
+    "effectivityNote": "Row-level publication/effectivity review pending; not a legal certification.",
+    "contentStatus": "metadata-captured-historical-review-pending",
+    "lastChecked": "2026-10-20"
+  },
+  {
+    "id": "216-ru-7-2025-4",
+    "grade": 7,
+    "subject": "Қазақ тілі мен әдебиеті",
+    "title": "Қазақ тілі мен әдебиеті",
+    "medium": "ru",
+    "track": "general",
+    "authors": [
+      "Ф. Оразбаева",
+      "Ж. Дәулетбекова",
+      "Р. Рахметова",
+      "А. Рауандина",
+      "Б. Мукеева"
+    ],
+    "publisher": "Көкжиек-Горизонт",
+    "year": 2025,
+    "parts": [
+      1,
+      2
+    ],
+    "officialUrl": "https://old.adilet.zan.kz/rus/docs/V2000020708",
+    "electronicUrl": null,
+    "admission": "consolidated-listing-historical-effectivity-review-pending",
+    "effectiveFrom": null,
+    "effectivityNote": "Row-level publication/effectivity review pending; not a legal certification.",
+    "contentStatus": "metadata-captured-historical-review-pending",
+    "lastChecked": "2026-10-20"
+  },
+  {
+    "id": "216-ru-8-2018-5",
+    "grade": 8,
+    "subject": "Қазақ тілі мен әдебиеті",
+    "title": "Қазақ тілі мен әдебиеті",
+    "medium": "ru",
+    "track": "general",
+    "authors": [
+      "Г. Қосымова",
+      "А. Сатбекова",
+      "Е. Арын",
+      "К. Рахымжанов"
+    ],
+    "publisher": "Мектеп",
+    "year": 2018,
+    "parts": [],
+    "officialUrl": "https://old.adilet.zan.kz/rus/docs/V2000020708",
+    "electronicUrl": null,
+    "admission": "consolidated-listing-historical-effectivity-review-pending",
+    "effectiveFrom": null,
+    "effectivityNote": "Row-level publication/effectivity review pending; not a legal certification.",
+    "contentStatus": "metadata-captured-historical-review-pending",
+    "lastChecked": "2026-10-20"
+  },
+  {
+    "id": "216-ru-10-2019-6",
+    "grade": 10,
+    "subject": "Қазақ тілі мен әдебиеті",
+    "title": "Қазақ тілі мен әдебиеті",
+    "medium": "ru",
+    "track": "both",
+    "authors": [
+      "Г. Косымова",
+      "Ш. Ергожина",
+      "Г. Каримова"
+    ],
+    "publisher": "Мектеп",
+    "year": 2019,
+    "parts": [],
+    "officialUrl": "https://old.adilet.zan.kz/rus/docs/V2000020708",
+    "electronicUrl": null,
+    "admission": "consolidated-listing-historical-effectivity-review-pending",
+    "effectiveFrom": null,
+    "effectivityNote": "Row-level publication/effectivity review pending; not a legal certification.",
+    "contentStatus": "metadata-captured-historical-review-pending",
+    "lastChecked": "2026-10-20"
+  },
+  {
+    "id": "216-ru-11-2020-7",
+    "grade": 11,
+    "subject": "Қазақ тілі мен әдебиеті",
+    "title": "Қазақ тілі мен әдебиеті",
+    "medium": "ru",
+    "track": "both",
+    "authors": [
+      "Г. Косымова",
+      "М. Бисенбаева",
+      "К. Берденова"
+    ],
+    "publisher": "Мектеп",
+    "year": 2020,
+    "parts": [],
+    "officialUrl": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
+    "electronicUrl": null,
+    "admission": "listed-in-july-2026-edition",
+    "effectiveFrom": null,
+    "effectivityNote": "Row-level publication/effectivity review pending; not a legal certification.",
+    "contentStatus": "source-confirmed-metadata",
+    "lastChecked": "2026-10-20"
+  },
+  {
+    "id": "216-ru-11-2020-8",
+    "grade": 11,
+    "subject": "Қазақ тілі мен әдебиеті",
+    "title": "Қазақ тілі мен әдебиеті",
+    "medium": "ru",
+    "track": "both",
+    "authors": [
+      "З. Ерназарова",
+      "А. Бекетова",
+      "С. Кужакова"
+    ],
+    "publisher": "Атамұра",
+    "year": 2020,
+    "parts": [
+      1,
+      2
+    ],
+    "officialUrl": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
+    "electronicUrl": null,
+    "admission": "listed-in-july-2026-edition",
+    "effectiveFrom": null,
+    "effectivityNote": "Row-level publication/effectivity review pending; not a legal certification.",
+    "contentStatus": "source-confirmed-metadata",
+    "lastChecked": "2026-10-20"
+  },
+  {
+    "id": "216-ru-11-2020-9",
+    "grade": 11,
+    "subject": "Қазақ тілі мен әдебиеті",
+    "title": "Қазақ тілі мен әдебиеті: Тіл-Байрақ",
+    "medium": "ru",
+    "track": "both",
+    "authors": [
+      "Ф. Оразбаева",
+      "Ж. Дәулетбекова",
+      "Р. Рахметова",
+      "А. Рауандина",
+      "Б. Мүкеева"
+    ],
+    "publisher": "Көкжиек-Горизонт",
+    "year": 2020,
+    "parts": [
+      1,
+      2
+    ],
+    "officialUrl": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
+    "electronicUrl": null,
+    "admission": "listed-in-july-2026-edition",
+    "effectiveFrom": null,
+    "effectivityNote": "Row-level publication/effectivity review pending; not a legal certification.",
+    "contentStatus": "source-confirmed-metadata",
+    "lastChecked": "2026-10-20"
+  }
+]
