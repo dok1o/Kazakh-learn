@@ -1,11 +1,14 @@
 name: Deploy to GitHub Pages
 
+# Owner-triggered only: review changes before publishing.
 on:
-  push:
-    branches:
-      - main
-      - arena/a08feea8-kazakh-learn
   workflow_dispatch:
+    inputs:
+      approved:
+        description: "I reviewed and approve this production deployment"
+        required: true
+        default: false
+        type: boolean
 
 permissions:
   contents: read
@@ -18,6 +21,7 @@ concurrency:
 
 jobs:
   build:
+    if: github.event.inputs.approved == 'true' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -48,7 +52,13 @@ jobs:
             echo "BASE_PATH=/${{ github.event.repository.name }}" >> "$GITHUB_ENV"
           fi
 
+      - name: Unit and database contract tests
+        run: npm test
+
       - name: Build static export
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
         run: npm run build
 
       - name: Keep _next assets (disable Jekyll)
