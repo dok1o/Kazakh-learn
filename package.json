@@ -15,7 +15,9 @@
     "export:curriculum": "node scripts/validate-curriculum.mjs --export",
     "benchmark:validate": "node scripts/ai-benchmark.mjs",
     "benchmark:run": "node scripts/ai-benchmark.mjs --run",
-    "doctor": "node scripts/doctor.mjs"
+    "doctor": "node scripts/doctor.mjs",
+    "catalogue:build": "node scripts/build-catalogue.mjs",
+    "catalogue:check": "node scripts/check-catalogue-sources.mjs"
   },
   "dependencies": {
     "@fontsource/golos-text": "^5.1.0",

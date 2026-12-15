@@ -11,7 +11,7 @@ it("links stable source records without inventing complete grade coverage", () =
   expect(
     lesson.objectiveIds.every((id) => objectives.some((o) => o.id === id)),
   ).toBe(true);
-  expect(books.every((b) => b.electronicUrl === null)).toBe(true);
+  expect(books.every((b) => b.electronicUrl === null || b.electronicUrl.startsWith("https://"))).toBe(true);
   expect(lesson.teacherVerified).toBe(false);
   expect(route.units.every((u) => u.teacherVerified === false)).toBe(true);
   expect(new Set(route.units.map((u) => u.quarter)).size).toBe(4);

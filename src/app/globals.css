@@ -302,3 +302,7 @@ textarea { min-height: 120px; }
  .fixed.bottom-0 > .max-w-3xl > .flex-1.min-w-0 { flex-basis: 65%; }
 }
 @media(max-width:374px) { .hero-copy h1 { font-size: 36px; } .hero-copy { padding-inline: 18px; } }
+
+/* Catalogue stays a readable list rather than nesting 91 cards on mobile. */
+.textbook-results { max-height: 30rem; overflow-y: auto; overscroll-behavior: contain; padding-inline: .25rem; }
+.textbook-results article { overflow-wrap: anywhere; }
