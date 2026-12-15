@@ -1,5 +1,12 @@
 import { readFile, writeFile } from 'node:fs/promises';
 const read = async p => JSON.parse(await readFile(p, 'utf8'));
+// Do not reset populated content evidence to the metadata-only baseline.
+const existing = await read('data/curriculum/textbook-coverage.json').catch(() => null);
+if (existing?.learningSummary) {
+  console.log(JSON.stringify(existing.learningSummary, null, 2));
+  console.log('Content evidence retained; update reviewed per-book records instead of resetting them.');
+  process.exit(0);
+}
 const books = await read('src/data/education/textbooks.json');
 const sources = await read('data/curriculum/discovery-sources.json');
 const priority = [11,10,9,8,7,6,5,4,3,2,1];

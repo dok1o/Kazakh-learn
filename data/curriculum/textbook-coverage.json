@@ -20,7 +20,11 @@
       "permittedCovers": 0,
       "searchHistory": [],
       "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
-      "fallback": "request-topic-title-or-private-reviewed-toc"
+      "fallback": "request-topic-title-or-private-reviewed-toc",
+      "sourceFound": null,
+      "editionConfirmed": false,
+      "structureStatus": "not-obtained",
+      "methodicalReview": "no-lesson-yet"
     },
     {
       "textbookId": "216-0f4ecc1c30f9279f",
@@ -44,7 +48,11 @@
       "permittedCovers": 0,
       "searchHistory": [],
       "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
-      "fallback": "request-topic-title-or-private-reviewed-toc"
+      "fallback": "request-topic-title-or-private-reviewed-toc",
+      "sourceFound": null,
+      "editionConfirmed": false,
+      "structureStatus": "not-obtained",
+      "methodicalReview": "no-lesson-yet"
     },
     {
       "textbookId": "216-1507ecf226fa5c4b",
@@ -65,7 +73,11 @@
       "permittedCovers": 0,
       "searchHistory": [],
       "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
-      "fallback": "request-topic-title-or-private-reviewed-toc"
+      "fallback": "request-topic-title-or-private-reviewed-toc",
+      "sourceFound": null,
+      "editionConfirmed": false,
+      "structureStatus": "not-obtained",
+      "methodicalReview": "no-lesson-yet"
     },
     {
       "textbookId": "216-28c5505d867d3060",
@@ -86,7 +98,11 @@
       "permittedCovers": 0,
       "searchHistory": [],
       "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
-      "fallback": "request-topic-title-or-private-reviewed-toc"
+      "fallback": "request-topic-title-or-private-reviewed-toc",
+      "sourceFound": null,
+      "editionConfirmed": false,
+      "structureStatus": "not-obtained",
+      "methodicalReview": "no-lesson-yet"
     },
     {
       "textbookId": "216-520ef8019a74a0d4",
@@ -107,7 +123,11 @@
       "permittedCovers": 0,
       "searchHistory": [],
       "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
-      "fallback": "request-topic-title-or-private-reviewed-toc"
+      "fallback": "request-topic-title-or-private-reviewed-toc",
+      "sourceFound": null,
+      "editionConfirmed": false,
+      "structureStatus": "not-obtained",
+      "methodicalReview": "no-lesson-yet"
     },
     {
       "textbookId": "216-68b07a7bd32a31f6",
@@ -128,7 +148,11 @@
       "permittedCovers": 0,
       "searchHistory": [],
       "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
-      "fallback": "request-topic-title-or-private-reviewed-toc"
+      "fallback": "request-topic-title-or-private-reviewed-toc",
+      "sourceFound": null,
+      "editionConfirmed": false,
+      "structureStatus": "not-obtained",
+      "methodicalReview": "no-lesson-yet"
     },
     {
       "textbookId": "216-9378c0c47763de6f",
@@ -149,7 +173,11 @@
       "permittedCovers": 0,
       "searchHistory": [],
       "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
-      "fallback": "request-topic-title-or-private-reviewed-toc"
+      "fallback": "request-topic-title-or-private-reviewed-toc",
+      "sourceFound": null,
+      "editionConfirmed": false,
+      "structureStatus": "not-obtained",
+      "methodicalReview": "no-lesson-yet"
     },
     {
       "textbookId": "216-9e3d66c7025abd30",
@@ -170,7 +198,11 @@
       "permittedCovers": 0,
       "searchHistory": [],
       "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
-      "fallback": "request-topic-title-or-private-reviewed-toc"
+      "fallback": "request-topic-title-or-private-reviewed-toc",
+      "sourceFound": null,
+      "editionConfirmed": false,
+      "structureStatus": "not-obtained",
+      "methodicalReview": "no-lesson-yet"
     },
     {
       "textbookId": "216-c973ca513d497db4",
@@ -191,7 +223,11 @@
       "permittedCovers": 0,
       "searchHistory": [],
       "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
-      "fallback": "request-topic-title-or-private-reviewed-toc"
+      "fallback": "request-topic-title-or-private-reviewed-toc",
+      "sourceFound": null,
+      "editionConfirmed": false,
+      "structureStatus": "not-obtained",
+      "methodicalReview": "no-lesson-yet"
     },
     {
       "textbookId": "216-df5b28782cb7ca4f",
@@ -212,7 +248,11 @@
       "permittedCovers": 0,
       "searchHistory": [],
       "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
-      "fallback": "request-topic-title-or-private-reviewed-toc"
+      "fallback": "request-topic-title-or-private-reviewed-toc",
+      "sourceFound": null,
+      "editionConfirmed": false,
+      "structureStatus": "not-obtained",
+      "methodicalReview": "no-lesson-yet"
     },
     {
       "textbookId": "216-f3dce8613fcb0a4b",
@@ -233,7 +273,11 @@
       "permittedCovers": 0,
       "searchHistory": [],
       "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
-      "fallback": "request-topic-title-or-private-reviewed-toc"
+      "fallback": "request-topic-title-or-private-reviewed-toc",
+      "sourceFound": null,
+      "editionConfirmed": false,
+      "structureStatus": "not-obtained",
+      "methodicalReview": "no-lesson-yet"
     },
     {
       "textbookId": "216-ru-11-2020-7",
@@ -254,7 +298,11 @@
       "permittedCovers": 0,
       "searchHistory": [],
       "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
-      "fallback": "explicit-official-program-not-book-toc"
+      "fallback": "explicit-official-program-not-book-toc",
+      "sourceFound": null,
+      "editionConfirmed": false,
+      "structureStatus": "not-obtained",
+      "methodicalReview": "no-lesson-yet"
     },
     {
       "textbookId": "216-ru-11-2020-8",
@@ -278,7 +326,11 @@
       "permittedCovers": 0,
       "searchHistory": [],
       "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
-      "fallback": "explicit-official-program-not-book-toc"
+      "fallback": "explicit-official-program-not-book-toc",
+      "sourceFound": null,
+      "editionConfirmed": false,
+      "structureStatus": "not-obtained",
+      "methodicalReview": "no-lesson-yet"
     },
     {
       "textbookId": "216-ru-11-2020-9",
@@ -295,14 +347,39 @@
       "admissionEvidence": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
       "reconciliation": "full-current-decree-comparison-outstanding",
       "verifiedStructures": 0,
-      "verifiedTopics": 0,
-      "objectiveMappings": 0,
-      "executableBookLessons": 0,
+      "verifiedTopics": 6,
+      "objectiveMappings": 18,
+      "executableBookLessons": 6,
       "fullYearRoutes": 0,
       "permittedCovers": 0,
-      "searchHistory": [],
-      "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
-      "fallback": "explicit-official-program-not-book-toc"
+      "searchHistory": [
+        {
+          "method": "public publisher pages and PDF text preview",
+          "result": "bibliography and initial headings confirmed; not full TOC",
+          "browserAttempt": "Chromium navigation ERR_CONNECTION_CLOSED; text preview available"
+        }
+      ],
+      "blocker": "Full-year structure unavailable; native/methodological review pending. Lessons are original TIL, not copied textbook material.",
+      "fallback": "explicit-official-program-not-book-toc",
+      "sourceFound": true,
+      "editionConfirmed": true,
+      "structureStatus": "partial-confirmed-headings",
+      "confirmedPartialStructures": 1,
+      "methodicalReview": "pending",
+      "sources": [
+        {
+          "part": 1,
+          "pages": 172,
+          "isbn": "978-601-7817-33-6",
+          "source": "https://expert.study-inn.kz/media/attachments/2026/10/22/11--1-i.pdf"
+        },
+        {
+          "part": 2,
+          "pages": 200,
+          "isbn": "978-601-7817-35-0",
+          "source": "https://expert.study-inn.kz/media/attachments/2026/10/22/11--2-i.pdf"
+        }
+      ]
     },
     {
       "textbookId": "216-2173d4aca182694a",
@@ -323,7 +400,11 @@
       "permittedCovers": 0,
       "searchHistory": [],
       "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
-      "fallback": "request-topic-title-or-private-reviewed-toc"
+      "fallback": "request-topic-title-or-private-reviewed-toc",
+      "sourceFound": null,
+      "editionConfirmed": false,
+      "structureStatus": "not-obtained",
+      "methodicalReview": "no-lesson-yet"
     },
     {
       "textbookId": "216-3fc36d353d408e54",
@@ -344,7 +425,11 @@
       "permittedCovers": 0,
       "searchHistory": [],
       "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
-      "fallback": "request-topic-title-or-private-reviewed-toc"
+      "fallback": "request-topic-title-or-private-reviewed-toc",
+      "sourceFound": null,
+      "editionConfirmed": false,
+      "structureStatus": "not-obtained",
+      "methodicalReview": "no-lesson-yet"
     },
     {
       "textbookId": "216-527b51b4e31bd880",
@@ -365,7 +450,11 @@
       "permittedCovers": 0,
       "searchHistory": [],
       "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
-      "fallback": "request-topic-title-or-private-reviewed-toc"
+      "fallback": "request-topic-title-or-private-reviewed-toc",
+      "sourceFound": null,
+      "editionConfirmed": false,
+      "structureStatus": "not-obtained",
+      "methodicalReview": "no-lesson-yet"
     },
     {
       "textbookId": "216-6b80a03080bf6807",
@@ -386,7 +475,11 @@
       "permittedCovers": 0,
       "searchHistory": [],
       "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
-      "fallback": "request-topic-title-or-private-reviewed-toc"
+      "fallback": "request-topic-title-or-private-reviewed-toc",
+      "sourceFound": null,
+      "editionConfirmed": false,
+      "structureStatus": "not-obtained",
+      "methodicalReview": "no-lesson-yet"
     },
     {
       "textbookId": "216-8af4285f335ae86c",
@@ -407,7 +500,11 @@
       "permittedCovers": 0,
       "searchHistory": [],
       "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
-      "fallback": "request-topic-title-or-private-reviewed-toc"
+      "fallback": "request-topic-title-or-private-reviewed-toc",
+      "sourceFound": null,
+      "editionConfirmed": false,
+      "structureStatus": "not-obtained",
+      "methodicalReview": "no-lesson-yet"
     },
     {
       "textbookId": "216-96c5ffb8a6e422c2",
@@ -428,7 +525,11 @@
       "permittedCovers": 0,
       "searchHistory": [],
       "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
-      "fallback": "request-topic-title-or-private-reviewed-toc"
+      "fallback": "request-topic-title-or-private-reviewed-toc",
+      "sourceFound": null,
+      "editionConfirmed": false,
+      "structureStatus": "not-obtained",
+      "methodicalReview": "no-lesson-yet"
     },
     {
       "textbookId": "216-a2614c6b903cb41e",
@@ -449,7 +550,11 @@
       "permittedCovers": 0,
       "searchHistory": [],
       "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
-      "fallback": "request-topic-title-or-private-reviewed-toc"
+      "fallback": "request-topic-title-or-private-reviewed-toc",
+      "sourceFound": null,
+      "editionConfirmed": false,
+      "structureStatus": "not-obtained",
+      "methodicalReview": "no-lesson-yet"
     },
     {
       "textbookId": "216-b4f09a1560060df1",
@@ -473,7 +578,11 @@
       "permittedCovers": 0,
       "searchHistory": [],
       "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
-      "fallback": "request-topic-title-or-private-reviewed-toc"
+      "fallback": "request-topic-title-or-private-reviewed-toc",
+      "sourceFound": null,
+      "editionConfirmed": false,
+      "structureStatus": "not-obtained",
+      "methodicalReview": "no-lesson-yet"
     },
     {
       "textbookId": "216-cb3b92c95068b284",
@@ -494,7 +603,11 @@
       "permittedCovers": 0,
       "searchHistory": [],
       "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
-      "fallback": "request-topic-title-or-private-reviewed-toc"
+      "fallback": "request-topic-title-or-private-reviewed-toc",
+      "sourceFound": null,
+      "editionConfirmed": false,
+      "structureStatus": "not-obtained",
+      "methodicalReview": "no-lesson-yet"
     },
     {
       "textbookId": "216-dfdb75e873ad56db",
@@ -515,7 +628,11 @@
       "permittedCovers": 0,
       "searchHistory": [],
       "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
-      "fallback": "request-topic-title-or-private-reviewed-toc"
+      "fallback": "request-topic-title-or-private-reviewed-toc",
+      "sourceFound": null,
+      "editionConfirmed": false,
+      "structureStatus": "not-obtained",
+      "methodicalReview": "no-lesson-yet"
     },
     {
       "textbookId": "216-ru-10-2019-6",
@@ -536,7 +653,11 @@
       "permittedCovers": 0,
       "searchHistory": [],
       "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
-      "fallback": "request-topic-title-or-private-reviewed-toc"
+      "fallback": "request-topic-title-or-private-reviewed-toc",
+      "sourceFound": null,
+      "editionConfirmed": false,
+      "structureStatus": "not-obtained",
+      "methodicalReview": "no-lesson-yet"
     },
     {
       "textbookId": "216-131edf92dae8e2bb",
@@ -557,7 +678,11 @@
       "permittedCovers": 0,
       "searchHistory": [],
       "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
-      "fallback": "request-topic-title-or-private-reviewed-toc"
+      "fallback": "request-topic-title-or-private-reviewed-toc",
+      "sourceFound": null,
+      "editionConfirmed": false,
+      "structureStatus": "not-obtained",
+      "methodicalReview": "no-lesson-yet"
     },
     {
       "textbookId": "216-138aaa2a59b6aaec",
@@ -578,7 +703,11 @@
       "permittedCovers": 0,
       "searchHistory": [],
       "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
-      "fallback": "request-topic-title-or-private-reviewed-toc"
+      "fallback": "request-topic-title-or-private-reviewed-toc",
+      "sourceFound": null,
+      "editionConfirmed": false,
+      "structureStatus": "not-obtained",
+      "methodicalReview": "no-lesson-yet"
     },
     {
       "textbookId": "216-13aa5fc2c04e9a33",
@@ -599,7 +728,11 @@
       "permittedCovers": 0,
       "searchHistory": [],
       "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
-      "fallback": "request-topic-title-or-private-reviewed-toc"
+      "fallback": "request-topic-title-or-private-reviewed-toc",
+      "sourceFound": null,
+      "editionConfirmed": false,
+      "structureStatus": "not-obtained",
+      "methodicalReview": "no-lesson-yet"
     },
     {
       "textbookId": "216-16f7395fbc009434",
@@ -620,7 +753,11 @@
       "permittedCovers": 0,
       "searchHistory": [],
       "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
-      "fallback": "request-topic-title-or-private-reviewed-toc"
+      "fallback": "request-topic-title-or-private-reviewed-toc",
+      "sourceFound": null,
+      "editionConfirmed": false,
+      "structureStatus": "not-obtained",
+      "methodicalReview": "no-lesson-yet"
     },
     {
       "textbookId": "216-1dcd3b04eec4110b",
@@ -641,7 +778,11 @@
       "permittedCovers": 0,
       "searchHistory": [],
       "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
-      "fallback": "request-topic-title-or-private-reviewed-toc"
+      "fallback": "request-topic-title-or-private-reviewed-toc",
+      "sourceFound": null,
+      "editionConfirmed": false,
+      "structureStatus": "not-obtained",
+      "methodicalReview": "no-lesson-yet"
     },
     {
       "textbookId": "216-2627776259e0b29c",
@@ -662,7 +803,11 @@
       "permittedCovers": 0,
       "searchHistory": [],
       "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
-      "fallback": "request-topic-title-or-private-reviewed-toc"
+      "fallback": "request-topic-title-or-private-reviewed-toc",
+      "sourceFound": null,
+      "editionConfirmed": false,
+      "structureStatus": "not-obtained",
+      "methodicalReview": "no-lesson-yet"
     },
     {
       "textbookId": "216-3738882e35adc052",
@@ -683,7 +828,11 @@
       "permittedCovers": 0,
       "searchHistory": [],
       "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
-      "fallback": "request-topic-title-or-private-reviewed-toc"
+      "fallback": "request-topic-title-or-private-reviewed-toc",
+      "sourceFound": null,
+      "editionConfirmed": false,
+      "structureStatus": "not-obtained",
+      "methodicalReview": "no-lesson-yet"
     },
     {
       "textbookId": "216-44404f453deb14e7",
@@ -707,7 +856,11 @@
       "permittedCovers": 0,
       "searchHistory": [],
       "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
-      "fallback": "request-topic-title-or-private-reviewed-toc"
+      "fallback": "request-topic-title-or-private-reviewed-toc",
+      "sourceFound": null,
+      "editionConfirmed": false,
+      "structureStatus": "not-obtained",
+      "methodicalReview": "no-lesson-yet"
     },
     {
       "textbookId": "216-4535626d75686f04",
@@ -728,7 +881,11 @@
       "permittedCovers": 0,
       "searchHistory": [],
       "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
-      "fallback": "request-topic-title-or-private-reviewed-toc"
+      "fallback": "request-topic-title-or-private-reviewed-toc",
+      "sourceFound": null,
+      "editionConfirmed": false,
+      "structureStatus": "not-obtained",
+      "methodicalReview": "no-lesson-yet"
     },
     {
       "textbookId": "216-456942fd19dc12ee",
@@ -749,7 +906,11 @@
       "permittedCovers": 0,
       "searchHistory": [],
       "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
-      "fallback": "request-topic-title-or-private-reviewed-toc"
+      "fallback": "request-topic-title-or-private-reviewed-toc",
+      "sourceFound": null,
+      "editionConfirmed": false,
+      "structureStatus": "not-obtained",
+      "methodicalReview": "no-lesson-yet"
     },
     {
       "textbookId": "216-54898966650891c4",
@@ -770,7 +931,11 @@
       "permittedCovers": 0,
       "searchHistory": [],
       "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
-      "fallback": "request-topic-title-or-private-reviewed-toc"
+      "fallback": "request-topic-title-or-private-reviewed-toc",
+      "sourceFound": null,
+      "editionConfirmed": false,
+      "structureStatus": "not-obtained",
+      "methodicalReview": "no-lesson-yet"
     },
     {
       "textbookId": "216-7a0fddf8a637f104",
@@ -791,7 +956,11 @@
       "permittedCovers": 0,
       "searchHistory": [],
       "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
-      "fallback": "request-topic-title-or-private-reviewed-toc"
+      "fallback": "request-topic-title-or-private-reviewed-toc",
+      "sourceFound": null,
+      "editionConfirmed": false,
+      "structureStatus": "not-obtained",
+      "methodicalReview": "no-lesson-yet"
     },
     {
       "textbookId": "216-7f0dd7a3ae20ad76",
@@ -812,7 +981,11 @@
       "permittedCovers": 0,
       "searchHistory": [],
       "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
-      "fallback": "request-topic-title-or-private-reviewed-toc"
+      "fallback": "request-topic-title-or-private-reviewed-toc",
+      "sourceFound": null,
+      "editionConfirmed": false,
+      "structureStatus": "not-obtained",
+      "methodicalReview": "no-lesson-yet"
     },
     {
       "textbookId": "216-847c3a6877ec9852",
@@ -836,7 +1009,11 @@
       "permittedCovers": 0,
       "searchHistory": [],
       "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
-      "fallback": "request-topic-title-or-private-reviewed-toc"
+      "fallback": "request-topic-title-or-private-reviewed-toc",
+      "sourceFound": null,
+      "editionConfirmed": false,
+      "structureStatus": "not-obtained",
+      "methodicalReview": "no-lesson-yet"
     },
     {
       "textbookId": "216-8c640b991c6aaa52",
@@ -857,7 +1034,11 @@
       "permittedCovers": 0,
       "searchHistory": [],
       "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
-      "fallback": "request-topic-title-or-private-reviewed-toc"
+      "fallback": "request-topic-title-or-private-reviewed-toc",
+      "sourceFound": null,
+      "editionConfirmed": false,
+      "structureStatus": "not-obtained",
+      "methodicalReview": "no-lesson-yet"
     },
     {
       "textbookId": "216-ab203a6530172dea",
@@ -881,7 +1062,11 @@
       "permittedCovers": 0,
       "searchHistory": [],
       "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
-      "fallback": "request-topic-title-or-private-reviewed-toc"
+      "fallback": "request-topic-title-or-private-reviewed-toc",
+      "sourceFound": null,
+      "editionConfirmed": false,
+      "structureStatus": "not-obtained",
+      "methodicalReview": "no-lesson-yet"
     },
     {
       "textbookId": "216-b9c51537be765131",
@@ -902,7 +1087,11 @@
       "permittedCovers": 0,
       "searchHistory": [],
       "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
-      "fallback": "request-topic-title-or-private-reviewed-toc"
+      "fallback": "request-topic-title-or-private-reviewed-toc",
+      "sourceFound": null,
+      "editionConfirmed": false,
+      "structureStatus": "not-obtained",
+      "methodicalReview": "no-lesson-yet"
     },
     {
       "textbookId": "216-db218d1d94d21503",
@@ -923,7 +1112,11 @@
       "permittedCovers": 0,
       "searchHistory": [],
       "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
-      "fallback": "request-topic-title-or-private-reviewed-toc"
+      "fallback": "request-topic-title-or-private-reviewed-toc",
+      "sourceFound": null,
+      "editionConfirmed": false,
+      "structureStatus": "not-obtained",
+      "methodicalReview": "no-lesson-yet"
     },
     {
       "textbookId": "216-db978148e4bee186",
@@ -944,7 +1137,11 @@
       "permittedCovers": 0,
       "searchHistory": [],
       "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
-      "fallback": "request-topic-title-or-private-reviewed-toc"
+      "fallback": "request-topic-title-or-private-reviewed-toc",
+      "sourceFound": null,
+      "editionConfirmed": false,
+      "structureStatus": "not-obtained",
+      "methodicalReview": "no-lesson-yet"
     },
     {
       "textbookId": "216-ddb8497c22cae5de",
@@ -965,7 +1162,11 @@
       "permittedCovers": 0,
       "searchHistory": [],
       "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
-      "fallback": "request-topic-title-or-private-reviewed-toc"
+      "fallback": "request-topic-title-or-private-reviewed-toc",
+      "sourceFound": null,
+      "editionConfirmed": false,
+      "structureStatus": "not-obtained",
+      "methodicalReview": "no-lesson-yet"
     },
     {
       "textbookId": "216-1d9f8f96b0cfcab4",
@@ -986,7 +1187,11 @@
       "permittedCovers": 0,
       "searchHistory": [],
       "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
-      "fallback": "request-topic-title-or-private-reviewed-toc"
+      "fallback": "request-topic-title-or-private-reviewed-toc",
+      "sourceFound": null,
+      "editionConfirmed": false,
+      "structureStatus": "not-obtained",
+      "methodicalReview": "no-lesson-yet"
     },
     {
       "textbookId": "216-4857358dacae36e6",
@@ -1007,7 +1212,11 @@
       "permittedCovers": 0,
       "searchHistory": [],
       "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
-      "fallback": "request-topic-title-or-private-reviewed-toc"
+      "fallback": "request-topic-title-or-private-reviewed-toc",
+      "sourceFound": null,
+      "editionConfirmed": false,
+      "structureStatus": "not-obtained",
+      "methodicalReview": "no-lesson-yet"
     },
     {
       "textbookId": "216-5d859771fa79c6b1",
@@ -1029,9 +1238,18 @@
       "executableBookLessons": 0,
       "fullYearRoutes": 0,
       "permittedCovers": 0,
-      "searchHistory": [],
-      "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
-      "fallback": "request-topic-title-or-private-reviewed-toc"
+      "searchHistory": [
+        {
+          "url": "https://expert.study-inn.kz/uchebniki-kaz/bayterek81",
+          "result": "PDF title/copyright inspected: second revised edition 2020, ISBN 978-601-7832-62-9, 144 pages. Catalogue record 2018; not matched automatically."
+        }
+      ],
+      "blocker": "Public PDF is 2020 revised edition, catalogue is 2018. Edition mismatch requires review.",
+      "fallback": "request-topic-title-or-private-reviewed-toc",
+      "sourceFound": true,
+      "editionConfirmed": false,
+      "structureStatus": "not-obtained",
+      "methodicalReview": "no-lesson-yet"
     },
     {
       "textbookId": "216-6308ddd6e6c93084",
@@ -1052,7 +1270,11 @@
       "permittedCovers": 0,
       "searchHistory": [],
       "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
-      "fallback": "request-topic-title-or-private-reviewed-toc"
+      "fallback": "request-topic-title-or-private-reviewed-toc",
+      "sourceFound": null,
+      "editionConfirmed": false,
+      "structureStatus": "not-obtained",
+      "methodicalReview": "no-lesson-yet"
     },
     {
       "textbookId": "216-82c24ecd90427f35",
@@ -1073,7 +1295,11 @@
       "permittedCovers": 0,
       "searchHistory": [],
       "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
-      "fallback": "request-topic-title-or-private-reviewed-toc"
+      "fallback": "request-topic-title-or-private-reviewed-toc",
+      "sourceFound": null,
+      "editionConfirmed": false,
+      "structureStatus": "not-obtained",
+      "methodicalReview": "no-lesson-yet"
     },
     {
       "textbookId": "216-a85ebcfd38ff8229",
@@ -1094,7 +1320,11 @@
       "permittedCovers": 0,
       "searchHistory": [],
       "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
-      "fallback": "request-topic-title-or-private-reviewed-toc"
+      "fallback": "request-topic-title-or-private-reviewed-toc",
+      "sourceFound": null,
+      "editionConfirmed": false,
+      "structureStatus": "not-obtained",
+      "methodicalReview": "no-lesson-yet"
     },
     {
       "textbookId": "216-b47da20a36a35373",
@@ -1115,7 +1345,11 @@
       "permittedCovers": 0,
       "searchHistory": [],
       "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
-      "fallback": "request-topic-title-or-private-reviewed-toc"
+      "fallback": "request-topic-title-or-private-reviewed-toc",
+      "sourceFound": null,
+      "editionConfirmed": false,
+      "structureStatus": "not-obtained",
+      "methodicalReview": "no-lesson-yet"
     },
     {
       "textbookId": "216-e9a7820a9e392c75",
@@ -1136,7 +1370,11 @@
       "permittedCovers": 0,
       "searchHistory": [],
       "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
-      "fallback": "request-topic-title-or-private-reviewed-toc"
+      "fallback": "request-topic-title-or-private-reviewed-toc",
+      "sourceFound": null,
+      "editionConfirmed": false,
+      "structureStatus": "not-obtained",
+      "methodicalReview": "no-lesson-yet"
     },
     {
       "textbookId": "216-ru-8-2018-5",
@@ -1157,7 +1395,11 @@
       "permittedCovers": 0,
       "searchHistory": [],
       "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
-      "fallback": "request-topic-title-or-private-reviewed-toc"
+      "fallback": "request-topic-title-or-private-reviewed-toc",
+      "sourceFound": null,
+      "editionConfirmed": false,
+      "structureStatus": "not-obtained",
+      "methodicalReview": "no-lesson-yet"
     },
     {
       "textbookId": "216-00caf876af7fa769",
@@ -1178,7 +1420,11 @@
       "permittedCovers": 0,
       "searchHistory": [],
       "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
-      "fallback": "request-topic-title-or-private-reviewed-toc"
+      "fallback": "request-topic-title-or-private-reviewed-toc",
+      "sourceFound": null,
+      "editionConfirmed": false,
+      "structureStatus": "not-obtained",
+      "methodicalReview": "no-lesson-yet"
     },
     {
       "textbookId": "216-3c3aac0419d16a04",
@@ -1199,7 +1445,11 @@
       "permittedCovers": 0,
       "searchHistory": [],
       "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
-      "fallback": "request-topic-title-or-private-reviewed-toc"
+      "fallback": "request-topic-title-or-private-reviewed-toc",
+      "sourceFound": null,
+      "editionConfirmed": false,
+      "structureStatus": "not-obtained",
+      "methodicalReview": "no-lesson-yet"
     },
     {
       "textbookId": "216-55dc69f2181a4061",
@@ -1220,7 +1470,11 @@
       "permittedCovers": 0,
       "searchHistory": [],
       "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
-      "fallback": "request-topic-title-or-private-reviewed-toc"
+      "fallback": "request-topic-title-or-private-reviewed-toc",
+      "sourceFound": null,
+      "editionConfirmed": false,
+      "structureStatus": "not-obtained",
+      "methodicalReview": "no-lesson-yet"
     },
     {
       "textbookId": "216-c210050f99fd057b",
@@ -1241,7 +1495,11 @@
       "permittedCovers": 0,
       "searchHistory": [],
       "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
-      "fallback": "request-topic-title-or-private-reviewed-toc"
+      "fallback": "request-topic-title-or-private-reviewed-toc",
+      "sourceFound": null,
+      "editionConfirmed": false,
+      "structureStatus": "not-obtained",
+      "methodicalReview": "no-lesson-yet"
     },
     {
       "textbookId": "216-d988fb81d53cbd0b",
@@ -1262,7 +1520,11 @@
       "permittedCovers": 0,
       "searchHistory": [],
       "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
-      "fallback": "request-topic-title-or-private-reviewed-toc"
+      "fallback": "request-topic-title-or-private-reviewed-toc",
+      "sourceFound": null,
+      "editionConfirmed": false,
+      "structureStatus": "not-obtained",
+      "methodicalReview": "no-lesson-yet"
     },
     {
       "textbookId": "216-d9a88d48b02cd85d",
@@ -1283,7 +1545,11 @@
       "permittedCovers": 0,
       "searchHistory": [],
       "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
-      "fallback": "request-topic-title-or-private-reviewed-toc"
+      "fallback": "request-topic-title-or-private-reviewed-toc",
+      "sourceFound": null,
+      "editionConfirmed": false,
+      "structureStatus": "not-obtained",
+      "methodicalReview": "no-lesson-yet"
     },
     {
       "textbookId": "216-ru-7-2025-4",
@@ -1307,7 +1573,11 @@
       "permittedCovers": 0,
       "searchHistory": [],
       "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
-      "fallback": "request-topic-title-or-private-reviewed-toc"
+      "fallback": "request-topic-title-or-private-reviewed-toc",
+      "sourceFound": null,
+      "editionConfirmed": false,
+      "structureStatus": "not-obtained",
+      "methodicalReview": "no-lesson-yet"
     },
     {
       "textbookId": "216-062c72add315239c",
@@ -1328,7 +1598,11 @@
       "permittedCovers": 0,
       "searchHistory": [],
       "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
-      "fallback": "request-topic-title-or-private-reviewed-toc"
+      "fallback": "request-topic-title-or-private-reviewed-toc",
+      "sourceFound": null,
+      "editionConfirmed": false,
+      "structureStatus": "not-obtained",
+      "methodicalReview": "no-lesson-yet"
     },
     {
       "textbookId": "216-08e6d4ba47102a8f",
@@ -1349,7 +1623,11 @@
       "permittedCovers": 0,
       "searchHistory": [],
       "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
-      "fallback": "request-topic-title-or-private-reviewed-toc"
+      "fallback": "request-topic-title-or-private-reviewed-toc",
+      "sourceFound": null,
+      "editionConfirmed": false,
+      "structureStatus": "not-obtained",
+      "methodicalReview": "no-lesson-yet"
     },
     {
       "textbookId": "216-5b4c537c1d9f8fe5",
@@ -1366,14 +1644,39 @@
       "admissionEvidence": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
       "reconciliation": "full-current-decree-comparison-outstanding",
       "verifiedStructures": 0,
-      "verifiedTopics": 0,
+      "verifiedTopics": 2,
       "objectiveMappings": 0,
-      "executableBookLessons": 0,
+      "executableBookLessons": 2,
       "fullYearRoutes": 0,
       "permittedCovers": 0,
-      "searchHistory": [],
-      "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
-      "fallback": "request-topic-title-or-private-reviewed-toc"
+      "searchHistory": [
+        {
+          "method": "public publisher pages and PDF text preview",
+          "result": "bibliography and initial headings confirmed; not full TOC",
+          "browserAttempt": "Chromium navigation ERR_CONNECTION_CLOSED; text preview available"
+        }
+      ],
+      "blocker": "Full-year structure unavailable; native/methodological review pending. Lessons are original TIL, not copied textbook material.",
+      "fallback": "request-topic-title-or-private-reviewed-toc",
+      "sourceFound": true,
+      "editionConfirmed": true,
+      "structureStatus": "partial-confirmed-headings",
+      "confirmedPartialStructures": 1,
+      "methodicalReview": "pending",
+      "sources": [
+        {
+          "part": 1,
+          "pages": 144,
+          "isbn": "978-601-7832-67-4",
+          "source": "https://expert.study-inn.kz/media/attachments/2026/10/22/6--1-i.pdf"
+        },
+        {
+          "part": 2,
+          "pages": 156,
+          "isbn": "978-601-7832-69-8",
+          "source": "https://expert.study-inn.kz/media/attachments/2026/10/22/6--2-i.pdf"
+        }
+      ]
     },
     {
       "textbookId": "216-8497488e3cbfc72e",
@@ -1394,7 +1697,11 @@
       "permittedCovers": 0,
       "searchHistory": [],
       "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
-      "fallback": "request-topic-title-or-private-reviewed-toc"
+      "fallback": "request-topic-title-or-private-reviewed-toc",
+      "sourceFound": null,
+      "editionConfirmed": false,
+      "structureStatus": "not-obtained",
+      "methodicalReview": "no-lesson-yet"
     },
     {
       "textbookId": "216-a274eb2067df5309",
@@ -1415,7 +1722,11 @@
       "permittedCovers": 0,
       "searchHistory": [],
       "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
-      "fallback": "request-topic-title-or-private-reviewed-toc"
+      "fallback": "request-topic-title-or-private-reviewed-toc",
+      "sourceFound": null,
+      "editionConfirmed": false,
+      "structureStatus": "not-obtained",
+      "methodicalReview": "no-lesson-yet"
     },
     {
       "textbookId": "216-b4b36fad1bf3136d",
@@ -1436,7 +1747,11 @@
       "permittedCovers": 0,
       "searchHistory": [],
       "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
-      "fallback": "request-topic-title-or-private-reviewed-toc"
+      "fallback": "request-topic-title-or-private-reviewed-toc",
+      "sourceFound": null,
+      "editionConfirmed": false,
+      "structureStatus": "not-obtained",
+      "methodicalReview": "no-lesson-yet"
     },
     {
       "textbookId": "216-d8e74613b309262a",
@@ -1457,7 +1772,11 @@
       "permittedCovers": 0,
       "searchHistory": [],
       "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
-      "fallback": "request-topic-title-or-private-reviewed-toc"
+      "fallback": "request-topic-title-or-private-reviewed-toc",
+      "sourceFound": null,
+      "editionConfirmed": false,
+      "structureStatus": "not-obtained",
+      "methodicalReview": "no-lesson-yet"
     },
     {
       "textbookId": "216-e53e582b80f16c29",
@@ -1478,7 +1797,11 @@
       "permittedCovers": 0,
       "searchHistory": [],
       "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
-      "fallback": "request-topic-title-or-private-reviewed-toc"
+      "fallback": "request-topic-title-or-private-reviewed-toc",
+      "sourceFound": null,
+      "editionConfirmed": false,
+      "structureStatus": "not-obtained",
+      "methodicalReview": "no-lesson-yet"
     },
     {
       "textbookId": "216-ru-6-2018-3",
@@ -1499,7 +1822,11 @@
       "permittedCovers": 0,
       "searchHistory": [],
       "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
-      "fallback": "request-topic-title-or-private-reviewed-toc"
+      "fallback": "request-topic-title-or-private-reviewed-toc",
+      "sourceFound": null,
+      "editionConfirmed": false,
+      "structureStatus": "not-obtained",
+      "methodicalReview": "no-lesson-yet"
     },
     {
       "textbookId": "216-001353516abd821c",
@@ -1520,7 +1847,11 @@
       "permittedCovers": 0,
       "searchHistory": [],
       "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
-      "fallback": "request-topic-title-or-private-reviewed-toc"
+      "fallback": "request-topic-title-or-private-reviewed-toc",
+      "sourceFound": null,
+      "editionConfirmed": false,
+      "structureStatus": "not-obtained",
+      "methodicalReview": "no-lesson-yet"
     },
     {
       "textbookId": "216-51aee07441e2a1dc",
@@ -1541,7 +1872,11 @@
       "permittedCovers": 0,
       "searchHistory": [],
       "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
-      "fallback": "request-topic-title-or-private-reviewed-toc"
+      "fallback": "request-topic-title-or-private-reviewed-toc",
+      "sourceFound": null,
+      "editionConfirmed": false,
+      "structureStatus": "not-obtained",
+      "methodicalReview": "no-lesson-yet"
     },
     {
       "textbookId": "216-9c7e27ef0359ad3d",
@@ -1562,7 +1897,11 @@
       "permittedCovers": 0,
       "searchHistory": [],
       "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
-      "fallback": "request-topic-title-or-private-reviewed-toc"
+      "fallback": "request-topic-title-or-private-reviewed-toc",
+      "sourceFound": null,
+      "editionConfirmed": false,
+      "structureStatus": "not-obtained",
+      "methodicalReview": "no-lesson-yet"
     },
     {
       "textbookId": "216-b992e9c89936c4a7",
@@ -1583,7 +1922,11 @@
       "permittedCovers": 0,
       "searchHistory": [],
       "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
-      "fallback": "request-topic-title-or-private-reviewed-toc"
+      "fallback": "request-topic-title-or-private-reviewed-toc",
+      "sourceFound": null,
+      "editionConfirmed": false,
+      "structureStatus": "not-obtained",
+      "methodicalReview": "no-lesson-yet"
     },
     {
       "textbookId": "216-e07ea828247b7591",
@@ -1604,7 +1947,11 @@
       "permittedCovers": 0,
       "searchHistory": [],
       "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
-      "fallback": "request-topic-title-or-private-reviewed-toc"
+      "fallback": "request-topic-title-or-private-reviewed-toc",
+      "sourceFound": null,
+      "editionConfirmed": false,
+      "structureStatus": "not-obtained",
+      "methodicalReview": "no-lesson-yet"
     },
     {
       "textbookId": "216-eccdbd2e3a5e469d",
@@ -1625,7 +1972,11 @@
       "permittedCovers": 0,
       "searchHistory": [],
       "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
-      "fallback": "request-topic-title-or-private-reviewed-toc"
+      "fallback": "request-topic-title-or-private-reviewed-toc",
+      "sourceFound": null,
+      "editionConfirmed": false,
+      "structureStatus": "not-obtained",
+      "methodicalReview": "no-lesson-yet"
     },
     {
       "textbookId": "216-ru-5-2017-2",
@@ -1649,7 +2000,11 @@
       "permittedCovers": 0,
       "searchHistory": [],
       "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
-      "fallback": "request-topic-title-or-private-reviewed-toc"
+      "fallback": "request-topic-title-or-private-reviewed-toc",
+      "sourceFound": null,
+      "editionConfirmed": false,
+      "structureStatus": "not-obtained",
+      "methodicalReview": "no-lesson-yet"
     },
     {
       "textbookId": "216-1823b7f0ee02adcb",
@@ -1674,7 +2029,11 @@
       "permittedCovers": 0,
       "searchHistory": [],
       "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
-      "fallback": "request-topic-title-or-private-reviewed-toc"
+      "fallback": "request-topic-title-or-private-reviewed-toc",
+      "sourceFound": null,
+      "editionConfirmed": false,
+      "structureStatus": "not-obtained",
+      "methodicalReview": "no-lesson-yet"
     },
     {
       "textbookId": "216-6936249ff137239e",
@@ -1698,7 +2057,11 @@
       "permittedCovers": 0,
       "searchHistory": [],
       "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
-      "fallback": "request-topic-title-or-private-reviewed-toc"
+      "fallback": "request-topic-title-or-private-reviewed-toc",
+      "sourceFound": null,
+      "editionConfirmed": false,
+      "structureStatus": "not-obtained",
+      "methodicalReview": "no-lesson-yet"
     },
     {
       "textbookId": "216-9ab4808e6cc85d64",
@@ -1722,7 +2085,11 @@
       "permittedCovers": 0,
       "searchHistory": [],
       "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
-      "fallback": "request-topic-title-or-private-reviewed-toc"
+      "fallback": "request-topic-title-or-private-reviewed-toc",
+      "sourceFound": null,
+      "editionConfirmed": false,
+      "structureStatus": "not-obtained",
+      "methodicalReview": "no-lesson-yet"
     },
     {
       "textbookId": "216-a4e79b2cec0cfdca",
@@ -1746,7 +2113,11 @@
       "permittedCovers": 0,
       "searchHistory": [],
       "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
-      "fallback": "request-topic-title-or-private-reviewed-toc"
+      "fallback": "request-topic-title-or-private-reviewed-toc",
+      "sourceFound": null,
+      "editionConfirmed": false,
+      "structureStatus": "not-obtained",
+      "methodicalReview": "no-lesson-yet"
     },
     {
       "textbookId": "216-d35e3f8d70f528e1",
@@ -1770,7 +2141,11 @@
       "permittedCovers": 0,
       "searchHistory": [],
       "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
-      "fallback": "request-topic-title-or-private-reviewed-toc"
+      "fallback": "request-topic-title-or-private-reviewed-toc",
+      "sourceFound": null,
+      "editionConfirmed": false,
+      "structureStatus": "not-obtained",
+      "methodicalReview": "no-lesson-yet"
     },
     {
       "textbookId": "216-064c8373da3ad4d1",
@@ -1794,7 +2169,11 @@
       "permittedCovers": 0,
       "searchHistory": [],
       "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
-      "fallback": "request-topic-title-or-private-reviewed-toc"
+      "fallback": "request-topic-title-or-private-reviewed-toc",
+      "sourceFound": null,
+      "editionConfirmed": false,
+      "structureStatus": "not-obtained",
+      "methodicalReview": "no-lesson-yet"
     },
     {
       "textbookId": "216-331e74ed9da3fa38",
@@ -1818,7 +2197,11 @@
       "permittedCovers": 0,
       "searchHistory": [],
       "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
-      "fallback": "request-topic-title-or-private-reviewed-toc"
+      "fallback": "request-topic-title-or-private-reviewed-toc",
+      "sourceFound": null,
+      "editionConfirmed": false,
+      "structureStatus": "not-obtained",
+      "methodicalReview": "no-lesson-yet"
     },
     {
       "textbookId": "216-489ac2c679d75ddd",
@@ -1842,7 +2225,11 @@
       "permittedCovers": 0,
       "searchHistory": [],
       "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
-      "fallback": "request-topic-title-or-private-reviewed-toc"
+      "fallback": "request-topic-title-or-private-reviewed-toc",
+      "sourceFound": null,
+      "editionConfirmed": false,
+      "structureStatus": "not-obtained",
+      "methodicalReview": "no-lesson-yet"
     },
     {
       "textbookId": "216-8ce3eba44fd36a95",
@@ -1866,7 +2253,11 @@
       "permittedCovers": 0,
       "searchHistory": [],
       "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
-      "fallback": "request-topic-title-or-private-reviewed-toc"
+      "fallback": "request-topic-title-or-private-reviewed-toc",
+      "sourceFound": null,
+      "editionConfirmed": false,
+      "structureStatus": "not-obtained",
+      "methodicalReview": "no-lesson-yet"
     },
     {
       "textbookId": "216-a9bf844f9400ee86",
@@ -1890,7 +2281,11 @@
       "permittedCovers": 0,
       "searchHistory": [],
       "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
-      "fallback": "request-topic-title-or-private-reviewed-toc"
+      "fallback": "request-topic-title-or-private-reviewed-toc",
+      "sourceFound": null,
+      "editionConfirmed": false,
+      "structureStatus": "not-obtained",
+      "methodicalReview": "no-lesson-yet"
     },
     {
       "textbookId": "216-f030a66d7ec7d641",
@@ -1914,7 +2309,11 @@
       "permittedCovers": 0,
       "searchHistory": [],
       "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
-      "fallback": "request-topic-title-or-private-reviewed-toc"
+      "fallback": "request-topic-title-or-private-reviewed-toc",
+      "sourceFound": null,
+      "editionConfirmed": false,
+      "structureStatus": "not-obtained",
+      "methodicalReview": "no-lesson-yet"
     },
     {
       "textbookId": "216-190deeaee7fd95e3",
@@ -1938,7 +2337,11 @@
       "permittedCovers": 0,
       "searchHistory": [],
       "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
-      "fallback": "request-topic-title-or-private-reviewed-toc"
+      "fallback": "request-topic-title-or-private-reviewed-toc",
+      "sourceFound": null,
+      "editionConfirmed": false,
+      "structureStatus": "not-obtained",
+      "methodicalReview": "no-lesson-yet"
     },
     {
       "textbookId": "216-f6d6ef3f5f857741",
@@ -1962,7 +2365,11 @@
       "permittedCovers": 0,
       "searchHistory": [],
       "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
-      "fallback": "request-topic-title-or-private-reviewed-toc"
+      "fallback": "request-topic-title-or-private-reviewed-toc",
+      "sourceFound": null,
+      "editionConfirmed": false,
+      "structureStatus": "not-obtained",
+      "methodicalReview": "no-lesson-yet"
     },
     {
       "textbookId": "216-ru-1-2021-1",
@@ -1983,7 +2390,30 @@
       "permittedCovers": 0,
       "searchHistory": [],
       "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
-      "fallback": "request-topic-title-or-private-reviewed-toc"
+      "fallback": "request-topic-title-or-private-reviewed-toc",
+      "sourceFound": null,
+      "editionConfirmed": false,
+      "structureStatus": "not-obtained",
+      "methodicalReview": "no-lesson-yet"
     }
-  ]
+  ],
+  "learningSummary": {
+    "confirmedPartialTextbooks": 2,
+    "fullTextbookStructures": 0,
+    "originalRunnableLessons": 8,
+    "classes": [
+      6,
+      11
+    ],
+    "officialObjectiveCodes": [
+      "11.3.1.1",
+      "11.2.5.1",
+      "11.4.6.1",
+      "11.4.2.1"
+    ],
+    "scriptTemplateTypes": 8,
+    "scriptVariants": 96,
+    "fullYearRoutes": 0,
+    "reviewStatus": "pending"
+  }
 }

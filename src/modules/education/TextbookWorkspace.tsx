@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import SchoolLearning from "./SchoolLearning";
 import EngineWorkspace from "@/modules/curriculum-engine/EngineWorkspace";
 import books from "@/data/education/textbooks.json";
 import {
@@ -23,7 +24,7 @@ export default function TextbookWorkspace() {
     [medium, setMedium] = useState(""),
     [track, setTrack] = useState("");
   const [selected, setSelected] = useState(
-    books.find((b) => b.id === "216-ru-11-2020-8")!.id,
+    books.find((b) => b.id === "216-ru-11-2020-9")!.id,
   );
   const [topic, setTopic] = useState(""),
     [section, setSection] = useState(""),
@@ -105,9 +106,10 @@ export default function TextbookWorkspace() {
       </h2>
       <p className="notice mt-5">
         91 запись из редакции перечня №216 от 14.07.2026. Каталог частичный:
-        другие языки обучения ещё не сверены. Оглавления не подтверждены.
-        Обложки не воспроизводятся без разрешения правообладателя. Карточка
-        книги не означает наличие курса.
+        другие языки обучения ещё не сверены. Для «Тіл-Байрақ», 11 класс,
+        доступны подтверждённые темы обеих частей и авторские уроки; полное
+        оглавление ещё не получено. Обложки не воспроизводятся без разрешения
+        правообладателя. Карточка книги не означает наличие курса.
       </p>
       <div className="grid sm:grid-cols-2 gap-4 mt-5">
         <label className="field">
@@ -210,6 +212,7 @@ export default function TextbookWorkspace() {
           </article>
         ))}
       </div>
+      <SchoolLearning key={selected} bookId={selected} />
       <form
         className="mt-8"
         onSubmit={(e) => {
@@ -320,8 +323,9 @@ export default function TextbookWorkspace() {
           </p>
           <p className="content-note">
             Темы до и после текущей доступны. Предыдущие темы не засчитаны
-            автоматически. У этой темы пока нет проверенного урока TIL; доступна
-            фиксация позиции и отдельная авторская мини-практика ниже.
+            автоматически. Авторские уроки по подтверждённым темам доступны в
+            блоке «Начать учебный урок» выше. Эта запись сама по себе фиксирует
+            позицию, а не запускает урок.
           </p>
           <label className="field mt-4">
             Режим работы

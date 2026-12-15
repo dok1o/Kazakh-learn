@@ -1,13 +1,15 @@
 # Textbook coverage — evidence, not catalogue size
 
 Catalogue: **91** records. Inspected source endpoints: **17** (often partial).
-**0 verified exact-edition TOCs, 0 executable textbook-specific lessons, 0 full-year textbook routes, 0 covers with confirmed republication permission.**
+**2 exact-edition partial structures (not full TOCs), 8 runnable original lessons (6 for grade 11 and 2 for grade 6), 0 full-year textbook routes, 0 permitted covers.**
 
-This is an incomplete discovery checkpoint, not completion of the mass-content request. Existing engine and original practice are preserved but not counted as textbook coverage.
+Available through the existing School textbook workspace: select Тіл-Байрақ (11, 2020) or Бәйшешек (6, 2018), choose a confirmed heading and start. Program fallback for grade 11 has two populated sections. Lesson work and completion are browser-local; all materials await methodological review. Script practice: 8 typed task kinds, 96 constrained variants. OCR and real AI generation are not connected.
+
+This is an incomplete discovery checkpoint, not completion of the mass-content request. Counts refer to original runnable lessons, not copied textbook text or human-reviewed publications.
 
 ## Reproduce and resume
 
-`node scripts/textbook-coverage.mjs` regenerates both reports from the catalogue.
+`node scripts/textbook-coverage.mjs` prints the current content summary and refuses to reset populated evidence to the earlier metadata-only baseline.
 `python3 scripts/discover-textbooks.py --html FILE --url SOURCE` extracts relevant table rows and original links from legally obtained HTML. `--fetch URL` is optional; `--refresh` bypasses cache. Snapshots, candidate registry and append-only attempt history are in ignored `.cache/textbook-discovery/`. Failed attempts preserve prior candidates. Import does not change admissions, publish TOCs, infer numbered topics, or mark human approval.
 
 The sandbox outbound host restrictions prevent direct publisher downloads with curl/Python. Page-reader previews were inspected, but PDF extraction is limited to 30 pages; end-of-book TOCs have not been obtained. EPUB binary extraction remains outstanding. Do not convert this infrastructure into a coverage claim.
@@ -56,7 +58,7 @@ Counts below are exact-edition counts. Empty search history means no individual 
 | 216-f3dce8613fcb0a4b | 11 / kk / both | Мектеп / 2020 | 0 / 0 / 0 / 0 / 0 / 0 | request-topic-title-or-private-reviewed-toc |
 | 216-ru-11-2020-7 | 11 / ru / both | Мектеп / 2020 | 0 / 0 / 0 / 0 / 0 / 0 | explicit-official-program-not-book-toc |
 | 216-ru-11-2020-8 | 11 / ru / both | Атамұра / 2020 | 0 / 0 / 0 / 0 / 0 / 0 | explicit-official-program-not-book-toc |
-| 216-ru-11-2020-9 | 11 / ru / both | Көкжиек-Горизонт / 2020 | 0 / 0 / 0 / 0 / 0 / 0 | explicit-official-program-not-book-toc |
+| 216-ru-11-2020-9 | 11 / ru / both | Көкжиек-Горизонт / 2020 | 0 / 6 / 18 / 6 / 0 / 0 | explicit-official-program-not-book-toc |
 | 216-2173d4aca182694a | 10 / kk / both | Жазушы / 2019 | 0 / 0 / 0 / 0 / 0 / 0 | request-topic-title-or-private-reviewed-toc |
 | 216-3fc36d353d408e54 | 10 / kk / stem | Арман-ПВ / 2019 | 0 / 0 / 0 / 0 / 0 / 0 | request-topic-title-or-private-reviewed-toc |
 | 216-527b51b4e31bd880 | 10 / kk / humanities | Мектеп / 2019 | 0 / 0 / 0 / 0 / 0 / 0 | request-topic-title-or-private-reviewed-toc |
@@ -106,7 +108,7 @@ Counts below are exact-edition counts. Empty search history means no individual 
 | 216-ru-7-2025-4 | 7 / ru / general | Көкжиек-Горизонт / 2025 | 0 / 0 / 0 / 0 / 0 / 0 | request-topic-title-or-private-reviewed-toc |
 | 216-062c72add315239c | 6 / kk / general | Жазушы / 2018 | 0 / 0 / 0 / 0 / 0 / 0 | request-topic-title-or-private-reviewed-toc |
 | 216-08e6d4ba47102a8f | 6 / kk / general | Арман-ПВ / 2018 | 0 / 0 / 0 / 0 / 0 / 0 | request-topic-title-or-private-reviewed-toc |
-| 216-5b4c537c1d9f8fe5 | 6 / ru / general | Көкжиек-Горизонт / 2018 | 0 / 0 / 0 / 0 / 0 / 0 | request-topic-title-or-private-reviewed-toc |
+| 216-5b4c537c1d9f8fe5 | 6 / ru / general | Көкжиек-Горизонт / 2018 | 0 / 2 / 0 / 2 / 0 / 0 | request-topic-title-or-private-reviewed-toc |
 | 216-8497488e3cbfc72e | 6 / kk / general | Арман-ПВ / 2018 | 0 / 0 / 0 / 0 / 0 / 0 | request-topic-title-or-private-reviewed-toc |
 | 216-a274eb2067df5309 | 6 / kk / general | Мектеп / 2018 | 0 / 0 / 0 / 0 / 0 / 0 | request-topic-title-or-private-reviewed-toc |
 | 216-b4b36fad1bf3136d | 6 / kk / general | Атамұра / 2018 | 0 / 0 / 0 / 0 / 0 / 0 | request-topic-title-or-private-reviewed-toc |
@@ -139,6 +141,6 @@ Counts below are exact-edition counts. Empty search history means no individual 
 
 - Obtain and verify exact-edition TOCs across all grades; do not use supplement indexes as complete TOCs.
 - Confirm source/objective alignment and author original lessons; native-language/methodological review remains required.
-- Wire actual topic-specific lesson starts, private OCR review and teacher КТЖ/current-topic synchronisation. These are not delivered by this checkpoint.
+- Topic-specific starts and private manual/TXT TOC review now work; private OCR and cloud teacher КТЖ/current-topic synchronisation remain outstanding.
 - Never replace an unknown numbered topic with an arbitrary lesson. Keep uploaded documents private.
 - No real AI run, human approval, push, merge or deployment is claimed.
