@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "observedOn": "2026-10-20",
+  "dateWarning": "Some returned official pages contain dates later than the environment date. Treat future-dated amendments as evidence requiring date/effectivity review, not as currently effective law.",
+  "sources": [
+    {"url":"https://www.gov.kz/org/edu/documents/details/892700?lang=ru","kind":"ministry-table","observation":"Partial chunks inspected; includes publisher links and 2026 editions. Full import outstanding. Some links mismatch title/publisher; identity verification mandatory."},
+    {"url":"https://www.gov.kz/org/edu/documents/details/892700?lang=kk","kind":"ministry-table","observation":"Grade 3 Arman-PV language row links to Atamura literary-reading books; reject automatic identity match."},
+    {"url":"https://www.gov.kz/org/edu/documents/details/353117?lang=ru","kind":"ministry-table","observation":"Historical electronic-book table, not current admission proof."},
+    {"url":"https://www.gov.kz/org/edu/documents/details/734002","kind":"ministry-table","observation":"Partial chunks inspected; contains direct Mektep, Atamura and Arman-PV links."},
+    {"url":"https://www.gov.kz/org/edu/documents/details/253262?lang=kk","kind":"ministry-table","observation":"Historical editions; not current admission proof."},
+    {"url":"https://old.adilet.zan.kz/rus/docs/G26HP000311","kind":"amendment","observation":"Returned text replaces Kazakh-medium grade 9 literature row 7 with 7-1: Р. Әлмұхан, Д. Оспан, Г. Бекболатқызы; 2026; Жазушы. Adds electronic Kazakh grade 9 language rows 2-1 (Topiq, Алматыкітап) and 2-2 (Ekitap, Арман-ПВ), literature 4-1 (Ekitap, Арман-ПВ). Paragraph 4 delays paragraphs six and twelve until 2027-01-01. Future-dated document: do not silently apply to active catalogue."},
+    {"url":"https://mektep.kz/36a0","kind":"publisher","grade":11,"observation":"Қазақ тілі мен әдебиеті 11 рус. 2020; EPUB download offered openly; TOC not yet extracted.","assets":["https://mektep.kz/userfiles/3c6c034009cd537acf5974b8242a60fe.epub"]},
+    {"url":"https://www.armanpv.com/_files/ugd/f18fa9_ecfdf098146a4f7bb2ca362b7b2aa3d4.pdf","kind":"publisher-preview","grade":11,"observation":"Title/copyright inspected: Қазақ тілі, ЖМБ; Т.Н. Ермекова, К.Ә. Бертілеуова, Р.Н. Мұнасаева; 2020; 144 pages; ISBN 978-601-318-295-7. TOC beyond available first 30 PDF pages; not confirmed."},
+    {"url":"https://www.armanpv.com/_files/ugd/f18fa9_eaa034bdb1c744a4b2e17f332d78246d.pdf","kind":"publisher-preview","grade":11,"observation":"Title/copyright inspected: Қазақ тілі, ҚГБ; Т.Н. Ермекова, Г.М. Найманбаева, Б.М. Найманбаева; 2020; 304 pages; ISBN 978-601-318-287-2. TOC not confirmed; damaged text encoding in preview."},
+    {"url":"https://expert.study-inn.kz/uchebniki-kaz","kind":"publisher-index","observation":"Open index links grades 11,10,9,8,7,6,5,3 and parts. Index contains contradictory grade text for bayterek81; inspect title pages before matching. bayterek91 now observed as actual index link, not independently verified edition."},
+    {"url":"https://atamuraweb.kz/books/qazaq_tili_11/","kind":"supplement-index","grade":11,"observation":"15 supplement links observed. Not a confirmed full textbook TOC or exact edition match."},
+    {"url":"https://atamuraweb.kz/books/qazaq_tili_10/","kind":"supplement-index","grade":10,"observation":"14 lesson supplement links in 5 sections; not full textbook TOC or confirmed edition match."},
+    {"url":"https://atamuraweb.kz/books/qazaq_tili_6/","kind":"supplement-index","grade":6,"observation":"10 sections of supplements; malformed lesson link /%3Ca observed. Not a full TOC."},
+    {"url":"https://ekitap.kz/","kind":"restricted-platform","observation":"Public FAQ requires school/personal paid access and explicitly prohibits textbook downloading/copying. Do not crawl protected content; points to armanpv.com for official downloads."},
+    {"url":"https://oqulyqtar.kz/","kind":"restricted-platform","observation":"Public landing page offers subscriptions and library; no edition-specific TOC obtained."},
+    {"url":"https://almatykitap.kz/","kind":"publisher-index","observation":"Public publisher site links Topiq; no title-specific TOC obtained."},
+    {"url":"https://zhazushy.kz/","kind":"publisher-index","observation":"Public publisher history describes Kazakh literature textbooks for grades 6,8,9,10,11; no TOC obtained."}
+  ]
+}
