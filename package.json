@@ -10,7 +10,12 @@
     "lint": "tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "test:e2e:sandbox": "node scripts/e2e-sandbox.mjs"
+    "test:e2e:sandbox": "node scripts/e2e-sandbox.mjs",
+    "validate:curriculum": "node scripts/validate-curriculum.mjs",
+    "export:curriculum": "node scripts/validate-curriculum.mjs --export",
+    "benchmark:validate": "node scripts/ai-benchmark.mjs",
+    "benchmark:run": "node scripts/ai-benchmark.mjs --run",
+    "doctor": "node scripts/doctor.mjs"
   },
   "dependencies": {
     "@fontsource/golos-text": "^5.1.0",
