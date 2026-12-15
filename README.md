@@ -99,3 +99,17 @@ Before real school use: qualified linguistic/methodological review, verified off
 Запуск: [QUICK_SETUP](docs/QUICK_SETUP.md); источники: [CURRICULUM_SOURCES](docs/CURRICULUM_SOURCES.md).
 Новые классы/задания и private Realtime требуют миграций 002/003 и staging-приёмки.
 Данные пилота и AI benchmark — drafts pending expert review, не сертифицированный полный курс.
+
+### Adaptive Curriculum Engine (partial content coverage)
+
+Modular deterministic registry/parser/mapper, dependency graph, knowledge model, adaptive practice, strict AI lesson contract, versioned cache and bounded server queue are implemented. The education workspace works without an AI connection. There are **0 published verified textbook structures**: the engine does not invent textbook contents. The catalogue still contains 91 edition/track records, not complete courses. See [CURRICULUM_ENGINE.md](docs/CURRICULUM_ENGINE.md) for algorithms, schemas, source limits, import commands and the actual acceptance matrix.
+
+```sh
+npm run engine:validate
+npm run engine:schemas
+python3 -m venv .venv
+.venv/bin/pip install -r scripts/requirements-curriculum.txt
+.venv/bin/python scripts/test-curriculum-import.py
+```
+
+No live AI run or educational-effectiveness result is claimed. New migration/Edge code has not been deployed.

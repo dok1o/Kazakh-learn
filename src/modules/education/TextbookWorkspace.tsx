@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import EngineWorkspace from "@/modules/curriculum-engine/EngineWorkspace";
 import books from "@/data/education/textbooks.json";
 import {
   diagnose,
@@ -119,7 +120,11 @@ export default function TextbookWorkspace() {
         </label>
         <label className="field">
           Класс каталога
-          <select aria-label="Класс каталога" value={grade} onChange={(e) => setGrade(e.target.value)}>
+          <select
+            aria-label="Класс каталога"
+            value={grade}
+            onChange={(e) => setGrade(e.target.value)}
+          >
             <option value="">Все классы</option>
             {Array.from({ length: 11 }, (_, i) => (
               <option key={i + 1}>{i + 1}</option>
@@ -432,6 +437,10 @@ export default function TextbookWorkspace() {
           )}
         </section>
       )}
+      <EngineWorkspace
+        bookId={state.current?.bookId ?? selected}
+        topicNumber={state.current?.number ?? null}
+      />
       <details className="mt-6">
         <summary>
           История позиций ({state.history.length}) — смена книги не удаляет её

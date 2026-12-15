@@ -1,0 +1,82 @@
+import type { KnowledgeNode, PracticeItem } from "./index";
+// Original TIL methodological proposal, NOT textbook sequence or verified prerequisite mapping.
+export const referenceGraph: KnowledgeNode[] = [
+  {
+    id: "vowel-harmony",
+    label: "Үндестік заңы",
+    kind: "grammar",
+    required: [],
+    recommended: [],
+    review: "pending",
+  },
+  {
+    id: "affix-choice",
+    label: "Қосымша таңдау",
+    kind: "grammar",
+    required: ["vowel-harmony"],
+    recommended: [],
+    review: "pending",
+  },
+  {
+    id: "locative",
+    label: "Жатыс септік",
+    kind: "grammar",
+    required: ["affix-choice"],
+    recommended: [],
+    review: "pending",
+  },
+  {
+    id: "sentence",
+    label: "Сөйлем құрау",
+    kind: "skill",
+    required: ["locative"],
+    recommended: [],
+    review: "pending",
+  },
+  {
+    id: "argument-writing",
+    label: "Дәлелді жазылым",
+    kind: "skill",
+    required: ["sentence"],
+    recommended: [],
+    review: "pending",
+  },
+];
+export const practiceBank: PracticeItem[] = [
+  {
+    id: "til-harmony-1",
+    skillId: "vowel-harmony",
+    question: "Қай сөзде жуан дауыстылар бар?",
+    choices: ["қала", "көл"],
+    answer: "қала",
+    explanation: "Қала сөзіндегі а — жуан дауысты дыбыс.",
+    difficulty: 1,
+  },
+  {
+    id: "til-affix-1",
+    skillId: "affix-choice",
+    question: "Көптік жалғауы: көл + …",
+    choices: ["дер", "дар"],
+    answer: "дер",
+    explanation: "Көл сөзінің соңғы дауыстысы жіңішке: көлдер.",
+    difficulty: 2,
+  },
+  {
+    id: "til-locative-1",
+    skillId: "locative",
+    question: "Мен … оқимын. (в школе)",
+    choices: ["мектепте", "мектептен"],
+    answer: "мектепте",
+    explanation: "Қайда? Мектепте. -те — жатыс септік жалғауы.",
+    difficulty: 2,
+  },
+  {
+    id: "til-locative-2",
+    skillId: "locative",
+    question: "Кітап … тұр. (на столе)",
+    choices: ["үстелде", "үстелге"],
+    answer: "үстелде",
+    explanation: "Қайда? Үстелде. -де заттың орнын білдіреді.",
+    difficulty: 2,
+  },
+];

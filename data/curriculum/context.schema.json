@@ -1,0 +1,283 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "contractVersion": {
+      "type": "number",
+      "const": 1
+    },
+    "curriculumId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "curriculumVersion": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "bookId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "bookEdition": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "grade": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 11
+    },
+    "subject": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "topicId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "topicTitle": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "objectiveIds": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      }
+    },
+    "objectives": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "grade": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 11
+          },
+          "subject": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "source": {
+            "type": "object",
+            "properties": {
+              "url": {
+                "type": "string",
+                "format": "uri"
+              },
+              "locator": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              },
+              "checkedAt": {
+                "type": "string",
+                "format": "date",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+              },
+              "rights": {
+                "type": "string",
+                "enum": [
+                  "metadata-only",
+                  "original",
+                  "licensed",
+                  "public-domain"
+                ]
+              }
+            },
+            "required": [
+              "url",
+              "locator",
+              "checkedAt",
+              "rights"
+            ],
+            "additionalProperties": false
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "extracted",
+              "verified"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "text",
+          "grade",
+          "subject",
+          "source",
+          "status"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "grammar": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      }
+    },
+    "difficulty": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5
+    },
+    "gaps": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      }
+    },
+    "knownSkills": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      }
+    },
+    "taskTypes": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "listening",
+          "speaking",
+          "reading",
+          "writing",
+          "grammar",
+          "vocabulary",
+          "mixed"
+        ]
+      }
+    },
+    "culture": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "explanationLanguage": {
+      "type": "string",
+      "enum": [
+        "kk",
+        "ru",
+        "en"
+      ]
+    },
+    "model": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "promptVersion": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "sources": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "locator": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "checkedAt": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+          },
+          "rights": {
+            "type": "string",
+            "enum": [
+              "metadata-only",
+              "original",
+              "licensed",
+              "public-domain"
+            ]
+          }
+        },
+        "required": [
+          "url",
+          "locator",
+          "checkedAt",
+          "rights"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "audience": {
+      "type": "string",
+      "const": "school"
+    },
+    "variant": {
+      "type": "string",
+      "enum": [
+        "base",
+        "personal"
+      ]
+    }
+  },
+  "required": [
+    "contractVersion",
+    "curriculumId",
+    "curriculumVersion",
+    "bookId",
+    "bookEdition",
+    "grade",
+    "subject",
+    "topicId",
+    "topicTitle",
+    "objectiveIds",
+    "objectives",
+    "grammar",
+    "difficulty",
+    "gaps",
+    "knownSkills",
+    "taskTypes",
+    "culture",
+    "explanationLanguage",
+    "model",
+    "promptVersion",
+    "sources",
+    "audience",
+    "variant"
+  ],
+  "additionalProperties": false
+}

@@ -16,6 +16,12 @@ jobs:
       - run: npm ci
       - run: npm run validate:curriculum
       - run: npm run benchmark:validate
+      - run: npm run engine:validate
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r scripts/requirements-curriculum.txt
+      - run: npm run engine:imports:test
       - run: npm test
       - run: npm run build
       - run: npm run test:e2e:sandbox

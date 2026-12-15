@@ -10,3 +10,6 @@ playwright-report/
 .env
 .env.*.local
 supabase/.temp/
+.venv/
+__pycache__/
+*.pyc

@@ -1,0 +1,292 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "number",
+      "const": 1
+    },
+    "topicId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "curriculumVersion": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "objectiveIds": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      }
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "introduction": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "theory": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "grammar": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "vocabulary": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "term": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "meaning": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          }
+        },
+        "required": [
+          "term",
+          "meaning"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "examples": {
+      "minItems": 2,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      }
+    },
+    "listening": {
+      "type": "object",
+      "properties": {
+        "script": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "audioUrl": {
+          "type": "null"
+        },
+        "mode": {
+          "type": "string",
+          "const": "teacher-read-script"
+        }
+      },
+      "required": [
+        "script",
+        "audioUrl",
+        "mode"
+      ],
+      "additionalProperties": false
+    },
+    "tasks": {
+      "minItems": 5,
+      "maxItems": 30,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "skill": {
+            "type": "string",
+            "enum": [
+              "listening",
+              "speaking",
+              "reading",
+              "writing",
+              "grammar",
+              "vocabulary",
+              "mixed"
+            ]
+          },
+          "question": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "choices": {
+            "maxItems": 8,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4000
+            }
+          },
+          "answers": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4000
+            }
+          },
+          "explanation": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "criteria": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "difficulty": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          }
+        },
+        "required": [
+          "id",
+          "skill",
+          "question",
+          "choices",
+          "answers",
+          "explanation",
+          "criteria",
+          "difficulty"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "extraPractice": {
+      "minItems": 1,
+      "maxItems": 10,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "skill": {
+            "type": "string",
+            "enum": [
+              "listening",
+              "speaking",
+              "reading",
+              "writing",
+              "grammar",
+              "vocabulary",
+              "mixed"
+            ]
+          },
+          "question": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "choices": {
+            "maxItems": 8,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4000
+            }
+          },
+          "answers": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4000
+            }
+          },
+          "explanation": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "criteria": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "difficulty": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          }
+        },
+        "required": [
+          "id",
+          "skill",
+          "question",
+          "choices",
+          "answers",
+          "explanation",
+          "criteria",
+          "difficulty"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "sourceUrls": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uri"
+      }
+    },
+    "ageReview": {
+      "type": "string",
+      "const": "pending"
+    },
+    "methodologyStatus": {
+      "type": "string",
+      "const": "pending-review"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "topicId",
+    "curriculumVersion",
+    "objectiveIds",
+    "title",
+    "introduction",
+    "theory",
+    "grammar",
+    "vocabulary",
+    "examples",
+    "listening",
+    "tasks",
+    "extraPractice",
+    "sourceUrls",
+    "ageReview",
+    "methodologyStatus"
+  ],
+  "additionalProperties": false
+}

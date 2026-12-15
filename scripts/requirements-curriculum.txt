@@ -1,0 +1,2 @@
+# Optional local PDF extraction. No copyrighted documents are bundled.
+pypdf==6.1.3

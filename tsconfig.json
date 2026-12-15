@@ -21,13 +21,15 @@
     ],
     "paths": {
       "@/*": ["./src/*"]
-    }
+    },
+    "allowImportingTsExtensions": true
   },
   "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
   "exclude": [
     "node_modules",
     "supabase/functions/generate-lesson",
     "supabase/functions/delete-account",
-    "supabase/functions/_shared/http.ts"
+    "supabase/functions/_shared/http.ts",
+    "supabase/functions/curriculum-lesson"
   ]
 }
