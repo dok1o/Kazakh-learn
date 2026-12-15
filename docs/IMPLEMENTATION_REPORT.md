@@ -1,5 +1,62 @@
 # TIL 2.0 — отчёт о реализации
 
+## Продолжение от 20.10.2026 — актуальный статус
+
+Изменения внесены в текущую ветку без push/merge/deploy. Это **реальная реализация нескольких следующих модулей, но не закрытие всех 22 разделов запроса**. Недостающие вещи ниже отделены от внешних зависимостей: не все ограничения объясняются отсутствием ключей.
+
+### Что добавлено
+
+| Функция | Реализация / файлы | Проверено | Ограничение |
+|---|---|---|---|
+| Источники/пилот 11 | `src/data/education/*.json`, CSV, `Curriculum.tsx`, `scripts/validate-curriculum.mjs` | Связи/ID/исходные тексты; браузерный путь и 7 ширин | 9 книг всего (3 для 11), 8 целей, 13 тем, 1 урок. Не полный каталог/курс; будущая ноябрьская редакция не считается действующей |
+| Культурный оригинальный урок | Жетісу, словарь, есімше, 4 навыка, rubric/revision, 45-мин ҚМЖ | JSON и отображение | Pending review, без аудиозаписи и учительской подписи |
+| Классы | `Classroom.tsx`, миграция 003 | SQL права/членство/изоляция | UI на настоящем backend ещё не тестировался; QR содержит код, не deep link; нет удаления отдельного участника |
+| Задания | 7 типов, whole/subset, instructions/rubric/due, серверные статусы, drafts/submit/review/revision/resubmit/history/archive | SQL полный цикл, stale version, outsider/member проверки | Все типы имеют текстовый ответ. Нет аудио/Storage, AI recommendations или отдельного gradebook. Due отображается, поздняя сдача разрешена; официальных оценок нет |
+| Private Realtime | Миграция 002, server triggers invalidation; Live перечитывает RPC, coalesces события, восстановление при reconnect/online/visibility; disconnected fallback 30с | SQL policy/trigger test с транспортной заглушкой | WebSocket и managed Supabase не запускались; нет полной multi-context/expiry/load приёмки |
+| Presentation | Отдельная ветвь UI 16:9 без teacher-control/форм ответа | TypeScript/build | Не проверено на физической доске; отдельный control экран нужен для управления; полный культурный storyboard/аудио/агрегаты не сделаны |
+| Собственный AI adapter | `_shared/kazakh-ai.mjs`, Edge generate-lesson; только явные KAZAKH_AI_* | 16 fixture/scenario tests, Deno | Нет вызова реальной модели. REST имеет документированный контракт, streaming=false. 9 контрактов не равны 9 готовым UI |
+| Benchmark | 104 оригинальных кейса / 13 категорий; CLI реальные запросы с opt-in, JSON/CSV/HTML фактических ответов | Валидация набора | Источники эталонов частично пусты; экспертная валидация pending, качества/побед не заявляем; нет comparison dashboard |
+| Setup/диагностика | QUICK_SETUP, doctor, preferred publishable key, CI data validation | doctor без вывода значений, build | Docker не найден; CLI init/reset и cloud setup не выполнены, seeds Auth отсутствуют |
+| Доступность | Усилены ink3/plum контрасты после обнаруженного axe fail | Повторный прогон 27/27 E2E | Автоматические проверки не заменяют ручную доступность |
+
+### Классификация требований 1–22 после повторного аудита
+
+- **1:** аудит выполнен, матрица здесь; внешняя приёмка отдельно.
+- **2–5:** частично: источники/данные/скрипт/пилот; полный каталог 1–11, полный импорт/дедуп из официальных DOCX и все цели отсутствуют. Нужна независимая работа, не только credentials.
+- **6:** частично: исходный культурный урок/маршрут; не вся школьная и teacher/board среда.
+- **7–8:** серверный текстовый цикл и UI реализованы; SQL протестирован, UI/backend соединение не принято; файлы/аудио/рекомендации/управление отдельным членством отсутствуют.
+- **9–10:** private transport код реализован; реальные много-клиентские проверки не выполнены; Presentation частичный.
+- **11–12:** миграции/роли/Auth основа есть; Docker/чистый Supabase/Google/Storage/ongoing sync/seed/полные privacy процессы не завершены. Юридическая и owner-настройка обязательны.
+- **13–14:** адаптер + 9 контрактов + 104 кейса/runner есть; реальная модель, все UI, reference/expert verification и сравнительная визуализация не приняты.
+- **15:** новые Curriculum/Classroom подписи KK/RU/EN, но старый School/Live/Studio всё ещё частично KK→RU fallback, technical English остаётся. Полной локализации и missing-key tests нет.
+- **16:** данные не выдают самостоятельного одобрения; полный методический workflow не реализован. Studio reviewed не является независимой аттестацией.
+- **17:** основа прежнего editorial дизайна сохранена, contrast исправлен; новые cloud UI требуют ручной дизайнерской/мобильной приёмки на реальных данных.
+- **18:** локальная регрессия расширена; cloud multi-browser не выполнен.
+- **19:** доступен честный локальный сценарий и скрипты 3/5/10 минут; connected showcase/AI/seeded analytics отсутствуют.
+- **20:** реальные команды/setup/secret-safe doctor документированы; некоторые operator workflows не выполнены и явно помечены.
+- **21–22:** документация/матрица обновлены; финальная приёмка всего продукта не заявлена.
+
+### Реально выполненные проверки этой итерации
+
+- `npm test`: **60/60**, включая 18 SQL и 16 AI transport/scenario tests.
+- `npm run test:e2e:sandbox`: **27/27**, Chromium, 7 ширин (320–1440), 2 axe сценария. Первоначальный прогон дал 19/20 из-за contrast; исправлено в CSS, повторный полный прогон прошёл.
+- Корневая сборка и `BASE_PATH=/Kazakh-learn npm run build`: успешны, static export сохранён.
+- `npm run lint`: прошёл; Deno check обеих Edge функций прошёл.
+- `validate:curriculum`, `export:curriculum`, `benchmark:validate`: прошли. Benchmark **не запускал модель**.
+- `doctor`: публичный URL/ключ и AI не заданы; networkTested=false. Docker не обнаружен.
+
+### Что требуется от владельца, а что ещё от реализации
+
+**Owner:** одобренный сервер/место хранения, public URL/key, реальные синтетические аккаунты и teacher role, SMTP/Google, own AI endpoint/protocol/model/server secret, независимые педагог/носитель/юрист. Секреты вводить через server environment/manager, не чат.
+
+**Незавершённая реализация независимо от owner:** полный каталог/цели/курс, импорт DOCX, полноценные audio/material Storage, continuous sync, полный review workflow, полная локализация, эталонные источники benchmark/экспертный импорт/сравнения, Auth seed, развитая board-storyboard и дополнительные браузерные тесты. Не выдаём этот этап за завершённую экосистему.
+
+Подробнее: [QUICK_SETUP](QUICK_SETUP.md), [CURRICULUM_SOURCES](CURRICULUM_SOURCES.md), [CURRICULUM_COVERAGE](CURRICULUM_COVERAGE.md), [AI_INTEGRATION](AI_INTEGRATION.md), [AI_BENCHMARK](AI_BENCHMARK.md), [METHODOLOGY_REVIEW](METHODOLOGY_REVIEW.md), [PRIVACY_PILOT](PRIVACY_PILOT.md), [COMPETITION_DEMO](COMPETITION_DEMO.md), [ACCEPTANCE_CHECKLIST](ACCEPTANCE_CHECKLIST.md).
+
+---
+
+## Архив: отчёт предыдущего фундамента (не текущая приёмка новых функций)
+
 ## Статус
 
 Ветка `arena/dbfc81db-kazakh-learn`. Реализован и проверен рабочий фундамент модернизации с локальными образовательными инструментами и кодом облачного пилота. **Это не полная готовность всей школьной экосистемы из технического задания.** Production-сайт не обновлялся, merge и push не выполнялись.

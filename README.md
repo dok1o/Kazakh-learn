@@ -92,3 +92,10 @@ tests/cloud/                 Opt-in three-client staging room contract (not run 
 Do not deploy or merge without owner review. `.github/workflows/validate.yml` only validates. The Pages workflow is manual, main-only and requires approval. Configure public Supabase build variables only after staging acceptance; server secrets must never enter the frontend or Git repository.
 
 Before real school use: qualified linguistic/methodological review, verified official curriculum sources, independent security review, Kazakhstan legal/consent/hosting assessment, real-device Safari/Android/accessibility testing and real cloud multi-client acceptance are required. No fabricated schools, student counts, testimonials or accreditation claims are included.
+
+## Продолжение школьного пилота
+
+Актуальные границы и результаты: [IMPLEMENTATION_REPORT](docs/IMPLEMENTATION_REPORT.md).
+Запуск: [QUICK_SETUP](docs/QUICK_SETUP.md); источники: [CURRICULUM_SOURCES](docs/CURRICULUM_SOURCES.md).
+Новые классы/задания и private Realtime требуют миграций 002/003 и staging-приёмки.
+Данные пилота и AI benchmark — drafts pending expert review, не сертифицированный полный курс.

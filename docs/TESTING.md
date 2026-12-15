@@ -86,3 +86,7 @@ Executed after a clean `npm ci` and the final dependency updates:
 An initial browser run could not launch due to missing shared libraries; the sandbox launcher now extracts the runtime shipped with the npm browser package. A later reload test initially overwrote its own session fixture on every navigation; the fixture was corrected to seed once, and the full 19-test suite was rerun successfully. No failed test is represented as passing.
 
 Do not infer cloud acceptance or measured Core Web Vitals from a static build or passing unit tests. Validation CI runs tests, browser workflows and both root and Pages-subpath builds; production deployment is separate and manual.
+
+## Продолжение 20.10.2026
+
+Выполнено: 60/60 Vitest (18 SQL; 16 AI fixture/scenario), 27/27 Chromium E2E, root и BASE_PATH builds, TypeScript, Deno обеих функций. Добавлены пилот/7 mobile widths; contrast fail исправлен с повторным полным прогоном. SQL Realtime использует прозрачную транспортную заглушку: не WebSocket приёмка. Classes UI, настоящий Supabase/Docker/Google/own model не протестированы. Полный список — ACCEPTANCE_CHECKLIST.md.

@@ -1,3 +1,5 @@
+> Актуализация продолжения: см. [QUICK_SETUP.md](QUICK_SETUP.md). Миграции 002/003 добавляют private Realtime и задания; AI переменные теперь KAZAKH_AI_*. Старые результаты приёмки не доказывают работу новых функций на облаке.
+
 # Setup and deployment
 
 ## Local review (no services)
@@ -41,9 +43,10 @@ Review the Edge source and provider data-processing terms before deployment. The
 Set secrets **in the Supabase server secret manager**, not frontend `.env`:
 
 - `ALLOWED_ORIGINS=https://dok1o.github.io` (comma-separated approved origins; origin has no path).
-- `AI_ENDPOINT`: approved HTTPS chat-completions endpoint.
-- `AI_MODEL`: approved model identifier.
-- `AI_API_KEY`: server-only provider credential.
+- `KAZAKH_AI_BASE_URL`: full approved HTTPS generation endpoint.
+- `KAZAKH_AI_MODEL`: own model identifier.
+- `KAZAKH_AI_API_KEY`: server-only provider credential.
+- `KAZAKH_AI_PROVIDER`: explicitly openai-compatible or rest.
 
 Supabase provides its own server `SUPABASE_URL`, anon key and service role key to Edge Functions. Never paste credentials in chat, commit them, or give them a `NEXT_PUBLIC_` prefix.
 
@@ -64,7 +67,7 @@ Generation: verified teacher only, max 20 reservations/day/user, source bound 30
 2. Second browser/device signs in as a different learner and enters the code or scans the actual QR.
 3. Board shows only participant count and aggregate results. Start, pause, switch blocks, finish.
 4. Confirm a learner cannot answer while paused, cannot read accepted answers and cannot control the room. Submit the same response twice: count must remain one.
-5. Refresh both clients, interrupt network, reconnect, and verify stage recovery. Pilot transport is 2.5-second server polling; this is **not** WebSocket Realtime.
+5. Refresh both clients, interrupt network, reconnect, and verify stage recovery. Current client uses private Realtime invalidations plus authoritative RPC reads, with a 30-second disconnected fallback. Real WebSocket acceptance is still pending.
 6. A third teacher must not access or control the room. Codes expire after four hours; code guesses are limited server-side.
 7. Verify numeric aggregate CSV; no public individual error list or rankings.
 
