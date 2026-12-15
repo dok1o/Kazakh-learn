@@ -6,11 +6,13 @@ import type { NextConfig } from "next";
  * The deploy workflow passes BASE_PATH=/Kazakh-learn; locally and in
  * the dev preview it stays empty, so nothing changes there.
  */
-const rawBase = process.env.BASE_PATH ?? process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+const rawBase =
+  process.env.BASE_PATH ?? process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const basePath = rawBase ? `/${rawBase.replace(/^\/+|\/+$/g, "")}` : "";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  env: { NEXT_PUBLIC_BASE_PATH: basePath },
   // Allow the Arena live-preview proxy host during development
   allowedDevOrigins: ["*.e2b.app"],
   // Fully static export -> `out/`, deployable to GitHub Pages

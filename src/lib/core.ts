@@ -1,11 +1,14 @@
 /* Audio, validation, SRS — small, honest, testable modules. */
 "use client";
 
-/** Speak Kazakh text via Web Speech API. Prefers a kk-KZ voice,
- *  falls back to a Cyrillic-capable voice. Returns false when
- *  no speech synthesis is available (UI shows an honest notice). */
-export function speak(text: string, opts?: { rate?: number; lang?: string }): boolean {
-  if (typeof window === "undefined" || !("speechSynthesis" in window)) return false;
+/** Speak Kazakh only with a genuine Kazakh system voice.
+ * Returns false when unavailable; never substitute another language. */
+export function speak(
+  text: string,
+  opts?: { rate?: number; lang?: string },
+): boolean {
+  if (typeof window === "undefined" || !("speechSynthesis" in window))
+    return false;
   try {
     window.speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
@@ -13,9 +16,8 @@ export function speak(text: string, opts?: { rate?: number; lang?: string }): bo
     const lang = opts?.lang ?? "kk-KZ";
     const voice =
       voices.find((v) => v.lang.toLowerCase().startsWith(lang.slice(0, 2))) ||
-      voices.find((v) => v.lang.toLowerCase().startsWith("kk")) ||
-      voices.find((v) => v.lang.toLowerCase().startsWith("ru")) ||
-      voices.find((v) => v.lang.toLowerCase().startsWith("tr"));
+      voices.find((v) => v.lang.toLowerCase().startsWith("kk"));
+    if (!voice) return false;
     if (voice) u.voice = voice;
     u.lang = voice?.lang ?? lang;
     u.rate = opts?.rate ?? 0.88;
@@ -27,7 +29,13 @@ export function speak(text: string, opts?: { rate?: number; lang?: string }): bo
 }
 
 export function speechAvailable(): boolean {
-  return typeof window !== "undefined" && "speechSynthesis" in window;
+  return (
+    typeof window !== "undefined" &&
+    "speechSynthesis" in window &&
+    window.speechSynthesis
+      .getVoices()
+      .some((v) => v.lang.toLowerCase().startsWith("kk"))
+  );
 }
 
 /** Answer validation: Unicode-normalised, case-insensitive,
@@ -46,13 +54,23 @@ export function checkTyped(input: string, accepted: string[]): boolean {
   return accepted.some((a) => normalizeAnswer(a) === n);
 }
 export function checkTokens(placed: string[], answer: string[]): boolean {
-  return placed.length === answer.length && placed.every((t, i) => normalizeAnswer(t) === normalizeAnswer(answer[i]));
+  return (
+    placed.length === answer.length &&
+    placed.every((t, i) => normalizeAnswer(t) === normalizeAnswer(answer[i]))
+  );
 }
 
 /* ---- Spaced repetition (documented deterministic scheduler, Leitner-style) ----
    Boxes 0..5 → intervals: 10min, 1d, 3d, 7d, 21d, 60d.
    Correct → box+1; wrong → box 0. New words start at box 0, due now. */
-export const SRS_INTERVALS_MS = [10 * 60e3, 24 * 3600e3, 3 * 24 * 3600e3, 7 * 24 * 3600e3, 21 * 24 * 3600e3, 60 * 24 * 3600e3];
+export const SRS_INTERVALS_MS = [
+  10 * 60e3,
+  24 * 3600e3,
+  3 * 24 * 3600e3,
+  7 * 24 * 3600e3,
+  21 * 24 * 3600e3,
+  60 * 24 * 3600e3,
+];
 
 export interface VocabState {
   box: number;
@@ -66,8 +84,14 @@ export interface VocabState {
 export function newVocabState(now = Date.now()): VocabState {
   return { box: 0, due: now, seen: 0, correct: 0, wrong: 0, firstSeen: now };
 }
-export function gradeVocab(state: VocabState, correct: boolean, now = Date.now()): VocabState {
-  const box = correct ? Math.min(state.box + 1, SRS_INTERVALS_MS.length - 1) : 0;
+export function gradeVocab(
+  state: VocabState,
+  correct: boolean,
+  now = Date.now(),
+): VocabState {
+  const box = correct
+    ? Math.min(state.box + 1, SRS_INTERVALS_MS.length - 1)
+    : 0;
   return {
     ...state,
     box,
@@ -77,7 +101,9 @@ export function gradeVocab(state: VocabState, correct: boolean, now = Date.now()
     wrong: state.wrong + (correct ? 0 : 1),
   };
 }
-export function masteryLabel(box: number): "new" | "learning" | "familiar" | "mastered" {
+export function masteryLabel(
+  box: number,
+): "new" | "learning" | "familiar" | "mastered" {
   if (box <= 0) return "new";
   if (box <= 2) return "learning";
   if (box <= 4) return "familiar";
@@ -87,7 +113,7 @@ export function masteryLabel(box: number): "new" | "learning" | "familiar" | "ma
 export function shuffle<T>(arr: T[], seed?: number): T[] {
   const a = [...arr];
   let s = seed ?? Math.floor(Math.random() * 1e9);
-  const rand = () => ((s = (s * 1664525 + 1013904223) % 4294967296) / 4294967296);
+  const rand = () => (s = (s * 1664525 + 1013904223) % 4294967296) / 4294967296;
   for (let i = a.length - 1; i > 0; i--) {
     const j = Math.floor(rand() * (i + 1));
     [a[i], a[j]] = [a[j], a[i]];

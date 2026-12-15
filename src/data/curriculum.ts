@@ -467,12 +467,12 @@ export const GRAMMAR: GrammarTopic[] = [
     blurbEn:"Kazakh vowels come in two families, and suffixes must match the family of the root word.", blurbRu:"Гласные делятся на твёрдые и мягкие, и суффиксы подстраиваются под корень.",
     bodyEn:[
       "Back (hard) vowels: А, О, Ұ, Ы. Front (soft) vowels: Ә, Е, Ө, Ү, І.",
-      "Most suffixes exist in pairs. The plural is -ЛАР after back vowels and -ЛЕР after front vowels.",
+      "Plural suffixes have six forms: -лар/-лер, -дар/-дер, -тар/-тер. Vowel harmony selects а or е; the final sound of the stem selects л, д or т.",
       "You already know examples: сөз → сөздер (words, front Ө) and кітап → кітаптар (books, back А; here -тар because К…П ends in a voiceless consonant).",
     ],
     bodyRu:[
       "Твёрдые гласные: А, О, Ұ, Ы. Мягкие: Ә, Е, Ө, Ү, І.",
-      "Большинство суффиксов парные: множественное число — -ЛАР после твёрдых и -ЛЕР после мягких.",
+      "У множественного числа шесть вариантов: -лар/-лер, -дар/-дер, -тар/-тер. Гармония гласных определяет а/е, а конечный звук основы — л/д/т.",
       "Примеры: сөз → сөздер (слова), кітап → кітаптар (книги; -тар из-за глухого конечного согласного).",
     ],
     examples:[
@@ -488,11 +488,11 @@ export const GRAMMAR: GrammarTopic[] = [
     titleEn:"Мен, сен, сіз — people and politeness", titleRu:"Мен, сен, сіз — люди и вежливость",
     blurbEn:"Three small words carry respect. Choosing between сен and сіз is choosing a relationship.", blurbRu:"Три маленьких слова несут уважение. Выбор между сен и сіз — выбор дистанции.",
     bodyEn:[
-      "Мен = I. Сен = you (one friend, someone younger). Сіз = you (polite, or several people). Ол = he/she — no gender.",
+      "Мен = I. Сен = you (one friend, someone younger). Сіз = you (polite singular); сіздер is polite plural. Ол = he/she — no gender.",
       "When in doubt, use Сіз. Elders and teachers are always Сіз.",
     ],
     bodyRu:[
-      "Мен = я. Сен = ты (другу, младшему). Сіз = вы (вежливо или нескольким). Ол = он/она.",
+      "Мен = я. Сен = ты (другу, младшему). Сіз = вежливое обращение к одному человеку; сіздер — вежливое множественное число. Ол = он/она.",
       "Сомневаетесь — выбирайте Сіз. Старшим и учителям всегда Сіз.",
     ],
     examples:[
