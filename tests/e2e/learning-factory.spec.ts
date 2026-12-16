@@ -196,3 +196,71 @@ test("every official grade 11 unit opens its own intended material", async ({
   }
   await expect(r.getByRole("article")).toContainText("Бос уақыт");
 });
+
+test("multipage text PDF stays local, respects page bounds and does not overwrite corrected text on failure", async ({
+  page,
+}) => {
+  test.setTimeout(60000);
+  await page.goto("/");
+  const pdfPage = await page.context().newPage();
+  await pdfPage.setContent(
+    `<style>body{font:20px sans-serif}section{break-after:page}</style><section>1. Қазақ тілі және әдебиеті. Оқылым мен жазылым.</section><section>25. Қазақстандағы экотуризмнің дамуы. Табиғат пен адам.</section><div>26. Қаладағы қоғамдық көлік. Күнделікті қауіпсіз сапар.</div>`,
+  );
+  const pdf = await pdfPage.pdf({ format: "A4" });
+  await pdfPage.close();
+  const external: string[] = [];
+  page.on("request", (r) => {
+    if (
+      !r.url().startsWith("http://127.0.0.1:3000") &&
+      !/^(data|blob):/.test(r.url())
+    )
+      external.push(r.url());
+  });
+  await page.locator(".direction").nth(1).getByRole("button").click();
+  const r = page.getByRole("region", {
+    name: "Школьные уроки TIL",
+    exact: true,
+  });
+  await r
+    .getByRole("button", { name: "Моё оглавление / программа учителя" })
+    .click();
+  await r
+    .getByText("TOC photo or PDF — local recognition", { exact: true })
+    .click();
+  const upload = r.getByLabel("Permitted photo / PDF", { exact: true });
+  await upload.setInputFiles({
+    name: "synthetic-three-pages.pdf",
+    mimeType: "application/pdf",
+    buffer: pdf,
+  });
+  await r.getByRole("checkbox", { name: /I have the right/ }).check();
+  await r.getByLabel("First PDF page", { exact: true }).fill("2");
+  await r.getByLabel("Number of pages", { exact: true }).fill("2");
+  await r.getByRole("button", { name: "Recognize on device" }).click();
+  await expect(r).toContainText("Text received.");
+  const corrected = r.getByLabel("Проверить и исправить темы");
+  await expect(corrected).toHaveValue(/25\./);
+  await expect(corrected).toHaveValue(/26\./);
+  expect(await corrected.inputValue()).not.toContain("1. Қазақ");
+  await corrected.fill("25. Қазақстандағы экотуризмнің дамуы");
+  await r.getByLabel("First PDF page", { exact: true }).fill("8");
+  await r.getByRole("button", { name: "Recognize on device" }).click();
+  await expect(r).toContainText("The first page is outside this PDF.");
+  await expect(corrected).toHaveValue("25. Қазақстандағы экотуризмнің дамуы");
+  await upload.setInputFiles({
+    name: "damaged.pdf",
+    mimeType: "application/pdf",
+    buffer: Buffer.from("not-a-PDF"),
+  });
+  await r.getByRole("button", { name: "Recognize on device" }).click();
+  await expect(
+    r.getByRole("button", { name: "Recognize on device" }),
+  ).toBeEnabled();
+  await expect(corrected).toHaveValue("25. Қазақстандағы экотуризмнің дамуы");
+  await r.getByRole("button", { name: "Подтвердить личную структуру" }).click();
+  const current = r.getByLabel("Текущая тема личного плана");
+  await expect(current).toHaveValue("");
+  await current.selectOption("25. Қазақстандағы экотуризмнің дамуы");
+  await expect(current).toHaveValue("25. Қазақстандағы экотуризмнің дамуы");
+  expect(external).toEqual([]);
+});

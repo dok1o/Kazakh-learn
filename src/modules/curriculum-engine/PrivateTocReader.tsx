@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useStore } from "@/lib/store";
 import { learningText } from "@/lib/learning-i18n";
 export default function PrivateTocReader({
@@ -8,6 +8,13 @@ export default function PrivateTocReader({
   onText: (text: string) => void;
 }) {
   const { state } = useStore();
+  const controller = useRef<AbortController | null>(null);
+  useEffect(
+    () => () => {
+      controller.current?.abort();
+    },
+    [],
+  );
   const t = (key: Parameters<typeof learningText>[1]) =>
     learningText(state.locale, key);
   const [file, setFile] = useState<File | null>(null),
@@ -41,6 +48,7 @@ export default function PrivateTocReader({
             min={1}
             max={9999}
             value={start}
+            disabled={busy}
             onChange={(e) => setStart(Number(e.target.value))}
           />
         </label>
@@ -51,6 +59,7 @@ export default function PrivateTocReader({
             min={1}
             max={3}
             value={pages}
+            disabled={busy}
             onChange={(e) => setPages(Number(e.target.value))}
           />
         </label>
@@ -59,6 +68,7 @@ export default function PrivateTocReader({
         <input
           type="checkbox"
           checked={allowed}
+          disabled={busy}
           onChange={(e) => setAllowed(e.target.checked)}
         />
         {t("ocrRights")}
@@ -69,27 +79,51 @@ export default function PrivateTocReader({
         disabled={!file || !allowed || busy}
         onClick={async () => {
           if (!file) return;
+          const operation = new AbortController();
+          controller.current = operation;
           setBusy(true);
           setStatus(t("ocrLoading"));
           try {
             const { recognizePrivateToc } = await import("./private-ocr");
+            if (operation.signal.aborted) return;
             const text = await recognizePrivateToc(file, {
+              signal: operation.signal,
               locale: state.locale,
               startPage: start,
               pages,
               onProgress: setStatus,
             });
+            if (operation.signal.aborted) return;
             onText(text);
             setStatus(t("ocrReady"));
           } catch (e) {
-            setStatus(e instanceof Error ? e.message : t("ocrError"));
+            setStatus(
+              operation.signal.aborted
+                ? t("ocrCancelled")
+                : e instanceof Error
+                  ? e.message
+                  : t("ocrError"),
+            );
           } finally {
-            setBusy(false);
+            if (controller.current === operation) {
+              setBusy(false);
+              controller.current = null;
+              if (operation.signal.aborted) setStatus(t("ocrCancelled"));
+            }
           }
         }}
       >
         {t(busy ? "ocrBusy" : "ocrRun")}
       </button>
+      {busy && (
+        <button
+          type="button"
+          className="underline px-4 py-3"
+          onClick={() => controller.current?.abort()}
+        >
+          {t("ocrCancel")}
+        </button>
+      )}
       <p role="status">{status}</p>
     </details>
   );

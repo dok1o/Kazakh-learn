@@ -1,3 +1,4 @@
+import { culturalVocabulary, culturalLessons } from "./cultural-modules";
 /* ============================================================
    TIL curriculum — data-driven content engine.
    Kazakh (Cyrillic) with EN/RU explanations.
@@ -10,6 +11,7 @@ export interface Vocab {
   kz: string;
   en: string;
   ru: string;
+  meaningKk?: string;
   /** pronunciation aid in Latin letters — a learning helper, not an official standard */
   tr: string;
   pos: string;
@@ -88,6 +90,8 @@ export const VOCAB: Vocab[] = [
   { id:"sabaq", kz:"Сабақ", en:"Lesson", ru:"Урок", tr:"sabaq", pos:"noun", exKz:"Сабақ басталды.", exEn:"The lesson has started.", exRu:"Урок начался.", chapter:3 },
 ];
 
+VOCAB.push(...culturalVocabulary);
+
 export const vocabById = Object.fromEntries(VOCAB.map((v) => [v.id, v]));
 
 /* ---------------- Exercises ---------------- */
@@ -101,7 +105,7 @@ export interface Exercise {
   /** main Kazakh text (teach/listen/mc prompt) */
   kz?: string;
   /** meaning prompt for reverse/tiles */
-  en?: string; ru?: string;
+  en?: string; ru?: string; kk?: string;
   /** option vocab ids (mc/listen/fill) */
   options?: string[];
   answerId?: string;
@@ -117,7 +121,7 @@ export interface Exercise {
   speaker?: string; lineKz?: string; lineEn?: string; lineRu?: string;
   replyOptions?: { kz: string; en: string; ru: string }[]; replyAnswer?: number;
   /** explanation shown after checking */
-  explainEn: string; explainRu: string;
+  explainEn: string; explainRu: string; explainKk?: string;
   isNew?: boolean;
 }
 
@@ -125,8 +129,8 @@ const E = (e: Exercise) => e;
 
 export interface Lesson {
   id: string; chapterId: number;
-  titleEn: string; titleRu: string;
-  objectiveEn: string; objectiveRu: string;
+  titleEn: string; titleRu: string; titleKk?: string;
+  objectiveEn: string; objectiveRu: string; objectiveKk?: string;
   icon: string; minutes: number;
   newVocab: string[];
   exercises: Exercise[];
@@ -364,7 +368,7 @@ export const LESSONS: Lesson[] = [
 vocabById["zhoq2"] = { ...vocabById["zhoq"] };
 vocabById["ne2"] = { id:"ne2", kz:"Не?", en:"What?", ru:"Что?", tr:"ne?", pos:"question", exKz:"Бұл не?", exEn:"What is this?", exRu:"Это что?", chapter:1 };
 
-export const lessonById = Object.fromEntries(LESSONS.map((l) => [l.id, l]));
+export const lessonById = Object.fromEntries([...LESSONS, ...culturalLessons].map((l) => [l.id, l]));
 
 /* ---------------- Pronunciation lab ---------------- */
 export interface KzLetter {

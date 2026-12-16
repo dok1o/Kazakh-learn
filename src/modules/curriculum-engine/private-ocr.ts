@@ -2,6 +2,7 @@ import type { Locale } from "../../lib/i18n.ts";
 import { learningText } from "../../lib/learning-i18n.ts";
 export interface OcrOptions {
   locale?: Locale;
+  signal?: AbortSignal;
   startPage?: number;
   pages?: number;
   onProgress?: (message: string) => void;
@@ -14,6 +15,26 @@ export async function recognizePrivateToc(
 ): Promise<string> {
   const t = (key: Parameters<typeof learningText>[1]) =>
     learningText(options.locale ?? "ru", key);
+  const signal = options.signal;
+  const aborted = () => new DOMException("Recognition cancelled", "AbortError");
+  const check = () => {
+    if (signal?.aborted) throw aborted();
+  };
+  const wait = async <T>(operation: Promise<T>): Promise<T> => {
+    check();
+    if (!signal) return operation;
+    let listener: () => void = () => {};
+    const stop = new Promise<never>((_, reject) => {
+      listener = () => reject(aborted());
+      signal.addEventListener("abort", listener, { once: true });
+    });
+    try {
+      return await Promise.race([operation, stop]);
+    } finally {
+      signal.removeEventListener("abort", listener);
+    }
+  };
+  check();
   if (file.size > 20_000_000) throw Error(t("ocrSize"));
   const isPdf =
     file.type === "application/pdf" || file.name.toLowerCase().endsWith(".pdf");
@@ -33,6 +54,7 @@ export async function recognizePrivateToc(
     ReturnType<(typeof import("tesseract.js"))["createWorker"]>
   > | null = null;
   const recognize = async (canvas: HTMLCanvasElement) => {
+    check();
     if (!worker) {
       const { createWorker } = await import("tesseract.js");
       worker = await createWorker("kaz", 1, {
@@ -48,7 +70,8 @@ export async function recognizePrivateToc(
           ),
       });
     }
-    const result = await worker.recognize(canvas);
+    check();
+    const result = await wait(worker.recognize(canvas));
     return result.data.text;
   };
   let pdf: Awaited<
@@ -64,8 +87,10 @@ export async function recognizePrivateToc(
         isEvalSupported: false,
         useSystemFonts: true,
       }).promise;
+      check();
       if (start > pdf.numPages) throw Error(t("ocrOutside"));
       for (let n = start; n <= Math.min(pdf.numPages, start + count - 1); n++) {
+        check();
         options.onProgress?.(`${t("ocrPage")}: ${n}`);
         const page = await pdf.getPage(n);
         const text = await page.getTextContent();
@@ -118,6 +143,7 @@ export async function recognizePrivateToc(
         bitmap.close();
       }
     }
+    check();
     const result = output.join("\n").trim();
     if (!result) throw Error(t("ocrEmpty"));
     return result.slice(0, 100000);

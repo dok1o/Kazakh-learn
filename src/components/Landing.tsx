@@ -24,11 +24,13 @@ export default function Landing({
   onLogin,
   onEducation,
   onTeacher,
+  onCulture,
 }: {
   onStart: () => void;
   onLogin: () => void;
   onEducation: () => void;
   onTeacher: () => void;
+  onCulture: () => void;
 }) {
   const { state, patch } = useStore();
   const locale = state.locale;
@@ -167,7 +169,11 @@ export default function Landing({
                 ? "Алматыдағы әңгімелер, қонақжайлық және жаңа таныстықтар. Тіл — күнделікті мәдениеттің бір бөлігі."
                 : "Almaty conversations, hospitality and new encounters. Language is part of everyday culture, not just a list of words."}
           </p>
-          <button className="direction-link" onClick={onStart}>
+          <button
+            className="direction-link"
+            onClick={onCulture}
+            aria-label={p(locale, "culture")}
+          >
             {t(locale, "stories")} <ArrowRight className="w-4 h-4" />
           </button>
         </div>

@@ -72,6 +72,7 @@ function Shell() {
       );
       if (saved?.lesson && lessonById[saved.lesson]) {
         setActiveLesson(saved.lesson);
+        if (saved.lesson.startsWith("culture-")) setView("culture");
         setScreen("app");
       } else if (saved?.review?.exercises?.length) {
         setReview(saved.review);
@@ -140,6 +141,7 @@ function Shell() {
         onLogin={() => open("account")}
         onEducation={() => open("school")}
         onTeacher={() => open("studio")}
+        onCulture={() => open("culture")}
       />
     );
   if (screen === "onboarding")
@@ -151,15 +153,22 @@ function Shell() {
         key={lesson.id}
         sessionKey={`lesson-${lesson.id}`}
         exercises={lesson.exercises}
-        title={state.locale === "ru" ? lesson.titleRu : lesson.titleEn}
+        title={
+          state.locale === "kk"
+            ? (lesson.titleKk ?? lesson.titleEn)
+            : state.locale === "ru"
+              ? lesson.titleRu
+              : lesson.titleEn
+        }
         onExit={exit}
         onFinish={(result) => {
           completeLesson(lesson.id, 0, result.accuracy);
           try {
             sessionStorage.removeItem("til-active-v2");
           } catch {}
+          const currentIndex = LESSONS.findIndex((l) => l.id === lesson.id);
           const next =
-            LESSONS[LESSONS.findIndex((l) => l.id === lesson.id) + 1];
+            currentIndex >= 0 ? LESSONS[currentIndex + 1] : undefined;
           return (
             <div className="flex flex-col gap-3">
               {next && (
@@ -171,7 +180,9 @@ function Shell() {
                 </button>
               )}
               <button className="btn-3d btn-ghost3d py-4" onClick={exit}>
-                {tr("backToLearn")}
+                {lesson.id.startsWith("culture-")
+                  ? p(state.locale, "culture")
+                  : tr("backToLearn")}
               </button>
             </div>
           );
@@ -320,7 +331,7 @@ function Shell() {
             {view === "account" && <Account />}
             {view === "school" && <School />}
             {view === "studio" && <Studio />}
-            {view === "culture" && <Culture />}
+            {view === "culture" && <Culture onStartLesson={startLesson} />}
             {view === "live" && (
               <div className="workspace">
                 <Live />

@@ -204,7 +204,11 @@ export default function LessonPlayer({
   }, [idx]);
 
   const meaning = (id: string) =>
-    (locale === "ru" ? vocabById[id]?.ru : vocabById[id]?.en) ?? id;
+    (locale === "kk"
+      ? (vocabById[id]?.meaningKk ?? vocabById[id]?.kz)
+      : locale === "ru"
+        ? vocabById[id]?.ru
+        : vocabById[id]?.en) ?? id;
   const kzOf = (id: string) => vocabById[id]?.kz ?? id;
 
   const canCheck = useCallback(() => {
@@ -452,9 +456,11 @@ export default function LessonPlayer({
       case "listen":
         return tr("listenChoose");
       case "tiles":
-        return locale === "ru"
-          ? "Переведите это предложение"
-          : "Translate this sentence";
+        return locale === "kk"
+          ? "Үлгі сөйлемді құрастырыңыз"
+          : locale === "ru"
+            ? "Составьте предложение"
+            : "Build the sentence";
       case "type":
         return tr("typeKz");
       case "fill":
@@ -604,6 +610,35 @@ export default function LessonPlayer({
               </h1>
             )}
 
+            {/* Original reading/theory exposures share the same ungraded session engine. */}
+            {ex.type === "teach" && !ex.vocab.length && (
+              <article
+                className="mt-6 max-w-prose mx-auto space-y-4"
+                aria-label={
+                  locale === "kk"
+                    ? "Оқылым және түсіндіру"
+                    : locale === "ru"
+                      ? "Чтение и объяснение"
+                      : "Reading and explanation"
+                }
+              >
+                <p className="kz text-lg leading-loose whitespace-pre-line">
+                  {ex.kz}
+                </p>
+                {translated && locale !== "kk" && (
+                  <p className="text-ink2 leading-relaxed">
+                    {locale === "ru" ? ex.ru : ex.en}
+                  </p>
+                )}
+                <p className="content-note">
+                  {locale === "kk"
+                    ? ex.explainKk
+                    : locale === "ru"
+                      ? ex.explainRu
+                      : ex.explainEn}
+                </p>
+              </article>
+            )}
             {/* TEACH */}
             {ex.type === "teach" && ex.vocab[0] && vocabById[ex.vocab[0]] && (
               <div className="mt-6 card p-8 sm:p-10 relative overflow-hidden">
@@ -613,7 +648,11 @@ export default function LessonPlayer({
                   {translated && meaning(ex.vocab[0])}
                 </p>
                 <p className="text-center text-ink2 mt-4 leading-relaxed max-w-md mx-auto">
-                  {locale === "ru" ? ex.explainRu : ex.explainEn}
+                  {locale === "kk"
+                    ? (ex.explainKk ?? ex.explainEn)
+                    : locale === "ru"
+                      ? ex.explainRu
+                      : ex.explainEn}
                 </p>
                 <div className="mt-6 bg-surface2 border-2 border-line rounded-2xl p-4 flex items-start gap-3">
                   <div>
@@ -670,7 +709,11 @@ export default function LessonPlayer({
                   <AudioButton text={ex.kz ?? ""} size="lg" variant="Forest" />
                 </div>
                 <p className="text-ink2 mt-5 text-center max-w-sm">
-                  {locale === "ru" ? ex.explainRu : ex.explainEn}
+                  {locale === "kk"
+                    ? (ex.explainKk ?? ex.explainEn)
+                    : locale === "ru"
+                      ? ex.explainRu
+                      : ex.explainEn}
                 </p>
                 <p className="text-xs text-ink3 mt-2">{tr("audioNote")}</p>
               </div>
@@ -696,7 +739,13 @@ export default function LessonPlayer({
             )}
             {ex.type === "mc" && !ex.kz && (ex.en || ex.ru) && (
               <p className="text-3xl font-black mt-6">
-                “{locale === "ru" ? ex.ru : ex.en}”
+                “
+                {locale === "kk"
+                  ? (ex.kk ?? ex.en)
+                  : locale === "ru"
+                    ? ex.ru
+                    : ex.en}
+                ”
               </p>
             )}
 
@@ -780,7 +829,11 @@ export default function LessonPlayer({
                 <div className="flex items-start gap-4">
                   <div className="card px-5 py-4 relative">
                     <p className="text-xl font-bold">
-                      {locale === "ru" ? ex.ru : ex.en}
+                      {locale === "kk"
+                        ? (ex.kk ?? ex.en)
+                        : locale === "ru"
+                          ? ex.ru
+                          : ex.en}
                     </p>
                   </div>
                 </div>
@@ -844,7 +897,13 @@ export default function LessonPlayer({
             {ex.type === "type" && (
               <div className="mt-6">
                 <p className="text-3xl font-black">
-                  “{locale === "ru" ? ex.ru : ex.en}”
+                  “
+                  {locale === "kk"
+                    ? (ex.kk ?? ex.en)
+                    : locale === "ru"
+                      ? ex.ru
+                      : ex.en}
+                  ”
                 </p>
                 <input
                   ref={inputRef}
@@ -947,7 +1006,11 @@ export default function LessonPlayer({
                         </p>
                         {translated && (
                           <p className="text-ink3 font-medium mt-1">
-                            {locale === "ru" ? ex.lineRu : ex.lineEn}
+                            {locale === "kk"
+                              ? ex.lineKz
+                              : locale === "ru"
+                                ? ex.lineRu
+                                : ex.lineEn}
                           </p>
                         )}
                       </div>
@@ -982,7 +1045,11 @@ export default function LessonPlayer({
                           </span>
                           {translated && (
                             <span className="block text-sm opacity-70 font-semibold">
-                              {locale === "ru" ? opt.ru : opt.en}
+                              {locale === "kk"
+                                ? opt.kz
+                                : locale === "ru"
+                                  ? opt.ru
+                                  : opt.en}
                             </span>
                           )}
                         </span>
@@ -1024,7 +1091,11 @@ export default function LessonPlayer({
                   </p>
                 )}
                 <p className="text-sm font-medium opacity-90 leading-snug mt-0.5">
-                  {locale === "ru" ? ex.explainRu : ex.explainEn}
+                  {locale === "kk"
+                    ? (ex.explainKk ?? ex.explainEn)
+                    : locale === "ru"
+                      ? ex.explainRu
+                      : ex.explainEn}
                 </p>
               </div>
               <button

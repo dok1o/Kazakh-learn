@@ -140,6 +140,12 @@ export const learningStrings = {
     "Мәтінді тану мүмкін болмады.",
   ],
   ocrBusy: ["Recognizing…", "Распознавание…", "Мәтін танылуда…"],
+  ocrCancel: ["Cancel recognition", "Отменить распознавание", "Тануды тоқтату"],
+  ocrCancelled: [
+    "Recognition cancelled; existing text was not replaced.",
+    "Распознавание отменено; прежний текст не заменён.",
+    "Тану тоқтатылды; бұрынғы мәтін өзгертілмеді.",
+  ],
   ocrRun: ["Recognize on device", "Распознать на устройстве", "Құрылғыда тану"],
 } as const;
 export function learningText(
