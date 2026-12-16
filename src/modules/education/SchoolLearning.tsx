@@ -1,6 +1,8 @@
 "use client";
 import { useEffect, useState, useMemo } from "react";
 import { z } from "zod";
+import { useStore } from "@/lib/store";
+import { editorialText } from "@/lib/editorial-i18n";
 import {
   cachedFactoryLesson,
   confirmedTopicSpecs,
@@ -55,6 +57,11 @@ export default function SchoolLearning({
   bookId: string;
   launchLessonId?: string;
 }) {
+  const interfaceLocale = useStore().state.locale;
+
+  const {
+    state: { locale },
+  } = useStore();
   const [saved, setSaved] = useState<Saved>(initial),
     [ready, setReady] = useState(false),
     [error, setError] = useState(""),
@@ -95,7 +102,7 @@ export default function SchoolLearning({
         setPrivateTopic(parsed.selectedPersonalTopic);
       }
     } catch {
-      setError("Сохранение не распознано. Оно не перезаписано.");
+      setError(editorialText(locale, "school-ui.0"));
     }
     setReady(true);
   }, [key]);
@@ -115,9 +122,7 @@ export default function SchoolLearning({
         ),
       );
     } catch {
-      setError(
-        "Не удалось сохранить. Скопируйте письменную работу перед закрытием.",
-      );
+      setError(editorialText(locale, "school-ui.1"));
     }
   }, [saved, key, ready, error, mode, draft, privateTopic]);
   const edition = schoolEditions.find((e) => e.bookId === bookId);
@@ -214,29 +219,23 @@ export default function SchoolLearning({
   return (
     <section
       className="mt-8 border-t border-line pt-6"
-      aria-label="Школьные уроки TIL"
+      aria-label={editorialText(locale, "school-ui.3")}
     >
-      <h3 className="text-2xl font-semibold">Начать учебный урок</h3>
-      <p className="notice mt-3">
-        Авторские материалы TIL · методическая проверка ожидается · AI API не
-        вызывается. Ответы и работы сохраняются только в этом браузере. Открытые
-        задания не получают автоматическую оценку владения языком.
-      </p>
+      <h3 className="text-2xl font-semibold">
+        {editorialText(locale, "school-ui.4")}
+      </h3>
+      <p className="notice mt-3">{editorialText(locale, "school-ui.5")}</p>
       {originalCourse && (
         <div className="mt-5">
-          <p className="notice">
-            TIL авторлық қосымша курс · Не официальная годовая программа и не
-            оглавление учебника · Original supplementary course, editorial grade
-            placement; human review pending.
-          </p>
+          <p className="notice">{editorialText(locale, "school-ui.6")}</p>
           <label className="field mt-3">
-            TIL · Тақырып / Тема / Topic
+            {editorialText(locale, "school-ui.7")}
             <select
-              aria-label="TIL original course topic"
+              aria-label={editorialText(interfaceLocale, "interface.26")}
               value={saved.lessonId}
               onChange={(e) => open(e.target.value)}
             >
-              <option value="">Таңдаңыз / Выберите / Choose</option>
+              <option value="">{editorialText(locale, "school-ui.8")}</option>
               {available.map((l) => (
                 <option key={l.id} value={l.id}>
                   {l.title}
@@ -257,7 +256,7 @@ export default function SchoolLearning({
               open("");
             }}
           >
-            По учебнику
+            {editorialText(locale, "school-ui.9")}
           </button>
           <button
             type="button"
@@ -268,7 +267,7 @@ export default function SchoolLearning({
               open("");
             }}
           >
-            По государственной программе
+            {editorialText(locale, "school-ui.10")}
           </button>
           <button
             type="button"
@@ -279,7 +278,7 @@ export default function SchoolLearning({
               open("");
             }}
           >
-            Моё оглавление / программа учителя
+            {editorialText(locale, "school-ui.11")}
           </button>
         </div>
       )}
@@ -288,16 +287,20 @@ export default function SchoolLearning({
         (exact ? (
           <>
             <p>
-              {selectedBook?.title} · {selectedBook?.grade} класс ·{" "}
-              {edition?.publisher} · {edition?.year}.{" "}
-              {edition?.authors.join(", ")}.
+              {selectedBook?.title} · {selectedBook?.grade}
+              {editorialText(locale, "school-ui.12")} {edition?.publisher} ·{" "}
+              {edition?.year}. {edition?.authors.join(", ")}.
             </p>
             <p className="content-note">
-              Подтверждены заголовки и номера ниже, а не полное оглавление.
-              Нумерация повторяется в разных частях. Это частичный маршрут по
-              темам учебника, не копия его содержания.
+              {editorialText(locale, "school-ui.13")}
             </p>
-            <p className="content-note">{edition?.coverage}</p>
+            <p className="content-note">
+              {locale === "kk"
+                ? "Тақырыптар ішінара расталған; толық мазмұн емес."
+                : locale === "ru"
+                  ? "Частично подтверждённые заголовки, не полное оглавление."
+                  : "Partially confirmed headings, not complete contents."}
+            </p>
             {edition!.parts.map((p) => (
               <p key={p.part}>
                 <a
@@ -306,24 +309,29 @@ export default function SchoolLearning({
                   target="_blank"
                   rel="noreferrer"
                 >
-                  Часть {p.part}: источник издателя
+                  {editorialText(locale, "school-ui.14")} {p.part}{" "}
+                  {editorialText(locale, "school-ui.15")}
                 </a>{" "}
-                · ISBN {p.isbn} · {p.pages ?? "объём требует сверки"} с.
+                · ISBN {p.isbn} ·{" "}
+                {p.pages ?? editorialText(locale, "school-ui.16")}
+                {editorialText(locale, "school-ui.17")}
               </p>
             ))}
             <label className="field mt-4">
-              Подтверждённая тема учебника
+              {editorialText(locale, "school-ui.18")}
               <select
                 value={saved.lessonId}
                 onChange={(e) => open(e.target.value)}
               >
-                <option value="">Выберите любую тему</option>
+                <option value="">
+                  {editorialText(locale, "school-ui.19")}
+                </option>
                 {available.map((l) => (
                   <option key={l.id} value={l.id}>
-                    Часть {l.part} ·{" "}
+                    {editorialText(locale, "school-ui.14")} {l.part} ·{" "}
                     {l.numbers.length
                       ? l.numbers.join("–")
-                      : "номер не подтверждён"}{" "}
+                      : editorialText(locale, "school-ui.20")}{" "}
                     · {l.title}
                   </option>
                 ))}
@@ -331,45 +339,41 @@ export default function SchoolLearning({
             </label>
           </>
         ) : (
-          <p className="mt-4">
-            Для этого издания точная структура ещё не подтверждена. Вы можете
-            выбрать государственную программу, ввести тему или сохранить личное
-            оглавление. Чужой учебник не подставляется автоматически.
-          </p>
+          <p className="mt-4">{editorialText(locale, "school-ui.21")}</p>
         ))}
       {mode === "program" && (
         <div className="mt-4">
           {programEligible ? (
             <>
               <p>
-                11 класс · Қазақ тілі мен әдебиеті · обучение не на казахском
-                языке.{" "}
+                {editorialText(locale, "school-ui.22")}{" "}
                 <a
                   className="underline"
                   href={route.sourceUrl}
                   target="_blank"
                   rel="noreferrer"
                 >
-                  №399, приложение 84
+                  {editorialText(locale, "school-ui.23")}
                 </a>
-                . Это программа, не оглавление выбранного учебника.
+                {editorialText(locale, "school-ui.24")}
               </p>
               <ul>
                 {route.units.map((u) => (
                   <li className="py-2" key={u.id}>
-                    {u.quarter} четверть · {u.title}
+                    {u.quarter} {editorialText(locale, "school-ui.25")}{" "}
+                    {u.title}
                     {programUnitLessonIds[u.id] ? (
                       <button
                         type="button"
                         className="underline ml-3"
                         onClick={() => open(programUnitLessonIds[u.id])}
                       >
-                        Открыть авторский урок по разделу
+                        {editorialText(locale, "school-ui.26")}
                       </button>
                     ) : (
                       <span className="text-ink2">
                         {" "}
-                        — материал ещё готовится
+                        {editorialText(locale, "school-ui.27")}
                       </span>
                     )}
                   </li>
@@ -377,27 +381,18 @@ export default function SchoolLearning({
               </ul>
             </>
           ) : (
-            <p>
-              Для этого класса/предмета проверенный программный маршрут ещё не
-              подключён. Программа 11 класса не будет подставлена вместо него.
-              Можно ввести личную тему ниже.
-            </p>
+            <p>{editorialText(locale, "school-ui.28")}</p>
           )}
         </div>
       )}
       {mode === "private" && (
         <div className="mt-4">
-          <p>
-            Вставьте оглавление или разрешённый план преподавателя: одна тема на
-            строку, до 200 тем. Оно останется личным и не будет опубликовано.
-          </p>
+          <p>{editorialText(locale, "school-ui.29")}</p>
           <p className="content-note">
-            OCR выполняется локально по вашему запросу. Файлы не отправляются
-            внешним сервисам. Не добавляйте имена учеников и другие персональные
-            данные.
+            {editorialText(locale, "school-ui.30")}
           </p>
           <label className="field mt-3">
-            Источник личного плана
+            {editorialText(locale, "school-ui.31")}
             <select
               value={saved.privateOrigin}
               onChange={(e) =>
@@ -407,13 +402,17 @@ export default function SchoolLearning({
                 }))
               }
             >
-              <option value="private">Моё оглавление</option>
-              <option value="teacher">План преподавателя</option>
+              <option value="private">
+                {editorialText(locale, "school-ui.32")}
+              </option>
+              <option value="teacher">
+                {editorialText(locale, "school-ui.33")}
+              </option>
             </select>
           </label>
           <PrivateTocReader onText={setImportText} />
           <label className="field">
-            Разрешённый текстовый файл (.txt, UTF-8)
+            {editorialText(locale, "school-ui.34")}
             <input
               type="file"
               accept=".txt,text/plain"
@@ -421,7 +420,7 @@ export default function SchoolLearning({
                 const f = e.target.files?.[0];
                 if (!f) return;
                 if (f.size > 100000) {
-                  setError("Текстовый файл должен быть меньше 100 КБ.");
+                  setError(editorialText(locale, "school-ui.35"));
                   return;
                 }
                 setImportText(await f.text());
@@ -429,7 +428,7 @@ export default function SchoolLearning({
             />
           </label>
           <label className="field mt-3">
-            Проверить и исправить темы
+            {editorialText(locale, "school-ui.36")}
             <textarea
               rows={7}
               maxLength={100000}
@@ -446,18 +445,18 @@ export default function SchoolLearning({
                 .map((s) => s.trim())
                 .filter(Boolean);
               if (topics.length > 200 || topics.some((s) => s.length > 500)) {
-                setError("Не более 200 тем, до 500 символов каждая.");
+                setError(editorialText(locale, "school-ui.37"));
                 return;
               }
               setSaved((s) => ({ ...s, privateTopics: topics }));
               setError("");
             }}
           >
-            Подтвердить личную структуру
+            {editorialText(locale, "school-ui.38")}
           </button>
           {saved.privateTopics.length > 0 && (
             <label className="field mt-4">
-              Текущая тема личного плана
+              {editorialText(locale, "school-ui.39")}
               <select
                 value={privateTopic}
                 onChange={(e) => {
@@ -466,7 +465,9 @@ export default function SchoolLearning({
                   open("");
                 }}
               >
-                <option value="">Выберите тему</option>
+                <option value="">
+                  {editorialText(locale, "school-ui.40")}
+                </option>
                 {saved.privateTopics.map((t, i) => (
                   <option key={i} value={t}>
                     {i + 1}. {t}
@@ -477,40 +478,36 @@ export default function SchoolLearning({
           )}
           {privateTopic && (
             <p className="notice">
-              Выбрано: {privateTopic}. Это личная тема, а не подтверждённый
-              номер учебника. Проверьте предложенное сопоставление и подтвердите
-              запуск отдельной кнопкой.
+              {editorialText(locale, "school-ui.41")} {privateTopic}
+              {editorialText(locale, "school-ui.42")}
             </p>
           )}
         </div>
       )}
       <details className="mt-4">
-        <summary>Указать тему вручную, в том числе №25</summary>
+        <summary>{editorialText(locale, "school-ui.43")}</summary>
         <label className="field mt-3">
-          Название текущей темы
+          {editorialText(locale, "school-ui.44")}
           <input
             maxLength={500}
             value={draft}
             onChange={(e) => setDraft(e.target.value)}
           />
         </label>
-        <p>
-          Если номер не подтверждён, необходимо название. Предыдущие темы не
-          засчитываются и не блокируют старт.
-        </p>
+        <p>{editorialText(locale, "school-ui.45")}</p>
         {draft.trim() && (
           <p>
-            Личная тема: {draft}. Подтвердите предложенный материал только если
-            он подходит по содержанию.
+            {editorialText(locale, "school-ui.46")} {draft}
+            {editorialText(locale, "school-ui.47")}
           </p>
         )}
       </details>
       {requestedTitle && (
         <div className="notice mt-4">
           <p>
-            Класс: {selectedBook?.grade}; предмет: {selectedBook?.subject}.
-            Сопоставление по точному названию или проверяемому словарю
-            псевдонимов, не AI.
+            {editorialText(locale, "school-ui.48")} {selectedBook?.grade}
+            {editorialText(locale, "school-ui.49")} {selectedBook?.subject}
+            {editorialText(locale, "school-ui.50")}
           </p>
           {personal.match ? (
             <button
@@ -521,15 +518,11 @@ export default function SchoolLearning({
                 open(personal.match!.baseLessonId);
               }}
             >
-              Сформировать урок: {personal.match.title}
+              {editorialText(locale, "school-ui.51")} {personal.match.title}
             </button>
           ) : (
             <>
-              <p>
-                Достаточного подтверждённого материала для этой темы нет. По
-                одному номеру урок не подменяется. Ближайшие доступные темы
-                этого класса:
-              </p>
+              <p>{editorialText(locale, "school-ui.52")}</p>
               <ul>
                 {personal.suggestions.map((t) => (
                   <li key={t.id}>
@@ -553,12 +546,12 @@ export default function SchoolLearning({
       )}
       {(mode === "private" || draft.trim()) && (
         <label className="field mt-4">
-          Подготовленный материал TIL (выбор вручную)
+          {editorialText(locale, "school-ui.53")}
           <select value={saved.lessonId} onChange={(e) => open(e.target.value)}>
-            <option value="">Не подменять мою тему</option>
+            <option value="">{editorialText(locale, "school-ui.54")}</option>
             {available.map((l) => (
               <option key={l.id} value={l.id}>
-                {l.title} · {l.grade} класс
+                {l.title} · {l.grade} {editorialText(locale, "school-ui.55")}
               </option>
             ))}
           </select>
@@ -567,29 +560,29 @@ export default function SchoolLearning({
       {ready && lesson && (
         <article
           className="mt-6 border-t border-line pt-5"
-          aria-label="Открытый школьный урок"
+          aria-label={editorialText(locale, "school-ui.56")}
         >
           <p className="eyebrow">
             {originalCourse
-              ? "TIL · АВТОРЛЫҚ ҚОСЫМША КУРС"
+              ? editorialText(locale, "school-ui.57")
               : mode === "program"
-                ? "МАРШРУТ ПО ПРОГРАММЕ"
+                ? editorialText(locale, "school-ui.58")
                 : mode === "book"
-                  ? "ТЕМЫ УЧЕБНИКА · ЧАСТИЧНЫЙ МАРШРУТ"
+                  ? editorialText(locale, "school-ui.59")
                   : saved.privateOrigin === "teacher"
-                    ? "ПЛАН ПРЕПОДАВАТЕЛЯ — ЛОКАЛЬНЫЙ"
-                    : "ЛИЧНЫЙ ВЫБОР МАТЕРИАЛА"}{" "}
-            · 35–45 МИНУТ
+                    ? editorialText(locale, "school-ui.60")
+                    : editorialText(locale, "school-ui.61")}{" "}
+            {editorialText(locale, "school-ui.62")}
           </p>
           <h4 className="text-2xl mt-3">{lesson.title}</h4>
           <p>
             {lesson.section} ·{" "}
             {saved.completed.includes(lesson.id)
-              ? "Работа завершена учеником (не оценка освоения)"
-              : "Можно начать без прохождения других тем"}
+              ? editorialText(locale, "school-ui.63")
+              : editorialText(locale, "school-ui.64")}
           </p>
           <details className="mt-3">
-            <summary>Цели, источник и ограничения проверки</summary>
+            <summary>{editorialText(locale, "school-ui.65")}</summary>
             <a
               className="underline"
               href={lesson.source}
@@ -597,22 +590,19 @@ export default function SchoolLearning({
               rel="noreferrer"
             >
               {lesson.teaching
-                ? "TIL авторлық материалы · original source repository"
+                ? editorialText(locale, "school-ui.66")
                 : lesson.bookId === route.id
-                  ? "Название раздела: официальная программа"
-                  : "Заголовок и диапазон уроков: PDF издателя"}
+                  ? editorialText(locale, "school-ui.67")
+                  : editorialText(locale, "school-ui.68")}
             </a>
-            <p>
-              Ниже — авторское сопоставление с целями программы, ожидающее
-              методической проверки, не официальная привязка издателя.
-            </p>
+            <p>{editorialText(locale, "school-ui.69")}</p>
             <ul>
               {lesson.learningGoals.map((g) => (
                 <li key={g}>
                   {g}{" "}
                   {lesson.teaching
-                    ? "— TIL авторлық мақсаты; мемлекеттік код берілмеген."
-                    : "— по введению раздела издателя; код госпрограммы ещё не сопоставлен."}
+                    ? editorialText(locale, "school-ui.70")
+                    : editorialText(locale, "school-ui.71")}
                 </li>
               ))}
               {objectiveList.map((o) => (
@@ -625,7 +615,7 @@ export default function SchoolLearning({
           {lesson.teaching && (
             <section
               className="mt-5 space-y-3"
-              aria-label="TIL lesson introduction"
+              aria-label={editorialText(interfaceLocale, "interface.27")}
             >
               <p>{lesson.teaching.introduction}</p>
               <ol className="list-decimal pl-5">
@@ -634,20 +624,20 @@ export default function SchoolLearning({
                 ))}
               </ol>
               <p className="content-note">
-                Тірек білім / Recommended supports:{" "}
+                {editorialText(locale, "school-ui.72")}{" "}
                 {lesson.teaching.prerequisites.join(", ") ||
-                  "Алдыңғы сабақ міндетті емес"}
-                . Бұл — ұсыныс, бастауға шектеу емес.
+                  editorialText(locale, "school-ui.73")}
+                {editorialText(locale, "school-ui.74")}
               </p>
             </section>
           )}
           <h5 className="text-xl font-semibold mt-5">
-            1. Мақсат пен тірек сөздер
+            {editorialText(locale, "school-ui.75")}
           </h5>
           <p>
             {lesson.learningGoals.length
               ? lesson.learningGoals.join("; ")
-              : "Мәтіндегі дерек пен пікірді ажырат; өз ойыңды дәлелде; тілдік үлгіні қолдан."}
+              : editorialText(locale, "school-ui.76")}
           </p>
           <dl>
             {lesson.vocabulary.map(([term, meaning]) => (
@@ -657,20 +647,26 @@ export default function SchoolLearning({
               </div>
             ))}
           </dl>
-          <h5 className="text-xl font-semibold mt-5">2. Оқылым</h5>
+          <h5 className="text-xl font-semibold mt-5">
+            {editorialText(locale, "school-ui.77")}
+          </h5>
           <p className="mt-3 leading-relaxed">{lesson.text}</p>
-          <h5 className="text-xl font-semibold mt-5">3. Тілдік бағдар</h5>
+          <h5 className="text-xl font-semibold mt-5">
+            {editorialText(locale, "school-ui.78")}
+          </h5>
           <p>{lesson.teaching?.theory ?? lesson.grammar}</p>
           {lesson.teaching && (
             <div className="mt-3">
-              <h6 className="font-semibold">Үлгілер мен жиі қателер</h6>
+              <h6 className="font-semibold">
+                {editorialText(locale, "school-ui.79")}
+              </h6>
               <ul>
                 {lesson.teaching.examples.map((x) => (
                   <li key={x}>{x}</li>
                 ))}
               </ul>
               <details className="mt-3">
-                <summary>Қатені түсіну</summary>
+                <summary>{editorialText(locale, "school-ui.80")}</summary>
                 <ul>
                   {lesson.teaching.pitfalls.map((x) => (
                     <li key={x}>{x}</li>
@@ -680,15 +676,13 @@ export default function SchoolLearning({
             </div>
           )}
           <h5 className="text-xl font-semibold mt-5">
-            4. Диалог және тыңдалымға дайындық
+            {editorialText(locale, "school-ui.81")}
           </h5>
           {lesson.dialogue.map((s, i) => (
             <p key={i}>{s}</p>
           ))}
           <p className="content-note">
-            Аудио дайын емес. Қаласаңыз, серіктесіңіз мәтінді оқысын: мәтінді
-            жасырып, екі негізгі ойды жазып алыңыз. Оқып орындау тыңдалым
-            нәтижесі ретінде бағаланбайды.
+            {editorialText(locale, "school-ui.82")}
           </p>
           <SchoolAudio
             key={lesson.id}
@@ -697,12 +691,9 @@ export default function SchoolLearning({
             dialogue={lesson.dialogue}
           />
           <h5 className="text-xl font-semibold mt-5">
-            5. Түсіну және қосымша жаттығулар
+            {editorialText(locale, "school-ui.83")}
           </h5>
-          <p>
-            Қосымша септік/үндестік тапсырмалары — тірек білімді қайталау, оқу
-            мақсаттарының толық бағалауы емес.
-          </p>
+          <p>{editorialText(locale, "school-ui.84")}</p>
           {allQuestions.map((q, i) => (
             <label key={q.id} className="field mt-4">
               {i + 1}. {q.prompt}
@@ -710,7 +701,9 @@ export default function SchoolLearning({
                 value={saved.answers[q.id] ?? ""}
                 onChange={(e) => answer(q.id, e.target.value)}
               >
-                <option value="">Жауап таңда</option>
+                <option value="">
+                  {editorialText(locale, "school-ui.85")}
+                </option>
                 {q.choices.map((c) => (
                   <option key={c}>{c}</option>
                 ))}
@@ -719,8 +712,8 @@ export default function SchoolLearning({
                 <span role="status">
                   {normalizeSchoolAnswer(saved.answers[q.id] ?? "") ===
                   normalizeSchoolAnswer(q.answer)
-                    ? "Дұрыс."
-                    : "Қайталап көр."}{" "}
+                    ? editorialText(locale, "school-ui.86")
+                    : editorialText(locale, "school-ui.87")}{" "}
                   {q.explanation}
                 </span>
               )}
@@ -731,12 +724,13 @@ export default function SchoolLearning({
             className="btn-3d px-4 py-3 mt-4"
             onClick={() => setChecked(true)}
           >
-            Жауаптарды тексеру
+            {editorialText(locale, "school-ui.88")}
           </button>
           {checked && (
             <p role="status">
-              Осы нұсқада: {correct} / {allQuestions.length}. Бұл — тек жабық
-              тапсырмалар нәтижесі.
+              {editorialText(locale, "school-ui.89")} {correct} /{" "}
+              {allQuestions.length}
+              {editorialText(locale, "school-ui.90")}
             </p>
           )}
           <button
@@ -747,12 +741,14 @@ export default function SchoolLearning({
               setChecked(false);
             }}
           >
-            Жаңа қосымша нұсқа
+            {editorialText(locale, "school-ui.91")}
           </button>
-          <h5 className="text-xl font-semibold mt-5">6. Жазылым</h5>
+          <h5 className="text-xl font-semibold mt-5">
+            {editorialText(locale, "school-ui.92")}
+          </h5>
           <p>{lesson.writing}</p>
           <label className="field mt-3">
-            Жазбаша жұмыс
+            {editorialText(locale, "school-ui.93")}
             <textarea
               rows={7}
               maxLength={10000}
@@ -760,10 +756,12 @@ export default function SchoolLearning({
               onChange={(e) => answer(`${lesson.id}-writing`, e.target.value)}
             />
           </label>
-          <h5 className="text-xl font-semibold mt-5">7. Айтылым</h5>
+          <h5 className="text-xl font-semibold mt-5">
+            {editorialText(locale, "school-ui.94")}
+          </h5>
           <p>{lesson.speaking}</p>
           <label className="field mt-3">
-            Айтылым жоспары / өз рефлексияң
+            {editorialText(locale, "school-ui.95")}
             <textarea
               rows={4}
               maxLength={10000}
@@ -772,28 +770,27 @@ export default function SchoolLearning({
             />
           </label>
           <details className="mt-4">
-            <summary>Үлгі және өзін-өзі бағалау</summary>
+            <summary>{editorialText(locale, "school-ui.96")}</summary>
             <p>{lesson.model}</p>
             <ul>
               {lesson.teaching ? (
                 lesson.teaching.rubric.map((x) => <li key={x}>{x}</li>)
               ) : (
                 <>
-                  <li>Нақты тезис пен екі дәлел бар ма?</li>
-                  <li>Дерек пен жеке пікірді ажыраттым ба?</li>
-                  <li>Тілдік үлгіні орынды қолдандым ба?</li>
-                  <li>Басқа көзқарасты құрметтедім бе?</li>
+                  <li>{editorialText(locale, "school-ui.97")}</li>
+                  <li>{editorialText(locale, "school-ui.98")}</li>
+                  <li>{editorialText(locale, "school-ui.99")}</li>
+                  <li>{editorialText(locale, "school-ui.100")}</li>
                 </>
               )}
             </ul>
-            <p>
-              Үлгі — жалғыз дұрыс жауап емес. Ашық жұмысты мұғалімге тексерткен
-              дұрыс.
-            </p>
+            <p>{editorialText(locale, "school-ui.101")}</p>
           </details>
           {lesson.teaching && (
             <section className="mt-5">
-              <h5 className="text-xl font-semibold">8. Түзету және қайталау</h5>
+              <h5 className="text-xl font-semibold">
+                {editorialText(locale, "school-ui.102")}
+              </h5>
               <p>{lesson.teaching.revision}</p>
             </section>
           )}
@@ -814,23 +811,19 @@ export default function SchoolLearning({
               }))
             }
           >
-            Жұмысты аяқтадым — сақтау
+            {editorialText(locale, "school-ui.103")}
           </button>
           <p className="content-note">
-            Сақтау үшін жабық тапсырмаларды түзетіп, жазбаша жұмыс (кемінде{" "}
+            {editorialText(locale, "school-ui.104")}{" "}
             {lesson.teaching?.writingMinimum ?? 100}
-            таңба) және айтылым жоспарын (кемінде 30 таңба) толтырыңыз. Бұл
-            техникалық толықтық шарты ғана; тіл сапасына автоматты баға
-            қойылмайды. Алдыңғы сабақтар автоматты түрде аяқталмайды.
+            {editorialText(locale, "school-ui.105")}
           </p>
           {factory && (
             <details className="mt-5">
-              <summary>Lesson Factory: опоры и целевая практика</summary>
+              <summary>{editorialText(locale, "school-ui.106")}</summary>
               <p>
-                Единая база знаний · {factory.version} · методическая проверка
-                ожидается. Опоры — рекомендации, а не блокировка темы.
-                Оригинальный текст переиспользован, не считается новым
-                произведением при каждой сборке.
+                {editorialText(locale, "school-ui.107")} {factory.version}
+                {editorialText(locale, "school-ui.108")}
               </p>
               {factory.explanations.map((x) => (
                 <div key={x.knowledgeId} className="mt-3">
@@ -842,7 +835,7 @@ export default function SchoolLearning({
               ))}
               {mistakes.length > 0 && (
                 <p>
-                  В выполненных дополнительных заданиях есть ошибки:{" "}
+                  {editorialText(locale, "school-ui.109")}{" "}
                   {[...new Set(mistakes.map((q) => q.knowledgeId))].join(", ")}.{" "}
                   <button
                     type="button"
@@ -853,7 +846,7 @@ export default function SchoolLearning({
                       ])
                     }
                   >
-                    Практика по найденным ошибкам
+                    {editorialText(locale, "school-ui.110")}
                   </button>
                 </p>
               )}
@@ -863,7 +856,7 @@ export default function SchoolLearning({
                   className="underline py-2"
                   onClick={() => setReviewUnits([])}
                 >
-                  Вернуться к опорам текущей темы
+                  {editorialText(locale, "school-ui.111")}
                 </button>
               )}
               {supplementary.map((q) => (
@@ -873,7 +866,9 @@ export default function SchoolLearning({
                     value={saved.answers[q.id] ?? ""}
                     onChange={(e) => answer(q.id, e.target.value)}
                   >
-                    <option value="">Выберите ответ</option>
+                    <option value="">
+                      {editorialText(locale, "school-ui.112")}
+                    </option>
                     {q.choices.map((c) => (
                       <option key={c}>{c}</option>
                     ))}
@@ -882,8 +877,8 @@ export default function SchoolLearning({
                     <span>
                       {normalizeSchoolAnswer(saved.answers[q.id]) ===
                       normalizeSchoolAnswer(q.answer)
-                        ? "Дұрыс."
-                        : "Қайталап көр."}{" "}
+                        ? editorialText(locale, "school-ui.86")
+                        : editorialText(locale, "school-ui.87")}{" "}
                       {q.explanation}
                     </span>
                   )}
@@ -896,7 +891,7 @@ export default function SchoolLearning({
                   setSaved((s) => ({ ...s, seed: (s.seed + 6) % 100001 }))
                 }
               >
-                Другие целевые задания
+                {editorialText(locale, "school-ui.113")}
               </button>
             </details>
           )}

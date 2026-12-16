@@ -88,6 +88,9 @@ beforeAll(async () => {
     ),
   );
   await db.exec(
+    readFileSync("supabase/migrations/202610200011_snapshot_sync.sql", "utf8"),
+  );
+  await db.exec(
     "grant select,insert,update,delete on all tables in schema public to authenticated;grant usage on all sequences in schema public to authenticated;",
   );
   await db.query("insert into auth.users values ($1),($2),($3)", [
@@ -767,4 +770,85 @@ it("generated cache reviews cannot be self-approved by teachers or methodists", 
     "Explicit review",
   );
   await rpc("review_curriculum_content", [key, true]);
+});
+
+it("personal sync requires identity, isolates payloads and rejects stale revisions without overwrites", async () => {
+  await asUser(student);
+  const first = await rpc("sync_learner_snapshot", [
+    1,
+    { synthetic: "student-v2" },
+  ]);
+  expect(first).toEqual({ status: "saved", revision: 2 });
+  expect(
+    await rpc("sync_learner_snapshot", [
+      1,
+      { synthetic: "stale-other-device" },
+    ]),
+  ).toEqual({ status: "conflict" });
+  expect(
+    (
+      await db.query<{ payload: unknown }>(
+        "select payload from public.learner_snapshots",
+      )
+    ).rows[0].payload,
+  ).toEqual({ synthetic: "student-v2" });
+  await db.query(
+    "update public.learner_snapshots set payload='{}' where user_id=$1",
+    [student],
+  );
+  expect(
+    (
+      await db.query<{ payload: unknown }>(
+        "select payload from public.learner_snapshots",
+      )
+    ).rows[0].payload,
+  ).toEqual({ synthetic: "student-v2" });
+  await asUser(outsider);
+  expect(
+    (
+      await db.query(
+        "select * from public.learner_snapshots where user_id=$1",
+        [student],
+      )
+    ).rows,
+  ).toEqual([]);
+  expect(
+    await rpc("sync_learner_snapshot", [0, { synthetic: "outsider" }]),
+  ).toEqual({ status: "saved", revision: 1 });
+  await expect(rpc("sync_learner_snapshot", [null, {}])).rejects.toThrow(
+    "Invalid snapshot",
+  );
+  await expect(rpc("sync_learner_snapshot", [1, []])).rejects.toThrow(
+    "Invalid snapshot",
+  );
+  await asUser("");
+  await expect(rpc("sync_learner_snapshot", [0, {}])).rejects.toThrow(
+    "Authentication required",
+  );
+});
+
+it("synthetic seed is idempotent and refuses a project with non-test identities", async () => {
+  await db.exec("reset role; alter table auth.users add column email text;");
+  await db.query(
+    "update auth.users set email=case id when $1 then 'teacher@til-test.invalid' when $2 then 'student@til-test.invalid' else 'outsider@til-test.invalid' end",
+    [teacher, student],
+  );
+  await db.query(
+    "insert into auth.users(id,email) values('55555555-5555-4555-8555-555555555555','methodist@til-test.invalid'),('66666666-6666-4666-8666-666666666666','administrator@til-test.invalid')",
+  );
+  const seed = readFileSync("supabase/seed.sql", "utf8");
+  await db.exec(seed);
+  await db.exec(seed);
+  expect(
+    (
+      await db.query(
+        "select * from public.platform_roles where user_id='55555555-5555-4555-8555-555555555555' and role='methodist'",
+      )
+    ).rows,
+  ).toHaveLength(1);
+  await db.query(
+    "update auth.users set email='non-test@example.invalid' where id=$1",
+    [student],
+  );
+  await expect(db.exec(seed)).rejects.toThrow("non-test identities");
 });

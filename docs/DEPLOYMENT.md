@@ -1,3 +1,11 @@
+# Release closure / test deployment — 2026-10-20
+
+Current authoritative setup: `OWNER_SETUP.md`. No cloud project/deployment/push has been performed. Apply migrations through0011, not only the historical list below; config.toml and guarded synthetic seed.sql are present. After connector authorization the agent obtains accessible parameters and creates isolated free test resources; owner need not pre-create them. No production/main/Pages or paid action is authorized. Cloud success remains unverified.
+
+Personal sync now requires explicit per-session consent and uses CAS revision/conflict handling. No public Storage bucket/browser upload feature is claimed. Local root and Pages-prefix builds/static checks pass; Vercel Preview must still be tested. Historical manual CLI examples below are reference, not an instruction to bypass connector authorization.
+
+---
+
 ## Release configuration checkpoint — 2026-10-20
 
 `vercel.json` now explicitly installs with `npm ci`, builds with `npm run build`, and serves static `out/`; security headers permit only same-origin camera/microphone and deny geolocation. Root directory is this repository root. Keep `BASE_PATH` and `NEXT_PUBLIC_BASE_PATH` unset for Vercel; the independent Pages workflow still sets `/Kazakh-learn`. This is locally prepared configuration, **not a deployment**. No connector authorization, remote project, push or cloud migration has occurred. The local gate remains closed; synthetic test cloud is distinct from public production approval.

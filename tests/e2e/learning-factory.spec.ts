@@ -5,27 +5,27 @@ test("personal topic resolution uses factory and refuses unknown numbered conten
   await page.goto("/");
   await page.locator(".direction").nth(1).getByRole("button").click();
   const r = page.getByRole("region", {
-    name: "Школьные уроки TIL",
+    name: "TIL school lessons",
     exact: true,
   });
   await r
-    .getByText("Указать тему вручную, в том числе №25", { exact: true })
+    .getByText("Enter a topic manually, including No. 25", { exact: true })
     .click();
-  await r.getByLabel("Название текущей темы", { exact: true }).fill("25");
+  await r.getByLabel("Current topic title", { exact: true }).fill("25");
   await expect(r).toContainText(
-    "Достаточного подтверждённого материала для этой темы нет",
+    "There is not enough confirmed material for this topic",
   );
-  await r
-    .getByLabel("Название текущей темы", { exact: true })
-    .fill("экотуризм");
+  await r.getByLabel("Current topic title", { exact: true }).fill("экотуризм");
   await r
     .getByRole("button", {
-      name: "Сформировать урок: Қазақстандағы экотуризмнің дамуы",
+      name: "Assemble lesson: Қазақстандағы экотуризмнің дамуы",
     })
     .click();
   await expect(r.getByRole("article")).toContainText("Жетісудағы ауылға");
   await r
-    .getByText("Lesson Factory: опоры и целевая практика", { exact: true })
+    .getByText("Lesson Factory: supports and targeted practice", {
+      exact: true,
+    })
     .click();
   await expect(r).toContainText("factory-1.0.0");
   await page.reload();
@@ -49,11 +49,11 @@ for (const ocrWidth of [375, 1280])
     await page.goto("/");
     await page.locator(".direction").nth(1).getByRole("button").click();
     const r = page.getByRole("region", {
-      name: "Школьные уроки TIL",
+      name: "TIL school lessons",
       exact: true,
     });
     await r
-      .getByRole("button", { name: "Моё оглавление / программа учителя" })
+      .getByRole("button", { name: "My contents / teacher's programme" })
       .click();
     await r
       .getByText("TOC photo or PDF — local recognition", {
@@ -82,12 +82,10 @@ for (const ocrWidth of [375, 1280])
     await r.getByRole("button", { name: "Recognize on device" }).click();
     await expect(r).toContainText("Text received.", { timeout: 90000 });
     expect(
-      await r.getByLabel("Проверить и исправить темы").inputValue(),
+      await r.getByLabel("Review and correct topics").inputValue(),
     ).toMatch(/Қазақ|қазақ/);
-    await r
-      .getByRole("button", { name: "Подтвердить личную структуру" })
-      .click();
-    await expect(r.getByLabel("Текущая тема личного плана")).toBeVisible();
+    await r.getByRole("button", { name: "Confirm private structure" }).click();
+    await expect(r.getByLabel("Current private-plan topic")).toBeVisible();
     // Exercise the PDF rendering + OCR path using an actual raster-only PDF.
     const pdfPage = await page.context().newPage();
     await pdfPage.setContent(
@@ -104,28 +102,26 @@ for (const ocrWidth of [375, 1280])
     await r.getByRole("button", { name: "Recognize on device" }).click();
     await expect(r).toContainText("Text received.", { timeout: 90000 });
     expect(
-      await r.getByLabel("Проверить и исправить темы").inputValue(),
+      await r.getByLabel("Review and correct topics").inputValue(),
     ).toMatch(/Қазақ|қазақ/);
     // The learner edits OCR errors and chooses an arbitrary numbered topic.
     await r
-      .getByLabel("Проверить и исправить темы")
+      .getByLabel("Review and correct topics")
       .fill("25. Қазақстандағы экотуризмнің дамуы\n26. Тексерілмеген тақырып");
+    await r.getByRole("button", { name: "Confirm private structure" }).click();
     await r
-      .getByRole("button", { name: "Подтвердить личную структуру" })
-      .click();
-    await r
-      .getByLabel("Текущая тема личного плана")
+      .getByLabel("Current private-plan topic")
       .selectOption("25. Қазақстандағы экотуризмнің дамуы");
     await expect(r.getByRole("article")).toHaveCount(0);
     await r
       .getByRole("button", {
-        name: "Сформировать урок: Қазақстандағы экотуризмнің дамуы",
+        name: "Assemble lesson: Қазақстандағы экотуризмнің дамуы",
       })
       .click();
     await expect(r.getByRole("article")).toContainText("Жетісудағы ауылға");
     await page.reload();
     await page.locator(".direction").nth(1).getByRole("button").click();
-    await expect(r.getByLabel("Текущая тема личного плана")).toHaveValue(
+    await expect(r.getByLabel("Current private-plan topic")).toHaveValue(
       "25. Қазақстандағы экотуризмнің дамуы",
     );
     await expect(r.getByRole("article")).toContainText("Жетісудағы ауылға");
@@ -153,21 +149,23 @@ for (const [grade, title] of [
       .getByRole("button", { name: "Select textbook", exact: true })
       .click();
     const r = page.getByRole("region", {
-      name: "Школьные уроки TIL",
+      name: "TIL school lessons",
       exact: true,
     });
-    await r.getByLabel("Подтверждённая тема учебника").selectOption({
+    await r.getByLabel("Confirmed textbook topic").selectOption({
       label:
         grade === 6
-          ? "Часть 1 · номер не подтверждён · " + title
-          : "Часть 1 · 1–2 · " + title,
+          ? "Part 1 · number not confirmed · " + title
+          : "Part 1 · 1–2 · " + title,
     });
     await expect(r.getByRole("article")).toContainText(title);
-    await expect(r.getByLabel("Жазбаша жұмыс", { exact: true })).toBeVisible();
+    await expect(r.getByLabel("Written work", { exact: true })).toBeVisible();
     await r
-      .getByText("Lesson Factory: опоры и целевая практика", { exact: true })
+      .getByText("Lesson Factory: supports and targeted practice", {
+        exact: true,
+      })
       .click();
-    await expect(r).toContainText("Единая база знаний");
+    await expect(r).toContainText("Shared knowledge base");
   });
 
 test("every official grade 11 unit opens its own intended material", async ({
@@ -176,20 +174,20 @@ test("every official grade 11 unit opens its own intended material", async ({
   await page.goto("/");
   await page.locator(".direction").nth(1).getByRole("button").click();
   const r = page.getByRole("region", {
-    name: "Школьные уроки TIL",
+    name: "TIL school lessons",
     exact: true,
   });
   await r
-    .getByRole("button", { name: "По государственной программе", exact: true })
+    .getByRole("button", { name: "By official programme", exact: true })
     .click();
   const buttons = r.getByRole("button", {
-    name: "Открыть авторский урок по разделу",
+    name: "Open an original lesson for this unit",
     exact: true,
   });
   await expect(buttons).toHaveCount(13);
   for (let n = 0; n < 13; n++) {
     await buttons.nth(n).click();
-    await expect(r.getByRole("article")).toContainText("МАРШРУТ ПО ПРОГРАММЕ");
+    await expect(r.getByRole("article")).toContainText("PROGRAMME ROUTE");
     await expect(
       r.getByRole("article").getByRole("heading", { level: 4 }),
     ).not.toBeEmpty();
@@ -218,11 +216,11 @@ test("multipage text PDF stays local, respects page bounds and does not overwrit
   });
   await page.locator(".direction").nth(1).getByRole("button").click();
   const r = page.getByRole("region", {
-    name: "Школьные уроки TIL",
+    name: "TIL school lessons",
     exact: true,
   });
   await r
-    .getByRole("button", { name: "Моё оглавление / программа учителя" })
+    .getByRole("button", { name: "My contents / teacher's programme" })
     .click();
   await r
     .getByText("TOC photo or PDF — local recognition", { exact: true })
@@ -238,7 +236,7 @@ test("multipage text PDF stays local, respects page bounds and does not overwrit
   await r.getByLabel("Number of pages", { exact: true }).fill("2");
   await r.getByRole("button", { name: "Recognize on device" }).click();
   await expect(r).toContainText("Text received.");
-  const corrected = r.getByLabel("Проверить и исправить темы");
+  const corrected = r.getByLabel("Review and correct topics");
   await expect(corrected).toHaveValue(/25\./);
   await expect(corrected).toHaveValue(/26\./);
   expect(await corrected.inputValue()).not.toContain("1. Қазақ");
@@ -257,8 +255,8 @@ test("multipage text PDF stays local, respects page bounds and does not overwrit
     r.getByRole("button", { name: "Recognize on device" }),
   ).toBeEnabled();
   await expect(corrected).toHaveValue("25. Қазақстандағы экотуризмнің дамуы");
-  await r.getByRole("button", { name: "Подтвердить личную структуру" }).click();
-  const current = r.getByLabel("Текущая тема личного плана");
+  await r.getByRole("button", { name: "Confirm private structure" }).click();
+  const current = r.getByLabel("Current private-plan topic");
   await expect(current).toHaveValue("");
   await current.selectOption("25. Қазақстандағы экотуризмнің дамуы");
   await expect(current).toHaveValue("25. Қазақстандағы экотуризмнің дамуы");

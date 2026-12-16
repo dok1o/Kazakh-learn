@@ -1,4 +1,5 @@
 "use client";
+import { editorialText } from "@/lib/editorial-i18n";
 import { useState } from "react";
 import books from "@/data/education/textbooks.json";
 import route from "@/data/education/route-11.json";
@@ -6,6 +7,8 @@ import objectives from "@/data/education/objectives.json";
 import lesson from "@/data/education/pilot-lesson.json";
 import { useStore } from "@/lib/store";
 export default function Curriculum() {
+  const interfaceLocale = useStore().state.locale;
+
   const { state } = useStore();
   const [quarter, setQuarter] = useState(3);
   const [opened, setOpened] = useState(false);
@@ -155,10 +158,15 @@ export default function Curriculum() {
             ))}
           </ul>
           <details>
-            <summary>ҚМЖ · 45 минут · {l("жоба", "черновик", "draft")}</summary>
+            <summary>
+              {editorialText(interfaceLocale, "interface.39")}
+              {l("жоба", "черновик", "draft")}
+            </summary>
             {lesson.lessonPlan.map((s, i) => (
               <p key={i}>
-                {s.minutes} мин — {s.activity}
+                {s.minutes}
+                {editorialText(interfaceLocale, "interface.40")}
+                {s.activity}
               </p>
             ))}
           </details>

@@ -180,8 +180,7 @@ export default function TextbookWorkspace() {
         </label>
       </div>
       <p className="mt-4" role="status">
-        {editorialText(locale, "catalogue.24")}
-        {filtered.length}
+        {editorialText(locale, "catalogue.24")} {filtered.length}
       </p>
       <div
         className="textbook-results mt-3"
@@ -191,8 +190,8 @@ export default function TextbookWorkspace() {
         {filtered.map((b) => (
           <article key={b.id} className="border-b border-line py-5">
             <p className="eyebrow">
-              {b.grade} {editorialText(locale, "catalogue.26")}
-              {b.year} · {b.medium.toUpperCase()}
+              {b.grade} {editorialText(locale, "catalogue.26")} {b.year} ·{" "}
+              {b.medium.toUpperCase()}
             </p>
             <h3 className="text-xl font-semibold mt-2">{b.title}</h3>
             <p>{b.authors.join(", ")}</p>
@@ -257,9 +256,9 @@ export default function TextbookWorkspace() {
           {editorialText(locale, "catalogue.31")}
         </h3>
         <p className="mt-3">
-          {editorialText(locale, "catalogue.32")}
-          {book.grade} {editorialText(locale, "catalogue.33")}
-          {book.title} · {book.authors.join(", ")} · {book.year}
+          {editorialText(locale, "catalogue.32")} {book.grade}{" "}
+          {editorialText(locale, "catalogue.33")} {book.title} ·{" "}
+          {book.authors.join(", ")} · {book.year}
         </p>
         <p className="content-note">{editorialText(locale, "catalogue.34")}</p>
         <div className="grid sm:grid-cols-2 gap-4 mt-5">
@@ -341,8 +340,8 @@ export default function TextbookWorkspace() {
             {books
               .find((b) => b.id === state.current!.bookId)
               ?.authors.join(", ")}{" "}
-            {editorialText(locale, "catalogue.45")}
-            {state.current.quarter} · {state.current.section}
+            {editorialText(locale, "catalogue.45")} {state.current.quarter} ·{" "}
+            {state.current.section}
           </p>
           <p className="mt-3">
             {editorialText(locale, "catalogue.46")}{" "}
@@ -463,8 +462,8 @@ export default function TextbookWorkspace() {
                   </strong>
                   {r.result === "gap" && (
                     <p>
-                      {editorialText(locale, "catalogue.65")}
-                      {r.practice} {editorialText(locale, "catalogue.66")}
+                      {editorialText(locale, "catalogue.65")} {r.practice}{" "}
+                      {editorialText(locale, "catalogue.66")}
                     </p>
                   )}
                 </li>
@@ -479,8 +478,7 @@ export default function TextbookWorkspace() {
       />
       <details className="mt-6">
         <summary>
-          {editorialText(locale, "catalogue.67")}
-          {state.history.length}
+          {editorialText(locale, "catalogue.67")} {state.history.length}
           {editorialText(locale, "catalogue.68")}
         </summary>
         <ol>
@@ -491,9 +489,8 @@ export default function TextbookWorkspace() {
                 onClick={() => setState((s) => moveTo(s, p))}
               >
                 {books.find((b) => b.id === p.bookId)?.grade}{" "}
-                {editorialText(locale, "catalogue.33")}
-                {p.topic} {editorialText(locale, "catalogue.45")}
-                {p.quarter}
+                {editorialText(locale, "catalogue.33")} {p.topic}{" "}
+                {editorialText(locale, "catalogue.45")} {p.quarter}
               </button>
               <p>{labels[mastery(state, p.bookId, p.topic)]}</p>
             </li>

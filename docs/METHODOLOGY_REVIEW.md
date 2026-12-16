@@ -1,3 +1,13 @@
+# Current methodological disposition — 2026-10-20
+
+Technical workflow exists: version-bound Studio review, separate server methodist/admin permissions, comments, changes requested, immutable publications and self-approval prohibition. Local checked boxes do not confer teacher identity or independent approval.26embedded PostgreSQL tests exercise security/workflow contracts; managed Auth/RLS acceptance is pending. Historical absent-workflow statements below are superseded.
+
+Existing content remains100factory lessons,1260tasks,106foundations and12culture routes; no artificial coverage growth. Structural validation and answer-uniqueness checks pass. These do not prove pedagogical adequacy, every distractor's linguistic correctness or full annual alignment. Independent native/methodological review remains required; no lesson is newly declared human-approved. All91source searches are accepted as completed searches, not complete bibliographic/TOC or annual coverage. Private imports remain private and visibly separate from confirmed program routes.
+
+The existing110requirement registry separates local completion, cloud verification, external, human and legal gates. Independent human review is not a circular prerequisite for opening a synthetic test stand; it remains a prerequisite for human-verified/public-school claims. No new source-research pass or own-model benchmark calls were performed.
+
+---
+
 # Методическая рецензия: честный статус
 
 Ни AI, ни разработчик не могут присвоить Teacher Approved / Teacher Verified без реальной проверки. Новые JSON-материалы имеют `teacherVerified:false`, урок — `pending-review`. Существующий Studio имеет только draft/reviewed, где reviewed — ручная декларация пользователя редактора, **не независимая аттестация материала**. Сервер дополнительно требует верифицированную роль учителя для Live; это проверка полномочий, не качества педагогики.

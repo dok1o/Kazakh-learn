@@ -1,4 +1,5 @@
 "use client";
+import { editorialText } from "@/lib/editorial-i18n";
 import { useEffect, useState } from "react";
 import { useStore } from "@/lib/store";
 import { schoolLessons } from "../education/school-lessons";
@@ -16,6 +17,8 @@ export default function PlanImport({
 }: {
   onLoad: (d: LessonDraft) => void;
 }) {
+  const interfaceLocale = useStore().state.locale;
+
   const { state } = useStore();
   const i = state.locale === "kk" ? 0 : state.locale === "ru" ? 1 : 2;
   const t = (kk: string, ru: string, en: string) => [kk, ru, en][i];
@@ -63,7 +66,7 @@ export default function PlanImport({
   return (
     <details
       className="mt-6 border-y border-line py-4"
-      aria-label="Private teaching plan import"
+      aria-label={editorialText(interfaceLocale, "interface.32")}
     >
       <summary>
         {t(
@@ -234,7 +237,10 @@ export default function PlanImport({
         </section>
       )}
       {plan && (
-        <section className="mt-4" aria-label="Private yearly plan">
+        <section
+          className="mt-4"
+          aria-label={editorialText(interfaceLocale, "interface.33")}
+        >
           <h3>
             {plan.title} · {plan.grade}
           </h3>

@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { useStore } from "@/lib/store";
-import { learningText } from "@/lib/learning-i18n";
+import { learningStrings, learningText } from "@/lib/learning-i18n";
 export default function PrivateTocReader({
   onText,
 }: {
@@ -100,7 +100,10 @@ export default function PrivateTocReader({
             setStatus(
               operation.signal.aborted
                 ? t("ocrCancelled")
-                : e instanceof Error
+                : e instanceof Error &&
+                    Object.values(learningStrings).some((values) =>
+                      (values as readonly string[]).includes(e.message),
+                    )
                   ? e.message
                   : t("ocrError"),
             );

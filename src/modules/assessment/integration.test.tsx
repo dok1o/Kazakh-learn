@@ -166,3 +166,26 @@ describe("lesson engine integration", () => {
     expect(readState().events[0].outcome).toBe("incorrect");
   });
 });
+
+it("a corrupt persisted state is not overwritten by hydration or subsequent edits", async () => {
+  localStorage.setItem("til-state-v2", "{broken-synthetic-json");
+  function StorageProbe() {
+    const { ready, storageError, patch } = useStore();
+    return (
+      <>
+        <output>{ready && storageError ? "read-protected" : "loading"}</output>
+        <button onClick={() => patch({ name: "Synthetic edit" })}>
+          Edit protected state
+        </button>
+      </>
+    );
+  }
+  render(
+    <StoreProvider>
+      <StorageProbe />
+    </StoreProvider>,
+  );
+  await waitFor(() => expect(screen.getByText("read-protected")).toBeTruthy());
+  fireEvent.click(screen.getByText("Edit protected state"));
+  expect(localStorage.getItem("til-state-v2")).toBe("{broken-synthetic-json");
+});

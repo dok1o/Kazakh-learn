@@ -1,4 +1,6 @@
 "use client";
+import { useStore } from "@/lib/store";
+import { editorialText } from "@/lib/editorial-i18n";
 import { useEffect, useMemo, useState } from "react";
 import { z } from "zod";
 import { knowledgeBase } from "./knowledge-base";
@@ -19,6 +21,28 @@ const available = knowledgeBase.filter((u) =>
   ),
 );
 export default function FoundationLibrary() {
+  const {
+    state: { locale },
+  } = useStore();
+  const categoryLabels = {
+    phonetics: ["Phonetics", "Фонетика", "Фонетика"],
+    orthography: ["Spelling", "Орфография", "Емле"],
+    morphology: ["Morphology", "Морфология", "Морфология"],
+    lexicology: ["Vocabulary", "Лексика", "Лексика"],
+    "word-formation": ["Word formation", "Словообразование", "Сөзжасам"],
+    syntax: ["Syntax", "Синтаксис", "Синтаксис"],
+    punctuation: ["Punctuation", "Пунктуация", "Тыныс белгілері"],
+    stylistics: ["Style", "Стилистика", "Стилистика"],
+    grammar: ["Grammar", "Грамматика", "Грамматика"],
+    reading: ["Reading", "Чтение", "Оқылым"],
+    listening: ["Listening", "Аудирование", "Тыңдалым"],
+    writing: ["Writing", "Письмо", "Жазылым"],
+    speaking: ["Speaking", "Говорение", "Айтылым"],
+    literature: ["Literature", "Литература", "Әдебиет"],
+    culture: ["Culture", "Культура", "Мәдениет"],
+  };
+  const categoryLabel = (category: keyof typeof categoryLabels) =>
+    categoryLabels[category][locale === "en" ? 0 : locale === "ru" ? 1 : 2];
   const [progress, setProgress] = useState(() => progressSchema.parse({}));
   const [ready, setReady] = useState(false),
     [error, setError] = useState("");
@@ -28,9 +52,7 @@ export default function FoundationLibrary() {
       const raw = localStorage.getItem(key);
       if (raw) setProgress(progressSchema.parse(JSON.parse(raw)));
     } catch {
-      setError(
-        "Сақталған дерек танылмады; ол қайта жазылмайды. / Сохранение не распознано и не перезаписано.",
-      );
+      setError(editorialText(locale, "closure.0"));
     }
     setReady(true);
   }, []);
@@ -39,9 +61,7 @@ export default function FoundationLibrary() {
     try {
       localStorage.setItem(key, JSON.stringify(progress));
     } catch {
-      setError(
-        "Сақтау мүмкін болмады. Жазбаңызды көшіріп алыңыз. / Не удалось сохранить; скопируйте работу.",
-      );
+      setError(editorialText(locale, "closure.1"));
     }
   }, [progress, ready, error]);
   const lesson = useMemo(
@@ -52,30 +72,27 @@ export default function FoundationLibrary() {
     [progress.selected],
   );
   return (
-    <details className="card mt-6 p-5" aria-label="TIL тілдік негіздер">
+    <details
+      className="card mt-6 p-5"
+      aria-label={editorialText(locale, "closure.2")}
+    >
       <summary className="font-bold">
-        Тілдік негіздер / Базовые языковые материалы ({available.length})
+        {editorialText(locale, "closure.3")} {available.length})
       </summary>
-      <p className="notice mt-3">
-        Авторлық қысқа сабақтар. Кез келген тақырыптан бастаңыз; алдыңғысы
-        автоматты аяқталмайды. Бұл толық жылдық курс не жаңа оқулық оглавлениесі
-        емес. Сынып пен жасқа сәйкестігі әдіскермен тексерілмеген. / Авторские
-        базовые материалы, не полный годовой курс. Методическая проверка
-        ожидается.
-      </p>
+      <p className="notice mt-3">{editorialText(locale, "closure.4")}</p>
       <label className="field mt-4">
-        Тақырыпты іздеу / Поиск темы
+        {editorialText(locale, "closure.5")}
         <input value={query} onChange={(e) => setQuery(e.target.value)} />
       </label>
       <label className="field mt-3">
-        Тақырыпты таңдау / Выбор темы
+        {editorialText(locale, "closure.6")}
         <select
           value={progress.selected}
           onChange={(e) =>
             setProgress((s) => ({ ...s, selected: e.target.value }))
           }
         >
-          <option value="">Таңдаңыз / Выберите</option>
+          <option value="">{editorialText(locale, "closure.7")}</option>
           {available
             .filter(
               (u) =>
@@ -93,7 +110,10 @@ export default function FoundationLibrary() {
       </label>
       {error && <p role="alert">{error}</p>}
       {lesson && (
-        <article className="mt-5" aria-label="Тілдік негіз сабағы">
+        <article
+          className="mt-5"
+          aria-label={editorialText(locale, "closure.8")}
+        >
           <h2 className="font-bold text-xl">{lesson.unit.label}</h2>
           <button
             type="button"
@@ -111,33 +131,40 @@ export default function FoundationLibrary() {
               setTimeout(() => URL.revokeObjectURL(url), 0);
             }}
           >
-            Мұғалімге экспорт / Экспорт для проверки
+            {editorialText(locale, "closure.9")}
           </button>
           <p className="content-note">
-            Тексеру күтілуде / Pending review · {lesson.unit.category}
+            {editorialText(locale, "closure.10")}{" "}
+            {categoryLabel(lesson.unit.category)}
           </p>
-          <h3 className="font-bold mt-4">Мақсат / Цель</h3>
+          <h3 className="font-bold mt-4">
+            {editorialText(locale, "closure.11")}
+          </h3>
           {lesson.unit.learningGoals.map((g) => (
             <p key={g}>{g}</p>
           ))}
-          <h3 className="font-bold mt-4">Түсіндіру / Теория</h3>
+          <h3 className="font-bold mt-4">
+            {editorialText(locale, "closure.12")}
+          </h3>
           <p>{lesson.unit.explanation}</p>
-          <h3 className="font-bold mt-4">Үлгі / Пример</h3>
+          <h3 className="font-bold mt-4">
+            {editorialText(locale, "closure.13")}
+          </h3>
           {lesson.unit.examples.map((e) => (
             <p className="notice" key={e}>
               {e}
             </p>
           ))}
-          <h3 className="font-bold mt-4">Қамту шегі / Ограничения</h3>
+          <h3 className="font-bold mt-4">
+            {editorialText(locale, "closure.14")}
+          </h3>
           {[...lesson.unit.constraints, ...lesson.unit.exceptions].map(
             (v, i) => (
               <p key={i}>{v}</p>
             ),
           )}
           <details className="mt-3">
-            <summary>
-              Тірек тақырыптар / Опоры (міндетті емес / необязательно)
-            </summary>
+            <summary>{editorialText(locale, "closure.15")}</summary>
             {lesson.unit.prerequisites.map((id) => (
               <button
                 key={id}
@@ -150,7 +177,9 @@ export default function FoundationLibrary() {
               </button>
             ))}
           </details>
-          <h3 className="font-bold mt-4">Практика</h3>
+          <h3 className="font-bold mt-4">
+            {editorialText(locale, "closure.16")}
+          </h3>
           {lesson.practice.map((q) => (
             <fieldset key={q.id} className="mt-4">
               <legend>{q.prompt}</legend>
@@ -173,14 +202,16 @@ export default function FoundationLibrary() {
               {progress.answers[q.id] && (
                 <p role="status">
                   {progress.answers[q.id] === q.answer
-                    ? "Дұрыс / Верно. "
-                    : `Қайта қараңыз / Пересмотрите. ${q.answer}. `}
+                    ? editorialText(locale, "closure.17")
+                    : `${locale === "kk" ? "Қайта қараңыз" : locale === "ru" ? "Пересмотрите" : "Review your answer"}. ${q.answer}. `}
                   {q.explanation}
                 </p>
               )}
             </fieldset>
           ))}
-          <h3 className="font-bold mt-4">Жиі қате / Разбор ошибки</h3>
+          <h3 className="font-bold mt-4">
+            {editorialText(locale, "closure.18")}
+          </h3>
           {lesson.unit.typicalErrors.map((e) => (
             <p key={e}>{e}</p>
           ))}
@@ -198,18 +229,17 @@ export default function FoundationLibrary() {
             />
           </label>
           <p className="mt-3">{lesson.speaking}</p>
-          <h3 className="font-bold mt-4">Өзіндік тексеру / Критерии</h3>
+          <h3 className="font-bold mt-4">
+            {editorialText(locale, "closure.19")}
+          </h3>
           <ul>
             {lesson.criteria.map((c) => (
               <li key={c}>{c}</li>
             ))}
           </ul>
-          <p className="content-note">
-            Жазылым мен айтылым автоматты бағаланбайды. Аудиосыз тыңдалым
-            тіркелмейді. Жауап беру білімді толық меңгеру дегенді білдірмейді.
-          </p>
+          <p className="content-note">{editorialText(locale, "closure.20")}</p>
           <details>
-            <summary>Дерек негізі / Источники</summary>
+            <summary>{editorialText(locale, "closure.21")}</summary>
             {lesson.unit.sources.map((s) => (
               <p key={s.url}>
                 <a
@@ -218,9 +248,14 @@ export default function FoundationLibrary() {
                   target="_blank"
                   rel="noreferrer"
                 >
-                  Бағдарлама контексі
+                  {editorialText(locale, "closure.22")}
                 </a>
-                : {s.scope}
+                :{" "}
+                {locale === "kk"
+                  ? "Жалпы бағдарлама контексі ғана. Бұл авторлық түсіндірменің жеке дереккөз тексеруі мен ресми мақсаттарға сәйкестігі расталмаған."
+                  : locale === "ru"
+                    ? "Только общий программный контекст. Индивидуальная проверка источников и официальное соответствие этого авторского объяснения не подтверждены."
+                    : s.scope}
               </p>
             ))}
           </details>

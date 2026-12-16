@@ -1,4 +1,6 @@
 "use client";
+import { useStore } from "@/lib/store";
+import { editorialText } from "@/lib/editorial-i18n";
 import { useEffect, useState } from "react";
 import type { LessonDraft } from "./model";
 import {
@@ -17,10 +19,47 @@ function download(name: string, content: string, type: string) {
   setTimeout(() => URL.revokeObjectURL(url), 0);
 }
 export default function ReviewPanel({ draft }: { draft: LessonDraft }) {
+  const {
+    state: { locale },
+  } = useStore();
   const [history, setHistory] = useState<ReviewEvent[]>([]),
     [ready, setReady] = useState(false),
     [error, setError] = useState(""),
     [note, setNote] = useState("");
+  const t = (kk: string, ru: string, en: string) =>
+    locale === "kk" ? kk : locale === "ru" ? ru : en;
+  const actionLabels = {
+    submit: t("Жіберілді", "Отправлено", "Submitted"),
+    "request-changes": t(
+      "Түзету сұралды",
+      "Запрошены изменения",
+      "Changes requested",
+    ),
+    "local-review": t(
+      "Жергілікті тексерілді",
+      "Локально проверено",
+      "Locally reviewed",
+    ),
+  };
+  const statusLabels = {
+    "not-submitted": t("Жіберілмеген", "Не отправлено", "Not submitted"),
+    "changed-since-review": t(
+      "Тексеруден кейін өзгертілген",
+      "Изменено после проверки",
+      "Changed since review",
+    ),
+    "locally-reviewed-not-published": t(
+      "Жергілікті тексерілген, жарияланбаған",
+      "Локально проверено, не опубликовано",
+      "Locally reviewed, not published",
+    ),
+    "awaiting-review": t(
+      "Тексеруді күтуде",
+      "Ожидает проверки",
+      "Awaiting review",
+    ),
+    "changes-requested": actionLabels["request-changes"],
+  };
   const key = `til-review-v1:${draft.id}`;
   useEffect(() => {
     setReady(false);
@@ -34,7 +73,7 @@ export default function ReviewPanel({ draft }: { draft: LessonDraft }) {
         ),
       );
     } catch {
-      setError("Тексеру тарихы танылмады / История проверки не распознана");
+      setError(editorialText(locale, "closure.23"));
       return;
     }
     setReady(true);
@@ -47,24 +86,36 @@ export default function ReviewPanel({ draft }: { draft: LessonDraft }) {
       setNote("");
       setError("");
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Storage error");
+      setError(
+        !note.trim()
+          ? t("Пікір қажет.", "Нужен комментарий.", "A comment is required.")
+          : action !== "submit" &&
+              !["awaiting-review", "changes-requested"].includes(
+                reviewState(draft, history),
+              )
+            ? t(
+                "Алдымен осы нұсқаны тексеруге жіберіңіз.",
+                "Сначала отправьте текущую версию на проверку.",
+                "Submit the current version first.",
+              )
+            : t(
+                "Сақтау мүмкін болмады. Деректер мен браузер жадын тексеріңіз.",
+                "Не удалось сохранить. Проверьте данные и хранилище браузера.",
+                "Could not save. Check data and browser storage.",
+              ),
+      );
     }
   };
   return (
-    <details className="card p-5 mt-4" aria-label="Материалды тексеру">
-      <summary>
-        Әдістемелік тексеру / Методическая проверка / Editorial review
-      </summary>
-      <p className="notice mt-3">
-        Жергілікті жұмыс үдерісі: редактор мәтінді жоғарыда түзетеді. Бұл белгі
-        мұғалімнің расталған қолтаңбасы емес және материалды жарияламайды. /
-        Локальная проверка не подтверждает личность преподавателя и не публикует
-        материал. Облачное одобрение требует настроенной БД и подтверждённой
-        роли.
-      </p>
-      <p role="status">{reviewState(draft, history)}</p>
+    <details
+      className="card p-5 mt-4"
+      aria-label={editorialText(locale, "closure.24")}
+    >
+      <summary>{editorialText(locale, "closure.25")}</summary>
+      <p className="notice mt-3">{editorialText(locale, "closure.26")}</p>
+      <p role="status">{statusLabels[reviewState(draft, history)]}</p>
       <label className="field mt-3">
-        Пікір / Замечания / Comments
+        {editorialText(locale, "closure.27")}
         <textarea
           maxLength={5000}
           value={note}
@@ -74,12 +125,9 @@ export default function ReviewPanel({ draft }: { draft: LessonDraft }) {
       <div className="flex flex-wrap gap-3">
         {(
           [
-            ["submit", "Тексеруге жіберу / Передать на проверку"],
-            ["request-changes", "Түзету қажет / Запросить доработку"],
-            [
-              "local-review",
-              "Жергілікті тексеру / Подтвердить локальную проверку",
-            ],
+            ["submit", editorialText(locale, "closure.28")],
+            ["request-changes", editorialText(locale, "closure.29")],
+            ["local-review", editorialText(locale, "closure.30")],
           ] as const
         ).map(([action, label]) => (
           <button
@@ -104,7 +152,7 @@ export default function ReviewPanel({ draft }: { draft: LessonDraft }) {
           )
         }
       >
-        Мұғалімге экспорт / Экспорт для преподавателя (Markdown)
+        {editorialText(locale, "closure.31")}
       </button>
       <button
         type="button"
@@ -117,17 +165,17 @@ export default function ReviewPanel({ draft }: { draft: LessonDraft }) {
           )
         }
       >
-        Тарихты экспорттау / Экспорт истории (JSON)
+        {editorialText(locale, "closure.32")}
       </button>
       <ol>
         {history.map((e) => (
           <li key={e.id} className="mt-3">
             <strong>
-              v{e.snapshot.revision} · {e.action} · {e.at}
+              v{e.snapshot.revision} · {actionLabels[e.action]} · {e.at}
             </strong>
             <p>{e.note}</p>
             <details>
-              <summary>Нұсқа / Снимок версии</summary>
+              <summary>{editorialText(locale, "closure.33")}</summary>
               <pre className="whitespace-pre-wrap break-words">
                 {JSON.stringify(e.snapshot, null, 2)}
               </pre>

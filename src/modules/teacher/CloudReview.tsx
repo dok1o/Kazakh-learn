@@ -1,4 +1,5 @@
 "use client";
+import { editorialText } from "@/lib/editorial-i18n";
 import { useEffect, useState, useRef } from "react";
 import { z } from "zod";
 import { supabase } from "@/modules/auth/client";
@@ -86,6 +87,8 @@ export default function CloudReview({
   draft: LessonDraft | null;
   onLoad: (d: LessonDraft) => void;
 }) {
+  const interfaceLocale = useStore().state.locale;
+
   const { state } = useStore();
   const i = state.locale === "kk" ? 0 : state.locale === "ru" ? 1 : 2;
   const t = (kk: string, ru: string, en: string) => [kk, ru, en][i];
@@ -103,6 +106,21 @@ export default function CloudReview({
     ChangesRequested: t("Түзету қажет", "Нужны изменения", "Changes requested"),
     Approved: t("Мақұлданды", "Одобрено", "Approved"),
     Published: t("Жарияланды", "Опубликовано", "Published"),
+  };
+  const actionLabels: Record<string, string> = {
+    save: t("Сақталды", "Сохранено", "Saved"),
+    submit: t(
+      "Тексеруге жіберілді",
+      "Передано на проверку",
+      "Submitted for review",
+    ),
+    "request-changes": t(
+      "Түзету сұралды",
+      "Запрошены изменения",
+      "Changes requested",
+    ),
+    approve: t("Мақұлданды", "Одобрено", "Approved"),
+    publish: t("Жарияланды", "Опубликовано", "Published"),
   };
   const authEpoch = useRef(0);
   async function refresh() {
@@ -181,7 +199,7 @@ export default function CloudReview({
   return (
     <details
       className="mt-6 border-t border-line py-5"
-      aria-label="Server editorial workflow"
+      aria-label={editorialText(interfaceLocale, "interface.30")}
     >
       <summary>
         {t(
@@ -398,7 +416,7 @@ export default function CloudReview({
                     {current.events.map((e, n) => (
                       <li key={n}>
                         {new Date(e.at).toLocaleString(state.locale)} ·{" "}
-                        {e.revision} · {e.action}
+                        {e.revision} · {actionLabels[e.action] ?? e.action}
                         <p className="whitespace-pre-wrap">{e.note}</p>
                       </li>
                     ))}

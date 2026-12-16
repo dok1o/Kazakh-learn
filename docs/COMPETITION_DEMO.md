@@ -1,3 +1,11 @@
+# Current release demonstration boundary — 2026-10-20
+
+Existing3/5/10minute Identity / Intelligence / Impact scripts below remain the rehearsable narrative, not a claim of production readiness. Show original culture, topic25 OCR with actual title confirmation (never unrelated substitution), optional prerequisite help, local teacher draft and honest cloud-required Live boundary. Until the synthetic cloud is deployed, stop at backend-required messaging for authenticated class/review/Live actions; do not present seeded roles as verified professionals or cached/local output as live AI.
+
+Local self-check:155unit/integration checks,77browser scenarios, root/Pages builds and static smoke. No independent linguistic/methodological approval, full annual textbook coverage, real listening corpus, own-model104-case results, Google/private WebSocket or physical-device certification is claimed. Current gate allows connector authorization for isolated synthetic test cloud only; working Preview URL remains pending. Detailed evidence: `evidence/LOCAL_READINESS_TESTS.md`; resource preparation/rollback: `OWNER_SETUP.md`.
+
+---
+
 > Local increment2026-10-20: TeacherStudio additionally demonstrates private manualҚМЖ/КТЖ preview/correct/save/reload/reuse/delete withoutAI. Catalogue Mektep9language2019 displays36sourceheadings pendingreview, with optional clearly labelled original skill support—not topic-equivalent learning. Cloud review UI/SQL is not a real human approval. Do not narrate cloud assignmentCSV/LiveQR success until authenticated multi-context acceptance. Root+Pageslocal static browser smoke passed, no public deployment exists.
 
 > **Current showcase constraint:** not a connected production demonstration. Twelve original cultural modules can be opened from the landing culture CTA; choose any, read the original story, save a word, write and download a personal response, then launch mixed practice. No AI response/audio performance/verified methodical approval should be narrated unless actually connected and demonstrated. SchoolOCR25 requires a confirmed title, not guessed numbering. Teacher QR/privateWS remains an unaccepted journey; do not replace it with a scripted success. PhaseA/Bgate remains closed. The scripts below are not evidence of a completed3/5/10minute connected show.

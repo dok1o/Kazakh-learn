@@ -1,4 +1,5 @@
 "use client";
+import { editorialText } from "@/lib/editorial-i18n";
 import React, { useEffect, useRef, useState } from "react";
 import {
   Volume2,
@@ -32,12 +33,14 @@ export function Logo({
   size?: "sm" | "md" | "lg";
   dark?: boolean;
 }) {
+  const interfaceLocale = useStore().state.locale;
+
   const cls =
     size === "lg" ? "text-4xl" : size === "sm" ? "text-xl" : "text-2xl";
   return (
     <span
       className={`kz inline-flex items-baseline gap-1.5 font-black tracking-tight ${cls}`}
-      aria-label="TIL — Learn Kazakh"
+      aria-label={editorialText(interfaceLocale, "interface.17")}
     >
       <span className={dark ? "text-white" : "text-Forest"}>til</span>
       <span className="text-saffron -ml-1">.</span>
@@ -53,12 +56,14 @@ export function Barys({
   mood?: "happy" | "cheer" | "think" | "sleep";
   className?: string;
 }) {
+  const interfaceLocale = useStore().state.locale;
+
   return (
     <svg
       viewBox="0 0 140 140"
       className={className}
       role="img"
-      aria-label="Barys, the snow-leopard learning companion"
+      aria-label={editorialText(interfaceLocale, "interface.18")}
     >
       {/* tail */}
       <path

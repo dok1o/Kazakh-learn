@@ -13,12 +13,10 @@ test("student opens an exact book, completes a real lesson and resumes without p
     .filter({ hasText: "11 GRADE" });
   await card.getByRole("button", { name: /Select textbook|Selected/ }).click();
   const region = page.getByRole("region", {
-    name: "Школьные уроки TIL",
+    name: "TIL school lessons",
     exact: true,
   });
-  await region
-    .getByLabel("Подтверждённая тема учебника")
-    .selectOption("tb11-p2-5");
+  await region.getByLabel("Confirmed textbook topic").selectOption("tb11-p2-5");
   const lesson = schoolLessons.find((l) => l.id === "tb11-p2-5")!;
   await expect(region).toContainText(lesson.text);
   const q = region.locator("article select");
@@ -29,30 +27,28 @@ test("student opens an exact book, completes a real lesson and resumes without p
   for (let i = 0; i < answers.length; i++)
     await q.nth(i).selectOption(answers[i]);
   await region
-    .getByRole("button", { name: "Жауаптарды тексеру", exact: true })
+    .getByRole("button", { name: "Check answers", exact: true })
     .click();
   await region
-    .getByLabel("Жазбаша жұмыс", { exact: true })
+    .getByLabel("Written work", { exact: true })
     .fill(
       "Жауапты саяхат табиғатты құрметтеуден басталады. Біз белгіленген соқпақпен жүріп, қалдықты кері алып кетуіміз керек. Ауыл тұрғындарының еңбегін де бағалау маңызды.",
     );
   await region
-    .getByLabel("Айтылым жоспары / өз рефлексияң")
+    .getByLabel("Speaking plan / reflection")
     .fill(
       "Алдымен рұқсат сұраймын. Содан кейін ұсынысымды айтып, екі дәлел келтіремін.",
     );
   // Editing open work clears checked state; verify closed tasks once more.
   await region
-    .getByRole("button", { name: "Жауаптарды тексеру", exact: true })
+    .getByRole("button", { name: "Check answers", exact: true })
     .click();
-  await region
-    .getByRole("button", { name: "Жұмысты аяқтадым — сақтау" })
-    .click();
-  await expect(region).toContainText("Работа завершена учеником");
+  await region.getByRole("button", { name: "I have finished — save" }).click();
+  await expect(region).toContainText("Marked complete by the learner");
   await page.reload();
   await page.locator(".direction").nth(1).getByRole("button").click();
   await card.getByRole("button", { name: /Select textbook|Selected/ }).click();
-  await expect(region).toContainText("Работа завершена учеником");
+  await expect(region).toContainText("Marked complete by the learner");
   expect(
     await page.evaluate(
       () =>
@@ -61,7 +57,9 @@ test("student opens an exact book, completes a real lesson and resumes without p
         ).completed,
     ),
   ).toEqual(["tb11-p2-5"]);
-  await region.getByRole("button", { name: "Жаңа қосымша нұсқа" }).click();
+  await region
+    .getByRole("button", { name: "New supplementary version" })
+    .click();
   await expect(region).toContainText("«мектеп» сөзінің соңғы буыны");
   expect(
     await page.evaluate(
@@ -75,34 +73,34 @@ test("private Kazakh TOC review and program fallback remain distinct", async ({
   await page.goto("/");
   await page.locator(".direction").nth(1).getByRole("button").click();
   const region = page.getByRole("region", {
-    name: "Школьные уроки TIL",
+    name: "TIL school lessons",
     exact: true,
   });
   await region
-    .getByRole("button", { name: "По государственной программе", exact: true })
+    .getByRole("button", { name: "By official programme", exact: true })
     .click();
-  await expect(region).toContainText("Это программа, не оглавление");
-  await region
-    .getByRole("button", { name: "Открыть авторский урок по разделу" })
-    .last()
-    .click();
-  await expect(region.getByRole("article")).toContainText(
-    "МАРШРУТ ПО ПРОГРАММЕ",
+  await expect(region).toContainText(
+    "This is a programme, not the selected textbook",
   );
   await region
-    .getByRole("button", { name: "Моё оглавление / программа учителя" })
+    .getByRole("button", { name: "Open an original lesson for this unit" })
+    .last()
+    .click();
+  await expect(region.getByRole("article")).toContainText("PROGRAMME ROUTE");
+  await region
+    .getByRole("button", { name: "My contents / teacher's programme" })
     .click();
   await region
-    .getByLabel("Проверить и исправить темы")
+    .getByLabel("Review and correct topics")
     .fill("1. Әлеуметтік мәселе\n25. Қазақстандағы экотуризм");
   await region
-    .getByRole("button", { name: "Подтвердить личную структуру" })
+    .getByRole("button", { name: "Confirm private structure" })
     .click();
   await region
-    .getByLabel("Текущая тема личного плана")
+    .getByLabel("Current private-plan topic")
     .selectOption("25. Қазақстандағы экотуризм");
   await expect(region).toContainText(
-    "Это личная тема, а не подтверждённый номер",
+    "This is a private topic, not a confirmed textbook number",
   );
   await expect(region.getByRole("article")).toHaveCount(0);
 });

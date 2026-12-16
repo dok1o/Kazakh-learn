@@ -1,3 +1,15 @@
+# Final local release disposition — 2026-10-20
+
+Supersedes historical progress snapshots below. Local test-cloud gate is open, not production approval. Same110registry IDs:44Completed & Locally Verified,28Implemented—Cloud Verification Required,13External Dependency Required,16Human Review Required,5Legal Review Required,4Unfinished (Phase C authorization/deployment only). No unfinished local row; `npm run readiness:check` succeeds.
+
+Implemented remaining locale branches/native learning metadata, race invalidation, opt-in personal CAS cloud sync with conflict stop and guarded synthetic test seed. Agent-owned kk/ru/en mobile/desktop role-boundary self-audit is separate from independent human QA.155unit/integration tests including26embedded PostgreSQL checks pass; current browser/build/static/security results are recorded in `evidence/LOCAL_READINESS_TESTS.md`. No cloud/multi-user/AI/human success inferred.
+
+All91source searches are accepted complete; no repeat research.100lessons/1260tasks/106foundations/12culture routes remain, with0verified full annual coverage and0new human approvals. Unavailable TOCs, own-model parameters, permitted audio/native review and physical devices are external evidence, not fictitious implementation claims or circular test-cloud blockers.
+
+Next action requires connecting Supabase and Vercel; preview push, if needed, separately requires current-branch permission. No push/merge/main/Pages change, project creation, paid/model call or remote migration occurred. See OWNER_SETUP for migrations through0011, seeds, Auth/Edge/Storage/Realtime, integration and rollback.
+
+---
+
 # Current local workflow increment — 2026-10-20
 
 **A unfinished; B independent acceptance not passed; C closed.** This dated section supersedes historical counts below.

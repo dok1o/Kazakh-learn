@@ -1,4 +1,5 @@
 "use client";
+import { editorialText } from "@/lib/editorial-i18n";
 import Dialog from "./Dialog";
 import React, { useState } from "react";
 import {
@@ -32,6 +33,8 @@ export default function Landing({
   onTeacher: () => void;
   onCulture: () => void;
 }) {
+  const interfaceLocale = useStore().state.locale;
+
   const { state, patch } = useStore();
   const locale = state.locale;
   const [preview, setPreview] = useState(false);
@@ -42,7 +45,7 @@ export default function Landing({
         preview
         sessionKey="preview"
         exercises={LESSONS[0].exercises.slice(0, 5)}
-        title={locale === "ru" ? "Первое знакомство" : "First encounter"}
+        title={editorialText(locale, "locale-pair.0")}
         onExit={() => setPreview(false)}
         onFinish={() => (
           <button className="btn-3d btn-Forest w-full py-4" onClick={onStart}>
@@ -57,8 +60,10 @@ export default function Landing({
         <Logo />
         <nav className="hidden md:flex gap-8 text-sm">
           <a href="#directions">{p(locale, "choose")}</a>
-          <a href="#method">{locale === "ru" ? "Метод" : "Method"}</a>
-          <button onClick={onTeacher}>Teacher Studio</button>
+          <a href="#method">{editorialText(locale, "locale-pair.1")}</a>
+          <button onClick={onTeacher}>
+            {editorialText(interfaceLocale, "interface.1")}
+          </button>
         </nav>
         <div className="ml-auto flex gap-3 items-center">
           <label className="sr-only" htmlFor="lang">
@@ -89,7 +94,7 @@ export default function Landing({
         <div className="hero-shade" />
         <div className="hero-copy">
           <p className="eyebrow !text-white/80">
-            TIL — LANGUAGE / CULTURE / EDUCATION
+            {editorialText(interfaceLocale, "interface.3")}
           </p>
           <h1>{p(locale, "headline")}</h1>
           <p className="hero-intro">{p(locale, "intro")}</p>
@@ -105,10 +110,7 @@ export default function Landing({
           </div>
         </div>
         <p className="hero-caption">
-          ALATAU /{" "}
-          {locale === "ru"
-            ? "Авторская графическая композиция TIL"
-            : "An original TIL landscape study"}
+          ALATAU / {editorialText(locale, "locale-pair.2")}
         </p>
       </section>
       <section className="landing-section" id="directions">
@@ -132,7 +134,10 @@ export default function Landing({
         </div>
         <button onClick={onTeacher} className="studio-link">
           <span>
-            <b>{p(locale, "teacher")} → Teacher Studio</b>
+            <b>
+              {p(locale, "teacher")}
+              {editorialText(interfaceLocale, "interface.2")}
+            </b>
             <span className="block text-sm text-ink2 mt-2">
               {p(locale, "studioDesc")}
             </span>
@@ -142,7 +147,9 @@ export default function Landing({
       </section>
       <section className="method-section" id="method">
         <div className="landing-section">
-          <p className="eyebrow">02 / TIL METHOD</p>
+          <p className="eyebrow">
+            {editorialText(interfaceLocale, "interface.4")}
+          </p>
           <h2 className="editorial-title mt-4">{p(locale, "method")}</h2>
           <p className="max-w-2xl text-ink2 text-lg leading-relaxed mt-6">
             {p(locale, "methodDesc")}
@@ -201,12 +208,8 @@ export default function Landing({
             <h2 className="text-2xl">{p(locale, legal)}</h2>
             <p className="mt-5 leading-relaxed">
               {legal === "privacy"
-                ? locale === "ru"
-                  ? "В локальном режиме история хранится в вашем браузере. TIL не запрашивает данные школы и не использует аналитику третьих сторон. Удалить локальные данные можно в настройках. При подключении облака действуют дополнительные условия оператора сервиса; до школьного внедрения необходима правовая проверка и согласия."
-                  : "In local mode, learning history stays in your browser. No school identifiers or third-party analytics are requested. Delete local data in Settings. Cloud deployment requires an operator privacy policy, legal review and appropriate consent before school use."
-                : locale === "ru"
-                  ? "Материалы — учебные черновики, требующие методической проверки. Это не аккредитованная школьная программа. Авторская графика TIL не является фотографией. Полные тексты учебников не публикуются."
-                  : "Materials are educational drafts pending expert review, not an accredited school curriculum. TIL artwork is an original illustration, not a photograph. Full copyrighted textbooks are not distributed."}
+                ? editorialText(locale, "locale-pair.3")
+                : editorialText(locale, "locale-pair.4")}
             </p>
             <button
               autoFocus
@@ -231,6 +234,8 @@ const GOALS = [
   { id: "other", icon: Sparkles },
 ] as const;
 export function Onboarding({ onDone }: { onDone: () => void }) {
+  const interfaceLocale = useStore().state.locale;
+
   const { state, patch } = useStore();
   const locale = state.locale;
   const tr = (k: Parameters<typeof t>[1]) => t(locale, k);
@@ -257,7 +262,7 @@ export function Onboarding({ onDone }: { onDone: () => void }) {
             value={locale}
             onChange={(e) => patch({ locale: e.target.value as Locale })}
             className="bg-transparent font-bold cursor-pointer"
-            aria-label="Interface language"
+            aria-label={editorialText(interfaceLocale, "interface.5")}
           >
             <option value="en">EN</option>
             <option value="ru">RU</option>
@@ -331,9 +336,7 @@ export function Onboarding({ onDone }: { onDone: () => void }) {
               ))}
             </div>
             <p className="text-sm text-ink3 font-medium mt-4">
-              {locale === "ru"
-                ? "Начните с любой знакомой темы или последовательно изучайте модули."
-                : "Start with a familiar topic or follow the modules in order."}
+              {editorialText(locale, "locale-pair.5")}
             </p>
             <div className="flex gap-3 mt-8">
               <button
@@ -374,9 +377,7 @@ export function Onboarding({ onDone }: { onDone: () => void }) {
               ))}
             </div>
             <p className="text-sm text-ink3 font-medium mt-4">
-              {locale === "ru"
-                ? "Это ориентир, а не обязательство. Меняется в настройках в любой момент."
-                : "A gentle target, not an obligation. Change it anytime in Settings."}
+              {editorialText(locale, "locale-pair.6")}
             </p>
             <div className="flex gap-3 mt-8">
               <button

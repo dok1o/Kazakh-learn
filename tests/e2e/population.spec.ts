@@ -9,7 +9,7 @@ test("every basic material launches; answers and writing resume independently of
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto("/");
   await page.locator(".direction").nth(1).getByRole("button").click();
-  const library = page.getByLabel("TIL тілдік негіздер", { exact: true });
+  const library = page.getByLabel("TIL language foundations", { exact: true });
   await library.locator("summary").first().click();
   const selector = library.getByRole("combobox");
   const available = knowledgeBase.filter((u) =>
@@ -28,7 +28,7 @@ test("every basic material launches; answers and writing resume independently of
   }
   await selector.selectOption("question-particle");
   await library.getByRole("radio").first().check();
-  await expect(library.getByRole("status")).toContainText("Дұрыс");
+  await expect(library.getByRole("status")).toContainText("Correct");
   await library
     .getByRole("textbox")
     .last()
@@ -54,11 +54,11 @@ test("private native recording is opt-in cached, speed controlled, restored and 
   const open = async () => {
     await page.locator(".direction").nth(1).getByRole("button").click();
     const region = page.getByRole("region", {
-      name: "Школьные уроки TIL",
+      name: "TIL school lessons",
       exact: true,
     });
     await region
-      .getByLabel("Подтверждённая тема учебника")
+      .getByLabel("Confirmed textbook topic")
       .selectOption("tb11-p2-5");
     await region
       .getByText("Kazakh audio / personal native-speaker recording", {
@@ -125,28 +125,24 @@ test("teacher review comments persist, revisions invalidate local attestation, e
     .getByRole("button", { name: "I’m a teacher", exact: false })
     .click();
   await page.getByRole("button", { name: "New lesson", exact: true }).click();
-  const panel = page.getByLabel("Материалды тексеру", { exact: true });
+  const panel = page.getByLabel("Material review", { exact: true });
   await panel.locator("summary").first().click();
   const note = panel.getByRole("textbox");
   await note.fill("Қазақша мысалды тексеріңіз.");
-  await panel.getByRole("button", { name: /Передать на проверку/ }).click();
-  await expect(panel.getByRole("status")).toHaveText("awaiting-review");
+  await panel.getByRole("button", { name: /Submit for local review/ }).click();
+  await expect(panel.getByRole("status")).toHaveText("Awaiting review");
   await note.fill("Жауапты нақтылау керек.");
-  await panel.getByRole("button", { name: /Запросить доработку/ }).click();
-  await expect(panel.getByRole("status")).toHaveText("changes-requested");
+  await panel.getByRole("button", { name: /Request changes/ }).click();
+  await expect(panel.getByRole("status")).toHaveText("Changes requested");
   await note.fill("Жергілікті тексеру; ресми мақұлдау емес.");
-  await panel
-    .getByRole("button", { name: /Подтвердить локальную проверку/ })
-    .click();
+  await panel.getByRole("button", { name: /Confirm local review/ }).click();
   await expect(panel.getByRole("status")).toHaveText(
-    "locally-reviewed-not-published",
+    "Locally reviewed, not published",
   );
   await page.getByLabel("Title", { exact: true }).fill("Жаңартылған тақырып");
-  await expect(panel.getByRole("status")).toHaveText("changed-since-review");
+  await expect(panel.getByRole("status")).toHaveText("Changed since review");
   const download = page.waitForEvent("download");
-  await panel
-    .getByRole("button", { name: /Экспорт для преподавателя/ })
-    .click();
+  await panel.getByRole("button", { name: /Export for teacher/ }).click();
   expect((await download).suggestedFilename()).toMatch(/\.md$/);
   await page.getByRole("button", { name: "Save version", exact: true }).click();
   await page.reload();
@@ -156,7 +152,7 @@ test("teacher review comments persist, revisions invalidate local attestation, e
   await page.getByRole("button", { name: /Жаңартылған тақырып/ }).click();
   await panel.locator("summary").first().click();
   await expect(panel).toContainText("Жауапты нақтылау керек.");
-  await expect(panel.getByRole("status")).toHaveText("changed-since-review");
+  await expect(panel.getByRole("status")).toHaveText("Changed since review");
 });
 
 test("newly sourced STEM language edition opens its own scientific-style material", async ({
@@ -173,17 +169,19 @@ test("newly sourced STEM language edition opens its own scientific-style materia
     .getByRole("button", { name: "Select textbook", exact: true })
     .click();
   const r = page.getByRole("region", {
-    name: "Школьные уроки TIL",
+    name: "TIL school lessons",
     exact: true,
   });
   await r
-    .getByLabel("Подтверждённая тема учебника")
+    .getByLabel("Confirmed textbook topic")
     .selectOption("arman11-stem-founders");
   await expect(r.getByRole("article")).toContainText(
     "Керей мен Жәнібек туралы",
   );
   await r
-    .getByText("Lesson Factory: опоры и целевая практика", { exact: true })
+    .getByText("Lesson Factory: supports and targeted practice", {
+      exact: true,
+    })
     .click();
   await expect(r).toContainText("Ғылыми баяндау");
   await expect(r).toContainText("978-601-318-295-7");
@@ -220,11 +218,11 @@ test("Kazakh school planner, teacher studio, room notices and OCR controls use K
     }),
   ).toBeVisible();
   const r = page.getByRole("region", {
-    name: "Школьные уроки TIL",
+    name: "TIL мектеп сабақтары",
     exact: true,
   });
   await r
-    .getByRole("button", { name: "Моё оглавление / программа учителя" })
+    .getByRole("button", { name: "Менің мазмұным / мұғалім бағдарламасы" })
     .click();
   await r
     .getByText("Мазмұнның фотосы не PDF — құрылғыда тану", { exact: true })

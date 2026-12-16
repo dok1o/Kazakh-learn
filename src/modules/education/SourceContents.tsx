@@ -1,10 +1,13 @@
 "use client";
+import { editorialText } from "@/lib/editorial-i18n";
 import { useState } from "react";
 import { useStore } from "@/lib/store";
 import contents from "../../../data/curriculum/confirmed-contents.json";
 import { schoolLessons } from "./school-lessons";
 import SchoolLearning from "./SchoolLearning";
 export default function SourceContents({ bookId }: { bookId: string }) {
+  const interfaceLocale = useStore().state.locale;
+
   const { state } = useStore();
   const t = (kk: string, ru: string, en: string) =>
     state.locale === "kk" ? kk : state.locale === "ru" ? ru : en;
@@ -15,7 +18,7 @@ export default function SourceContents({ bookId }: { bookId: string }) {
   return (
     <details
       className="mt-5 border-y border-line py-4"
-      aria-label="Publisher contents metadata"
+      aria-label={editorialText(interfaceLocale, "interface.28")}
     >
       <summary>
         {t(
@@ -83,7 +86,10 @@ export default function SourceContents({ bookId }: { bookId: string }) {
         ))}
       </ol>
       {lesson && (
-        <section className="mt-5" aria-label="Reused supplemental material">
+        <section
+          className="mt-5"
+          aria-label={editorialText(interfaceLocale, "interface.29")}
+        >
           <p className="notice">
             {t(
               "Бұрынғы авторлық сабақ қайта қолданылды. Бұл оқулық мәтіні де, дәл осы тақырыптың толық баламасы да емес.",

@@ -45,7 +45,7 @@ test("school preferences and four skill responses survive reload", async ({
   await page.getByLabel("Teacher-provided topic").fill("Алматы");
   await page.getByRole("button", { name: "Create a self-study plan" }).click();
   await expect(
-    page.getByRole("heading", { name: "Жазылым", exact: true }),
+    page.getByRole("heading", { name: "Writing", exact: true }),
   ).toBeVisible();
   await page
     .getByLabel("Your response / discussion notes")

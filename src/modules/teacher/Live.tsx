@@ -49,7 +49,23 @@ const roomSchema = z.object({
 });
 type Room = z.infer<typeof roomSchema>;
 export default function Live({ draft }: { draft?: LessonDraft }) {
+  const interfaceLocale = useStore().state.locale;
+
   const { state } = useStore();
+  const label = (kk: string, ru: string, en: string) =>
+    state.locale === "kk" ? kk : state.locale === "ru" ? ru : en;
+  const stateLabels = {
+    Lobby: label("Күту залы", "Ожидание", "Lobby"),
+    Active: label("Белсенді", "Активно", "Active"),
+    Paused: label("Үзіліс", "Пауза", "Paused"),
+    Finished: label("Аяқталды", "Завершено", "Finished"),
+  };
+  const kindLabels: Record<string, string> = {
+    reading: label("Оқылым", "Чтение", "Reading"),
+    writing: label("Жазылым", "Письмо", "Writing"),
+    speaking: label("Айтылым", "Говорение", "Speaking"),
+    listening: label("Тыңдалым", "Аудирование", "Listening"),
+  };
   const [roomId, setRoomId] = useState("");
   const [presentation, setPresentation] = useState(false);
   const [room, setRoom] = useState<Room | null>(null);
@@ -60,6 +76,7 @@ export default function Live({ draft }: { draft?: LessonDraft }) {
   const [qr, setQr] = useState("");
   const root = useRef<HTMLDivElement>(null);
   const lastUser = useRef<string | null | undefined>(undefined);
+  const authEpoch = useRef(0);
   useEffect(() => {
     if (!supabase) return;
     const {
@@ -70,6 +87,10 @@ export default function Live({ draft }: { draft?: LessonDraft }) {
         event === "SIGNED_OUT" ||
         (lastUser.current !== undefined && lastUser.current !== uid)
       ) {
+        authEpoch.current++;
+        setBusy(false);
+        setMessage("");
+        setCode("");
         activeRoom.current = "";
         setRoomId("");
         setRoom(null);
@@ -82,7 +103,11 @@ export default function Live({ draft }: { draft?: LessonDraft }) {
       }
       lastUser.current = uid;
     });
-    return () => subscription.unsubscribe();
+    return () => {
+      authEpoch.current++;
+      activeRoom.current = "";
+      subscription.unsubscribe();
+    };
   }, []);
   const activeRoom = useRef(roomId);
   activeRoom.current = roomId;
@@ -102,10 +127,11 @@ export default function Live({ draft }: { draft?: LessonDraft }) {
   }, []);
   const refresh = useCallback(async () => {
     if (!supabase || !roomId) return;
+    const epoch = authEpoch.current;
     const { data, error } = await supabase.rpc("read_live_room", {
       p_room: roomId,
     });
-    if (activeRoom.current !== roomId) return;
+    if (activeRoom.current !== roomId || epoch !== authEpoch.current) return;
     if (error) {
       setMessage(editorialText(state.locale, "live.23"));
       return;
@@ -188,7 +214,9 @@ export default function Live({ draft }: { draft?: LessonDraft }) {
       active = false;
     };
   }, [room?.code]);
-  const connect = (id: string) => {
+  const connect = (id: string, epoch: number) => {
+    if (epoch !== authEpoch.current) return;
+    activeRoom.current = id;
     setRoom(null);
     setAnswer("");
     setQr("");
@@ -197,11 +225,13 @@ export default function Live({ draft }: { draft?: LessonDraft }) {
       sessionStorage.setItem("til-room-id", id);
     } catch {}
   };
-  const action = async (fn: () => Promise<void>) => {
+  const action = async (fn: (epoch: number) => Promise<void>) => {
+    const epoch = authEpoch.current;
     setBusy(true);
     try {
-      await fn();
+      await fn(epoch);
     } catch {
+      if (epoch !== authEpoch.current) return;
       setMessage(
         state.locale === "kk"
           ? "Әрекет орындалмады. Сессияны, рұқсатты және байланысты тексеріп, бөлмені жаңартыңыз."
@@ -210,11 +240,11 @@ export default function Live({ draft }: { draft?: LessonDraft }) {
             : "Action failed. Check session, permissions and connection; refresh the room.",
       );
     } finally {
-      setBusy(false);
+      if (epoch === authEpoch.current) setBusy(false);
     }
   };
   const control = (next: Room["state"], stage = room!.stage) =>
-    action(async () => {
+    action(async (epoch) => {
       const { error } = await supabase!.rpc("control_live_room", {
         p_room: roomId,
         p_state: next,
@@ -222,7 +252,7 @@ export default function Live({ draft }: { draft?: LessonDraft }) {
         p_revision: room!.revision,
       });
       if (error) throw error;
-      await refresh();
+      if (epoch === authEpoch.current) await refresh();
     });
   if (presentation && room)
     return (
@@ -284,7 +314,9 @@ export default function Live({ draft }: { draft?: LessonDraft }) {
       ref={root}
       className="bg-paper text-ink p-5 sm:p-8 mt-8 border border-line rounded-lg overflow-y-auto"
     >
-      <p className="eyebrow">TIL LIVE / CLOUD PILOT</p>
+      <p className="eyebrow">
+        {editorialText(interfaceLocale, "interface.31")}
+      </p>
       <h2 className="text-2xl font-semibold mt-3">
         {editorialText(state.locale, "live.20")}
       </h2>
@@ -298,14 +330,14 @@ export default function Live({ draft }: { draft?: LessonDraft }) {
               disabled={busy || draft.status !== "reviewed"}
               className="btn-3d btn-Forest px-5 py-3"
               onClick={() =>
-                action(async () => {
+                action(async (epoch) => {
                   const parsed = draftSchema.parse(draft);
                   const { data, error } = await supabase!.rpc(
                     "create_live_room",
                     { p_draft: parsed },
                   );
                   if (error) throw error;
-                  connect(z.string().uuid().parse(data));
+                  connect(z.string().uuid().parse(data), epoch);
                 })
               }
             >
@@ -316,13 +348,13 @@ export default function Live({ draft }: { draft?: LessonDraft }) {
             className="flex flex-wrap gap-3"
             onSubmit={(e) => {
               e.preventDefault();
-              action(async () => {
+              action(async (epoch) => {
                 const { data, error } = await supabase!.rpc("join_live_room", {
                   p_code: code,
                 });
                 if (error) throw error;
                 if (!data) throw Error(editorialText(state.locale, "live.23"));
-                connect(z.string().uuid().parse(data));
+                connect(z.string().uuid().parse(data), epoch);
               });
             }}
           >
@@ -351,8 +383,8 @@ export default function Live({ draft }: { draft?: LessonDraft }) {
           <div className="flex flex-wrap justify-between gap-4 mt-6">
             <div>
               <p className="eyebrow">
-                {room.state} / {Math.min(room.stage + 1, room.total)} /{" "}
-                {room.total}
+                {stateLabels[room.state]} /{" "}
+                {Math.min(room.stage + 1, room.total)} / {room.total}
               </p>
               <h3 className="text-3xl mt-2">{room.title}</h3>
             </div>
@@ -439,7 +471,9 @@ export default function Live({ draft }: { draft?: LessonDraft }) {
           )}
           {room.task && (
             <article className="my-7 border-y border-line py-6">
-              <p className="eyebrow">{room.task.kind}</p>
+              <p className="eyebrow">
+                {kindLabels[room.task.kind] ?? room.task.kind}
+              </p>
               <h3 className="text-3xl mt-3">{room.task.title}</h3>
               <p className="kz whitespace-pre-wrap text-xl sm:text-2xl leading-relaxed mt-5">
                 {room.task.text}
@@ -490,14 +524,14 @@ export default function Live({ draft }: { draft?: LessonDraft }) {
               className="grid gap-4 mt-6"
               onSubmit={(e) => {
                 e.preventDefault();
-                action(async () => {
+                action(async (epoch) => {
                   const { error } = await supabase!.rpc("submit_live_answer", {
                     p_room: roomId,
                     p_stage: room.stage,
                     p_response: answer,
                   });
                   if (error) throw error;
-                  await refresh();
+                  if (epoch === authEpoch.current) await refresh();
                 });
               }}
             >

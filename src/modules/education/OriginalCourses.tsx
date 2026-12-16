@@ -1,9 +1,12 @@
 "use client";
+import { editorialText } from "@/lib/editorial-i18n";
 import { useEffect, useState } from "react";
 import { useStore } from "@/lib/store";
 import SchoolLearning from "./SchoolLearning";
 import { originalPacks } from "@/modules/curriculum-engine/original-lessons";
 export default function OriginalCourses() {
+  const interfaceLocale = useStore().state.locale;
+
   const { state } = useStore();
   const [grade, setGrade] = useState(1),
     [ready, setReady] = useState(false);
@@ -19,7 +22,7 @@ export default function OriginalCourses() {
   return (
     <details
       className="mt-8 border-t border-line py-5"
-      aria-label="TIL original school courses"
+      aria-label={editorialText(interfaceLocale, "interface.23")}
     >
       <summary className="font-semibold text-xl">
         {t(
@@ -38,7 +41,7 @@ export default function OriginalCourses() {
       <label className="field mt-4">
         {t("Курс сыныбы", "Класс авторского курса", "Original course grade")}
         <select
-          aria-label="Original course grade"
+          aria-label={editorialText(interfaceLocale, "interface.24")}
           value={grade}
           onChange={(e) => {
             const n = Number(e.target.value);

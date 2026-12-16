@@ -8,6 +8,7 @@ import React, {
   useRef,
   useState,
 } from "react";
+import { supabase } from "@/modules/auth/client";
 import type { Locale } from "./i18n";
 import { gradeVocab, newVocabState, type VocabState } from "./core";
 import { appendAttempt, type AttemptEvent } from "@/modules/assessment/events";
@@ -74,7 +75,13 @@ export const DEFAULT_STATE: AppState = {
 
 const KEY = "til-state-v2";
 
+export type CloudSyncStatus =
+  "off" | "pending" | "saved" | "conflict" | "error";
 interface Store {
+  storageError: boolean;
+  cloudSyncStatus: CloudSyncStatus;
+  enableCloudSync: (revision: number) => void;
+  disableCloudSync: () => void;
   state: AppState;
   ready: boolean;
   patch: (p: Partial<AppState>) => void;
@@ -98,6 +105,122 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [state, setState] = useState<AppState>(DEFAULT_STATE);
   const [ready, setReady] = useState(false);
   const loaded = useRef(false);
+  const readFailed = useRef(false);
+  const [storageError, setStorageError] = useState(false);
+  const [cloudSyncStatus, setCloudSyncStatus] =
+    useState<CloudSyncStatus>("off");
+  const sync = useRef({
+    uid: null as string | null,
+    epoch: 0,
+    enabled: false,
+    revision: 0,
+    inflight: false,
+    last: "",
+  });
+  const currentState = useRef(state);
+  currentState.current = state;
+  const syncTimer = useRef<ReturnType<typeof setTimeout> | undefined>(
+    undefined,
+  );
+  const saveCloud = useRef<() => Promise<void>>(async () => {});
+  const disableCloudSync = useCallback(() => {
+    sync.current.epoch++;
+    sync.current.enabled = false;
+    sync.current.inflight = false;
+    clearTimeout(syncTimer.current);
+    setCloudSyncStatus("off");
+  }, []);
+  const enableCloudSync = useCallback((revision: number) => {
+    if (
+      readFailed.current ||
+      !supabase ||
+      !sync.current.uid ||
+      !Number.isSafeInteger(revision) ||
+      revision < 0
+    )
+      return;
+    sync.current.epoch++;
+    sync.current.revision = revision;
+    sync.current.last = "";
+    sync.current.enabled = true;
+    sync.current.inflight = false;
+    setCloudSyncStatus("pending");
+    clearTimeout(syncTimer.current);
+    syncTimer.current = setTimeout(() => void saveCloud.current(), 500);
+  }, []);
+  saveCloud.current = async () => {
+    const context = sync.current;
+    if (!supabase || !context.enabled || !context.uid || context.inflight)
+      return;
+    const epoch = context.epoch;
+    const payload = currentState.current;
+    const serialized = JSON.stringify(payload);
+    if (serialized === context.last) return;
+    context.inflight = true;
+    setCloudSyncStatus("pending");
+    try {
+      const { data, error } = await supabase.rpc("sync_learner_snapshot", {
+        p_expected: context.revision,
+        p_payload: payload,
+      });
+      if (epoch !== context.epoch) return;
+      if (error) throw error;
+      if (data?.status === "conflict") {
+        context.enabled = false;
+        setCloudSyncStatus("conflict");
+        return;
+      }
+      if (
+        data?.status !== "saved" ||
+        !Number.isSafeInteger(data.revision) ||
+        data.revision < 1
+      )
+        throw Error("Invalid sync response");
+      context.revision = data.revision;
+      context.last = serialized;
+      setCloudSyncStatus("saved");
+    } catch {
+      if (epoch === context.epoch) setCloudSyncStatus("error");
+    } finally {
+      if (epoch === context.epoch) {
+        context.inflight = false;
+        if (
+          context.enabled &&
+          serialized !== JSON.stringify(currentState.current)
+        ) {
+          clearTimeout(syncTimer.current);
+          syncTimer.current = setTimeout(() => void saveCloud.current(), 500);
+        }
+      }
+    }
+  };
+  useEffect(() => {
+    if (!supabase) return;
+    const { data } = supabase.auth.onAuthStateChange((_event, session) => {
+      const uid = session?.user.id ?? null;
+      if (sync.current.uid !== uid) {
+        disableCloudSync();
+        sync.current.uid = uid;
+      }
+    });
+    const online = () => {
+      if (sync.current.enabled) void saveCloud.current();
+    };
+    window.addEventListener("online", online);
+    return () => {
+      sync.current.epoch++;
+      sync.current.enabled = false;
+      clearTimeout(syncTimer.current);
+      data.subscription.unsubscribe();
+      window.removeEventListener("online", online);
+    };
+  }, [disableCloudSync]);
+  useEffect(() => {
+    if (!ready || !sync.current.enabled) return;
+    clearTimeout(syncTimer.current);
+    syncTimer.current = setTimeout(() => void saveCloud.current(), 500);
+    return () => clearTimeout(syncTimer.current);
+  }, [state, ready]);
 
   useEffect(() => {
     try {
@@ -108,7 +231,8 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         setState(parsed);
       }
     } catch {
-      /* fresh start */
+      readFailed.current = true;
+      setStorageError(true);
     }
     loaded.current = true;
     setReady(true);
@@ -117,9 +241,12 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (!ready) return;
     try {
-      localStorage.setItem(KEY, JSON.stringify(state));
+      if (!readFailed.current) {
+        localStorage.setItem(KEY, JSON.stringify(state));
+        setStorageError(false);
+      }
     } catch {
-      /* storage full */
+      setStorageError(true);
     }
     document.documentElement.dataset.theme = state.theme;
     document.documentElement.lang = state.locale;
@@ -219,16 +346,15 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     );
   }, []);
 
-  const resetAll = useCallback(
-    () =>
-      setState((s) => ({
-        ...DEFAULT_STATE,
-        locale: s.locale,
-        theme: s.theme,
-        onboarded: s.onboarded,
-      })),
-    [],
-  );
+  const resetAll = useCallback(() => {
+    readFailed.current = false;
+    setState((s) => ({
+      ...DEFAULT_STATE,
+      locale: s.locale,
+      theme: s.theme,
+      onboarded: s.onboarded,
+    }));
+  }, []);
 
   const dueVocabIds = useMemo(() => {
     const now = Date.now();
@@ -242,6 +368,10 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   }, [state.completedLessons]);
 
   const value: Store = {
+    storageError,
+    cloudSyncStatus,
+    enableCloudSync,
+    disableCloudSync,
     state,
     ready,
     patch,

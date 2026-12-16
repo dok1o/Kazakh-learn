@@ -18,7 +18,7 @@ async function files(dir) {
 const findings = [];
 for (const path of await files("src")) {
   const text = await readFile(path, "utf8");
-  if (!/\bru\s*=\s*state\.locale\s*!==\s*"en"/.test(text)) continue;
+  if (path.includes(".test.")) continue;
   const source = ts.createSourceFile(
     path,
     text,
@@ -27,18 +27,42 @@ for (const path of await files("src")) {
     ts.ScriptKind.TSX,
   );
   function visit(node) {
-    if (
-      ts.isConditionalExpression(node) &&
-      node.condition.getText(source) === "ru"
-    ) {
-      const at = source.getLineAndCharacterOfPosition(node.getStart(source));
-      findings.push({
-        path,
-        line: at.line + 1,
-        reason: "Kazakh locale follows the same branch as Russian",
-        ru: node.whenTrue.getText(source).slice(0, 180),
-        en: node.whenFalse.getText(source).slice(0, 180),
-      });
+    if (ts.isConditionalExpression(node)) {
+      const condition = node.condition.getText(source);
+      const binary =
+        /(?:locale|state\.locale)\s*===\s*"(?:ru|en)"$/.test(condition) ||
+        condition === "ru";
+      let protectedByNative = false;
+      for (let parent = node.parent; parent; parent = parent.parent) {
+        if (ts.isFunctionLike(parent)) break;
+        if (
+          ts.isConditionalExpression(parent) &&
+          /locale/.test(parent.condition.getText(source)) &&
+          parent.condition.getText(source).includes('"kk"')
+        )
+          protectedByNative = true;
+        if (
+          ts.isJsxExpression(parent) &&
+          parent.getText(source).includes('locale !== "kk"')
+        )
+          protectedByNative = true;
+      }
+      if (
+        binary &&
+        !protectedByNative &&
+        ts.isStringLiteral(node.whenTrue) &&
+        ts.isStringLiteral(node.whenFalse)
+      ) {
+        const at = source.getLineAndCharacterOfPosition(node.getStart(source));
+        findings.push({
+          path,
+          line: at.line + 1,
+          reason:
+            "Literal interface branch lacks an explicit native-language variant",
+          ru: node.whenTrue.text,
+          en: node.whenFalse.text,
+        });
+      }
     }
     ts.forEachChild(node, visit);
   }
@@ -125,7 +149,7 @@ for (const [file, name] of [
 }
 const report = {
   scope:
-    "AST audit of ru=state.locale!==en ternaries only; inline strings and other patterns still require manual audit",
+    "AST dictionary completeness and binary literal locale branch audit; dynamic data and linguistic quality require separate scenario review",
   linguisticApproval: false,
   checkedDictionaryEntries: checkedEntries,
   dictionaryErrors,
@@ -138,7 +162,7 @@ await writeFile(
   JSON.stringify(report, null, 2) + "\n",
 );
 console.log(
-  `${findings.length} unresolved binary-locale branches. Full Kazakh localization is NOT complete. See .cache/localization-audit.json`,
+  `${findings.length} unresolved binary literal locale branches. This technical result is not linguistic approval. See .cache/localization-audit.json`,
 );
 if (
   dictionaryErrors.length ||

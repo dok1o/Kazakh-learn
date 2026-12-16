@@ -1,7 +1,7 @@
 "use client";
 import { useStore } from "@/lib/store";
 import { editorialText } from "@/lib/editorial-i18n";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, useRef } from "react";
 import publications from "../../../data/curriculum/publications.json";
 import { BrowserContentCache } from "./browser-cache";
 import { contextSchema, validateContent, type CacheEntry } from "./index";
@@ -29,6 +29,8 @@ export default function EngineWorkspace({
   bookId: string;
   topicNumber: number | null;
 }) {
+  const interfaceLocale = useStore().state.locale;
+
   const { state: appState } = useStore();
   const locale = appState.locale;
   const display: Record<string, string> = {
@@ -38,6 +40,19 @@ export default function EngineWorkspace({
     "Needs Review": editorialText(locale, "engine-ui.3"),
     "Demonstrated Mastery": editorialText(locale, "engine-ui.4"),
   };
+  const requestEpoch = useRef(0);
+  useEffect(() => {
+    const { data } = supabase?.auth.onAuthStateChange(() => {
+      requestEpoch.current++;
+      setLesson(null);
+      setMessage("");
+      setBusy(false);
+    }) ?? { data: null };
+    return () => {
+      requestEpoch.current++;
+      data?.subscription.unsubscribe();
+    };
+  }, []);
   const [saved, setSaved] = useState<CacheEntry[]>([]);
   const [k, setK] = useState<Knowledge>(emptyKnowledge),
     [ready, setReady] = useState(false),
@@ -79,13 +94,24 @@ export default function EngineWorkspace({
       }
   }, [k, ready, error]);
   useEffect(() => {
+    const epoch = ++requestEpoch.current;
     setLesson(null);
+    setSaved([]);
+    setBusy(false);
     setMessage("");
     new BrowserContentCache(localStorage)
       .list(bookId)
-      .then(setSaved)
-      .catch(() => setError(editorialText(locale, "engine-ui.8")));
-  }, [bookId, topicNumber]);
+      .then((rows) => {
+        if (requestEpoch.current === epoch) setSaved(rows);
+      })
+      .catch(() => {
+        if (requestEpoch.current === epoch)
+          setError(editorialText(locale, "engine-ui.8"));
+      });
+    return () => {
+      requestEpoch.current++;
+    };
+  }, [bookId, topicNumber, locale]);
   const now = new Date().toISOString(),
     path =
       c && topicNumber ? generatePath(c, topicNumber, graph, k, now) : null;
@@ -98,6 +124,7 @@ export default function EngineWorkspace({
   );
   const requestLesson = async () => {
     if (!supabase || !c || !path?.current) return;
+    const epoch = requestEpoch.current;
     setBusy(true);
     try {
       const { data, error: e } = await supabase.functions.invoke(
@@ -111,6 +138,7 @@ export default function EngineWorkspace({
           },
         },
       );
+      if (epoch !== requestEpoch.current) return;
       if (e) throw e;
       if (data.lesson) {
         const returned = contextSchema.parse(data.context);
@@ -131,7 +159,9 @@ export default function EngineWorkspace({
             methodologyStatus: "pending-review",
             createdAt: new Date().toISOString(),
           });
-          setSaved(await cache.list(bookId));
+          const rows = await cache.list(bookId);
+          if (epoch !== requestEpoch.current) return;
+          setSaved(rows);
         }
         if (
           parsed.topicId !== path.current.id ||
@@ -146,17 +176,20 @@ export default function EngineWorkspace({
         );
       } else setMessage(editorialText(locale, "engine-ui.12"));
     } catch {
+      if (epoch !== requestEpoch.current) return;
       setMessage(editorialText(locale, "engine-ui.13"));
     } finally {
-      setBusy(false);
+      if (epoch === requestEpoch.current) setBusy(false);
     }
   };
   return (
     <section
       className="mt-8 border-t border-line pt-6"
-      aria-label="TIL Adaptive Curriculum Engine"
+      aria-label={editorialText(interfaceLocale, "interface.20")}
     >
-      <p className="eyebrow">TIL ADAPTIVE CURRICULUM ENGINE</p>
+      <p className="eyebrow">
+        {editorialText(interfaceLocale, "interface.21")}
+      </p>
       <h3 className="text-2xl font-semibold mt-3">
         {editorialText(locale, "engine-ui.14")}
       </h3>
@@ -168,7 +201,7 @@ export default function EngineWorkspace({
       {c && (
         <details className="mt-4">
           <summary>
-            {editorialText(locale, "engine-ui.17")}
+            {editorialText(locale, "engine-ui.17")}{" "}
             {c.coverage === "full-year"
               ? editorialText(locale, "engine-ui.18")
               : editorialText(locale, "engine-ui.19")}
@@ -226,8 +259,7 @@ export default function EngineWorkspace({
       {saved.length > 0 && (
         <details className="mt-4">
           <summary>
-            {editorialText(locale, "engine-ui.27")}
-            {saved.length}
+            {editorialText(locale, "engine-ui.27")} {saved.length}
             {editorialText(locale, "engine-ui.28")}
           </summary>
           {saved.map((e) => (
@@ -300,8 +332,7 @@ export default function EngineWorkspace({
                 ))}
               </ul>
               <p className="content-note">
-                {editorialText(locale, "engine-ui.37")}
-                {t.criteria}
+                {editorialText(locale, "engine-ui.37")} {t.criteria}
               </p>
               <details>
                 <summary>{editorialText(locale, "engine-ui.38")}</summary>
@@ -315,7 +346,7 @@ export default function EngineWorkspace({
         {editorialText(locale, "engine-ui.39")}
       </h4>
       <p className="content-note">
-        {editorialText(locale, "engine-ui.40")}
+        {editorialText(locale, "engine-ui.40")}{" "}
         {books.find((b) => b.id === bookId)?.grade}{" "}
         {editorialText(locale, "engine-ui.41")}
       </p>
@@ -345,7 +376,36 @@ export default function EngineWorkspace({
       {recommendations.map((r) => (
         <details key={r.skillId} className="mt-4" open={r.skillId === skill}>
           <summary>
-            {graph.nodes.get(r.skillId)!.label} · {r.reason}
+            {graph.nodes.get(r.skillId)!.label} ·{" "}
+            {r.state.status === "Unknown" && r.reason === "No current evidence"
+              ? locale === "kk"
+                ? "Дерек жоқ"
+                : locale === "ru"
+                  ? "Нет данных"
+                  : r.reason
+              : k.teacherReview.includes(r.skillId)
+                ? locale === "kk"
+                  ? "Мұғалім қайталауды ұсынады"
+                  : locale === "ru"
+                    ? "Учитель рекомендует повторить"
+                    : r.reason
+                : r.state.errors.length
+                  ? locale === "kk"
+                    ? "Соңғы дербес жауаптарда қате бар"
+                    : locale === "ru"
+                      ? "В последних самостоятельных ответах есть ошибки"
+                      : r.reason
+                  : r.state.due
+                    ? locale === "kk"
+                      ? "Аралық қайталау уақыты келді"
+                      : locale === "ru"
+                        ? "Пора повторить"
+                        : r.reason
+                    : locale === "kk"
+                      ? "Ағымдағы тақырыпқа тірек"
+                      : locale === "ru"
+                        ? "Опора текущей темы"
+                        : r.reason}
           </summary>
           {r.items.map((item) => (
             <form

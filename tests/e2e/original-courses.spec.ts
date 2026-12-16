@@ -27,12 +27,12 @@ test("all77 expanded lessons launch at mobile width and resume independent grade
       await expect(article).toContainText(pack.teaching.theory);
       await expect(article).toContainText(pack.teaching.revision);
       await expect(
-        article.getByRole("textbox", { name: "Жазбаша жұмыс", exact: true }),
+        article.getByRole("textbox", { name: "Written work", exact: true }),
       ).toBeVisible();
     }
   }
   const writing = course.getByRole("textbox", {
-    name: "Жазбаша жұмыс",
+    name: "Written work",
     exact: true,
   });
   await writing.fill(

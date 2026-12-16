@@ -135,7 +135,14 @@ for (const [locale, button, heading] of [
     await page.goto("/");
     await page.locator("#lang").selectOption(locale);
     await page.getByRole("button", { name: button, exact: true }).click();
-    const workspace = page.getByLabel("TIL cultural journeys", { exact: true });
+    const workspace = page.getByLabel(
+      locale === "kk"
+        ? "TIL мәдени маршруттары"
+        : locale === "ru"
+          ? "Культурные маршруты TIL"
+          : "TIL cultural journeys",
+      { exact: true },
+    );
     await expect(workspace.getByRole("heading", { level: 1 })).toHaveText(
       heading,
     );

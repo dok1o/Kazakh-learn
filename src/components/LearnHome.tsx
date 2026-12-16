@@ -1,4 +1,5 @@
 "use client";
+import { editorialText } from "@/lib/editorial-i18n";
 import { ArrowRight, Check, RotateCcw } from "lucide-react";
 import { CHAPTERS, LESSONS } from "@/data/curriculum";
 import { useStore } from "@/lib/store";
@@ -10,6 +11,8 @@ export default function LearnHome({
   onStartLesson: (id: string) => void;
   onReview: () => void;
 }) {
+  const interfaceLocale = useStore().state.locale;
+
   const { state, nextLessonId, dueVocabIds } = useStore();
   const ru = state.locale === "ru";
   const tr = (key: Parameters<typeof t>[1]) => t(state.locale, key);
@@ -17,7 +20,7 @@ export default function LearnHome({
   return (
     <div className="workspace">
       <p className="eyebrow">
-        TIL Explore / {ru ? "Ваш маршрут" : "Your field guide"}
+        TIL Explore / {editorialText(state.locale, "locale-pair.7")}
       </p>
       <h1 className="editorial-title mt-3">
         {ru
@@ -27,23 +30,29 @@ export default function LearnHome({
             : "A language for living."}
       </h1>
       <p className="text-ink2 mt-4 max-w-xl">
-        {ru
-          ? "От первого приветствия — к самостоятельному разговору. Выбирайте тему и учитесь в своём темпе."
-          : "From your first greeting to an independent conversation. Choose a topic and learn at your own pace."}
+        {editorialText(state.locale, "locale-pair.8")}
       </p>
       {next && (
         <section className="next-module mt-8">
           <div>
             <p className="eyebrow">{tr("continueLearning")}</p>
             <h2 className="text-2xl font-semibold mt-3">
-              {ru ? next.titleRu : next.titleEn}
+              {state.locale === "kk"
+                ? next.titleKk
+                : ru
+                  ? next.titleRu
+                  : next.titleEn}
             </h2>
             <p className="mt-2 text-ink2">
-              {ru ? next.objectiveRu : next.objectiveEn}
+              {state.locale === "kk"
+                ? next.objectiveKk
+                : ru
+                  ? next.objectiveRu
+                  : next.objectiveEn}
             </p>
             <p className="text-sm mt-4 text-ink2">
               {next.minutes} {tr("min")} · {next.exercises.length}{" "}
-              {ru ? "шагов" : "steps"}
+              {state.locale === "kk" ? "қадам" : ru ? "шагов" : "steps"}
             </p>
           </div>
           <button
@@ -65,7 +74,11 @@ export default function LearnHome({
       )}
       <div className="mt-12 flex justify-between border-b border-line pb-4">
         <h2 className="text-xl font-semibold">
-          {ru ? "Учебные модули" : "Learning modules"}
+          {state.locale === "kk"
+            ? "Оқу модульдері"
+            : ru
+              ? "Учебные модули"
+              : "Learning modules"}
         </h2>
         <span className="text-sm text-ink2">
           {Object.keys(state.completedLessons).length} / {LESSONS.length}
@@ -79,10 +92,18 @@ export default function LearnHome({
               {ch.status === "soon" ? tr("upcoming") : tr("chapter")}
             </p>
             <h2 className="text-2xl mt-2 font-semibold">
-              {ru ? ch.titleRu : ch.titleEn}
+              {state.locale === "kk"
+                ? ch.titleKk
+                : ru
+                  ? ch.titleRu
+                  : ch.titleEn}
             </h2>
             <p className="text-ink2 mt-3 text-sm leading-relaxed">
-              {ru ? ch.objectiveRu : ch.objectiveEn}
+              {state.locale === "kk"
+                ? ch.objectiveKk
+                : ru
+                  ? ch.objectiveRu
+                  : ch.objectiveEn}
             </p>
           </div>
           <div className="min-w-0">
@@ -94,16 +115,24 @@ export default function LearnHome({
               >
                 <span className="min-w-0">
                   <span className="block font-semibold">
-                    {ru ? l.titleRu : l.titleEn}
+                    {state.locale === "kk"
+                      ? l.titleKk
+                      : ru
+                        ? l.titleRu
+                        : l.titleEn}
                   </span>
                   <span className="block text-sm text-ink2 mt-1">
-                    {ru ? l.objectiveRu : l.objectiveEn}
+                    {state.locale === "kk"
+                      ? l.objectiveKk
+                      : ru
+                        ? l.objectiveRu
+                        : l.objectiveEn}
                   </span>
                 </span>
                 {state.completedLessons[l.id] ? (
                   <Check
                     className="w-5 h-5 shrink-0 text-Forest"
-                    aria-label="Completed"
+                    aria-label={editorialText(interfaceLocale, "interface.6")}
                   />
                 ) : (
                   <ArrowRight className="w-5 h-5 shrink-0" />
@@ -114,9 +143,11 @@ export default function LearnHome({
         </section>
       ))}
       <p className="content-note">
-        {ru
-          ? "Материалы Explore — редакционный черновик. Требуется проверка преподавателем казахского языка."
-          : "Explore content is an editorial draft pending review by a qualified Kazakh teacher."}
+        {state.locale === "kk"
+          ? "Explore материалдары — редакциялық жоба. Қазақ тілі мұғалімінің тексеруі қажет."
+          : ru
+            ? "Материалы Explore — редакционный черновик. Требуется проверка преподавателем казахского языка."
+            : "Explore content is an editorial draft pending review by a qualified Kazakh teacher."}
       </p>
     </div>
   );

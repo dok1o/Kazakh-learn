@@ -1,4 +1,5 @@
 "use client";
+import { editorialText } from "@/lib/editorial-i18n";
 import Dialog from "./Dialog";
 import React, {
   useCallback,
@@ -62,6 +63,8 @@ export default function LessonPlayer({
   preview?: boolean;
   sessionKey?: string;
 }) {
+  const interfaceLocale = useStore().state.locale;
+
   const { state, patch, recordEvent, toggleSaved } = useStore();
   const locale = state.locale;
   const tr = (k: Parameters<typeof t>[1]) => t(locale, k);
@@ -503,7 +506,7 @@ export default function LessonPlayer({
       <header className="max-w-3xl w-full mx-auto px-4 sm:px-6 pt-5 flex items-center gap-3">
         <button
           onClick={() => setShowExit(true)}
-          aria-label="Exit lesson"
+          aria-label={editorialText(interfaceLocale, "interface.7")}
           className="text-ink3 hover:text-ink p-1 shrink-0"
         >
           <X className="w-7 h-7" strokeWidth={2.6} />
@@ -533,7 +536,7 @@ export default function LessonPlayer({
               ? "Аударма"
               : "Translation hints"}
           <select
-            aria-label="Translation hints"
+            aria-label={editorialText(interfaceLocale, "interface.8")}
             value={state.translationMode}
             onChange={(e) =>
               patch({
@@ -661,9 +664,11 @@ export default function LessonPlayer({
                     </p>
                     {translated && (
                       <p className="text-ink3 font-medium">
-                        {locale === "ru"
-                          ? vocabById[ex.vocab[0]].exRu
-                          : vocabById[ex.vocab[0]].exEn}
+                        {locale === "kk"
+                          ? vocabById[ex.vocab[0]].exKz
+                          : locale === "ru"
+                            ? vocabById[ex.vocab[0]].exRu
+                            : vocabById[ex.vocab[0]].exEn}
                       </p>
                     )}
                   </div>
@@ -682,12 +687,8 @@ export default function LessonPlayer({
                     fill={state.notebook[ex.vocab[0]] ? "currentColor" : "none"}
                   />
                   {state.notebook[ex.vocab[0]]
-                    ? locale === "ru"
-                      ? "В блокноте ★"
-                      : "Saved to notebook ★"
-                    : locale === "ru"
-                      ? "Сохранить в блокнот"
-                      : "Save to notebook"}
+                    ? editorialText(locale, "locale-pair.9")
+                    : editorialText(locale, "locale-pair.10")}
                 </button>
               </div>
             )}
@@ -757,7 +758,7 @@ export default function LessonPlayer({
                   onClick={() => speak(ex.kz ?? "", { rate: 0.65 })}
                   className="mt-3 text-sm font-bold text-ink3 hover:text-Forest underline underline-offset-4"
                 >
-                  {locale === "ru" ? "Медленнее" : "Slower"}
+                  {editorialText(locale, "locale-pair.11")}
                 </button>
               </div>
             )}
@@ -910,17 +911,15 @@ export default function LessonPlayer({
                   value={typed}
                   onChange={(e) => setTyped(e.target.value)}
                   disabled={phase === "feedback"}
-                  placeholder={
-                    locale === "ru" ? "Пишите по-казахски…" : "Type in Kazakh…"
-                  }
+                  placeholder={editorialText(locale, "locale-pair.12")}
                   lang="kk"
                   autoFocus
                   className={`kz w-full mt-6 text-2xl font-bold bg-surface border-[3px] rounded-2xl px-5 py-4 outline-none focus:border-[var(--sky)] ${phase === "feedback" ? (wasCorrect ? "border-[var(--correct-border)] bg-correctbg" : "border-[var(--wrong-border)] bg-wrongbg") : "border-line"}`}
-                  aria-label="Your answer in Kazakh"
+                  aria-label={editorialText(interfaceLocale, "interface.9")}
                 />
                 <div
                   className="flex flex-wrap gap-1.5 mt-3"
-                  aria-label="Kazakh letters"
+                  aria-label={editorialText(interfaceLocale, "interface.10")}
                 >
                   {KZ_KEYS.map((k) => (
                     <button

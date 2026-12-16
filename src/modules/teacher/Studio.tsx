@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { ArrowUp, ArrowDown, Trash2, Plus } from "lucide-react";
 import {
   draftSchema,
@@ -19,14 +19,45 @@ import LessonPlayer from "@/components/LessonPlayer";
 import { useStore } from "@/lib/store";
 import { editorialText } from "@/lib/editorial-i18n";
 export default function Studio() {
+  const interfaceLocale = useStore().state.locale;
+
   const { state } = useStore();
+  const ui = (kk: string, ru: string, en: string) =>
+    state.locale === "kk" ? kk : state.locale === "ru" ? ru : en;
+  const kindLabel = (kind: string) =>
+    ({
+      reading: ui("Оқылым", "Чтение", "Reading"),
+      writing: ui("Жазылым", "Письмо", "Writing"),
+      speaking: ui("Айтылым", "Говорение", "Speaking"),
+      listening: ui("Тыңдалым", "Аудирование", "Listening"),
+    })[kind as "reading"] ?? kind;
+  const invalidDraft = ui(
+    "Атау, сынып, мақсаттар мен блоктарды тексеріңіз. Міндетті өрістерді толтырып, көлем шегін сақтаңыз.",
+    "Проверьте название, класс, цели и блоки. Заполните обязательные поля и соблюдайте ограничения объёма.",
+    "Check the title, grade, objectives and blocks. Complete required fields and respect size limits.",
+  );
+  const cloudEpoch = useRef(0);
   const [draft, setDraft] = useState<LessonDraft | null>(null);
+  const draftRef = useRef(draft);
+  draftRef.current = draft;
   const [library, setLibrary] = useState<LessonDraft[]>([]);
   const [versions, setVersions] = useState<LessonDraft[]>([]);
   const [source, setSource] = useState("");
   const [message, setMessage] = useState("");
   const [preview, setPreview] = useState(false);
   const [busy, setBusy] = useState(false);
+  useEffect(() => {
+    const subscription = supabase?.auth.onAuthStateChange(() => {
+      cloudEpoch.current++;
+      setBusy(false);
+      setSource("");
+      setMessage("");
+    });
+    return () => {
+      cloudEpoch.current++;
+      subscription?.data.subscription.unsubscribe();
+    };
+  }, []);
   useEffect(() => {
     try {
       const data = JSON.parse(localStorage.getItem("til-drafts-v1") ?? "[]");
@@ -57,11 +88,7 @@ export default function Studio() {
   const save = () => {
     const parsed = draftSchema.safeParse(draft);
     if (!parsed.success) {
-      setMessage(
-        parsed.error.issues
-          .map((i) => `${i.path.join(".")}: ${i.message}`)
-          .join("; "),
-      );
+      setMessage(invalidDraft);
       return;
     }
     const next = { ...parsed.data, revision: parsed.data.revision + 1 };
@@ -99,7 +126,9 @@ export default function Studio() {
     );
   return (
     <div className="workspace">
-      <p className="eyebrow">TIL / TEACHER STUDIO / LOCAL DRAFTS</p>
+      <p className="eyebrow">
+        {editorialText(interfaceLocale, "interface.34")}
+      </p>
       <h1 className="editorial-title mt-4">
         {editorialText(state.locale, "studio.45")}
       </h1>
@@ -155,7 +184,7 @@ export default function Studio() {
               ? "Исходный урок"
               : "Source lesson"}
           <select
-            aria-label="Source lesson"
+            aria-label={editorialText(interfaceLocale, "interface.35")}
             value=""
             onChange={(e) => {
               const lesson = schoolLessons.find((l) => l.id === e.target.value);
@@ -187,7 +216,14 @@ export default function Studio() {
             >
               {d.title}
               <span className="text-sm text-ink2">
-                v{d.revision} · {d.status}
+                v{d.revision} ·{" "}
+                {d.status === "reviewed"
+                  ? ui(
+                      "Жергілікті тексерілген",
+                      "Локально проверено",
+                      "Locally reviewed",
+                    )
+                  : ui("Жоба", "Черновик", "Draft")}
               </span>
             </button>
           ))}
@@ -257,7 +293,7 @@ export default function Studio() {
             >
               <div className="flex flex-wrap gap-2 items-center">
                 <b className="mr-auto">
-                  {index + 1} / {b.kind}
+                  {index + 1} / {kindLabel(b.kind)}
                 </b>
                 {[-1, 1].map((dir) => (
                   <button
@@ -285,7 +321,7 @@ export default function Studio() {
                   </button>
                 ))}
                 <button
-                  aria-label="Remove block"
+                  aria-label={editorialText(interfaceLocale, "interface.36")}
                   className="p-2 text-wrong"
                   disabled={draft.blocks.length === 1}
                   onClick={() =>
@@ -349,7 +385,7 @@ export default function Studio() {
                 <label className="field">
                   {editorialText(state.locale, "studio.58")}
                   <select
-                    value={b.kind}
+                    value={kindLabel(b.kind)}
                     onChange={(e) =>
                       setDraft({
                         ...draft,
@@ -364,7 +400,9 @@ export default function Studio() {
                   >
                     {["reading", "writing", "speaking", "listening"].map(
                       (k) => (
-                        <option key={k}>{k}</option>
+                        <option key={k} value={k}>
+                          {kindLabel(k)}
+                        </option>
                       ),
                     )}
                   </select>
@@ -437,7 +475,7 @@ export default function Studio() {
               onClick={() => {
                 const parsed = draftSchema.safeParse(draft);
                 if (parsed.success) setPreview(true);
-                else setMessage(parsed.error.message);
+                else setMessage(invalidDraft);
               }}
             >
               {editorialText(state.locale, "studio.63")}
@@ -462,7 +500,7 @@ export default function Studio() {
           {versions.length > 0 && (
             <details
               className="mt-5 border-t border-line py-4"
-              aria-label="Local lesson version history"
+              aria-label={editorialText(interfaceLocale, "interface.37")}
             >
               <summary>
                 {state.locale === "kk"
@@ -518,16 +556,40 @@ export default function Studio() {
               className="mt-4 max-w-full"
               type="file"
               accept=".txt,text/plain"
-              aria-label="Source TXT"
+              aria-label={editorialText(interfaceLocale, "interface.38")}
               onChange={async (e) => {
                 const file = e.target.files?.[0];
                 if (!file) return;
                 const error = validateDocument(file.name, file.size);
                 if (error) {
-                  setMessage(error);
+                  setMessage(
+                    ui(
+                      "Тек 200 КБ-тан аспайтын .txt файлын таңдаңыз.",
+                      "Выберите только .txt до 200 КБ.",
+                      "Choose a .txt file up to 200 KB.",
+                    ),
+                  );
                   return;
                 }
-                setSource(await file.text());
+                const epoch = cloudEpoch.current;
+                const current = draftRef.current;
+                try {
+                  const text = await file.text();
+                  if (
+                    epoch === cloudEpoch.current &&
+                    current === draftRef.current
+                  )
+                    setSource(text);
+                } catch {
+                  if (epoch === cloudEpoch.current)
+                    setMessage(
+                      ui(
+                        "Файл оқылмады.",
+                        "Файл не прочитан.",
+                        "Could not read the file.",
+                      ),
+                    );
+                }
               }}
             />
             <label className="field mt-4">
@@ -542,6 +604,8 @@ export default function Studio() {
               disabled={!supabase || busy || !source.trim()}
               className="btn-3d btn-Forest px-5 py-3 mt-4"
               onClick={async () => {
+                const epoch = cloudEpoch.current;
+                const current = draftRef.current;
                 setBusy(true);
                 setMessage("");
                 try {
@@ -556,16 +620,30 @@ export default function Studio() {
                       },
                     },
                   );
+                  if (
+                    epoch !== cloudEpoch.current ||
+                    current !== draftRef.current
+                  )
+                    return;
                   if (error) throw error;
                   const result = draftSchema.parse(data);
                   setDraft({ ...result, status: "draft" });
                   setMessage(editorialText(state.locale, "studio.68"));
-                } catch (e) {
+                } catch {
+                  if (
+                    epoch !== cloudEpoch.current ||
+                    current !== draftRef.current
+                  )
+                    return;
                   setMessage(
-                    e instanceof Error ? e.message : "Generation failed",
+                    ui(
+                      "Генерация орындалмады. Кіруді, рұқсатты және жеке модель баптауларын тексеріңіз. Жоба өзгермеді.",
+                      "Генерация не выполнена. Проверьте вход, права и настройки собственной модели. Черновик не изменён.",
+                      "Generation failed. Check sign-in, permissions and own-model configuration. The draft was not changed.",
+                    ),
                   );
                 } finally {
-                  setBusy(false);
+                  if (epoch === cloudEpoch.current) setBusy(false);
                 }
               }}
             >

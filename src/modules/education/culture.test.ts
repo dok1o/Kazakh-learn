@@ -5,9 +5,42 @@ import {
   culturalVocabulary,
   culturalModuleSchema,
 } from "@/data/cultural-modules";
-import { LESSONS, lessonById, vocabById } from "@/data/curriculum";
+import {
+  LESSONS,
+  CHAPTERS,
+  GRAMMAR,
+  LETTERS,
+  STORIES,
+  lessonById,
+  vocabById,
+} from "@/data/curriculum";
 import { checkTyped } from "@/lib/core";
 describe("original independent culture journeys", () => {
+  it("legacy Explore headings, instructions and grammar retain nonempty native-language variants", () => {
+    for (const row of [...LESSONS, ...CHAPTERS]) {
+      expect(row.titleKk?.trim()).toBeTruthy();
+      expect(row.objectiveKk?.trim()).toBeTruthy();
+    }
+    for (const lesson of LESSONS)
+      for (const exercise of lesson.exercises)
+        expect(exercise.explainKk?.trim()).toBeTruthy();
+    for (const grammar of GRAMMAR) {
+      expect(grammar.titleKk?.trim()).toBeTruthy();
+      expect(grammar.blurbKk?.trim()).toBeTruthy();
+      expect(grammar.bodyKk?.length).toBe(grammar.bodyEn.length);
+      expect(grammar.tryExercise?.promptKk?.trim()).toBeTruthy();
+      expect(grammar.tryExercise?.explainKk?.trim()).toBeTruthy();
+    }
+    for (const letter of LETTERS) expect(letter.hintKk?.trim()).toBeTruthy();
+    for (const story of STORIES) {
+      expect(story.titleKk?.trim()).toBeTruthy();
+      expect(story.introKk?.trim()).toBeTruthy();
+      expect(story.questionKk?.trim()).toBeTruthy();
+      for (const option of story.qOptions)
+        expect(option.kk?.trim()).toBeTruthy();
+    }
+  });
+
   it("has twelve distinct story/grammar/question contexts and complete three-language records", () => {
     expect(culturalModules).toHaveLength(12);
     for (const key of ["id", "place", "answer"] as const)

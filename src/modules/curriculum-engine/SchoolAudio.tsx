@@ -75,7 +75,17 @@ export default function SchoolAudio({
       <p>{t(available ? "voiceAvailable" : "voiceMissing")}</p>
       <label className="field mt-3">
         {t("speed")}
-        <input type="number" min={0.7} max={1.2} step={0.1} value={rate} onChange={e => {const v = Number(e.target.value); if(Number.isFinite(v)) setRate(Math.max(0.7, Math.min(1.2, v)));}} />
+        <input
+          type="number"
+          min={0.7}
+          max={1.2}
+          step={0.1}
+          value={rate}
+          onChange={(e) => {
+            const v = Number(e.target.value);
+            if (Number.isFinite(v)) setRate(Math.max(0.7, Math.min(1.2, v)));
+          }}
+        />
       </label>
       {available && (
         <div className="flex flex-wrap gap-3">

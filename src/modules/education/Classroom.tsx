@@ -1,4 +1,5 @@
 "use client";
+import { editorialText } from "@/lib/editorial-i18n";
 import { useEffect, useState, useRef } from "react";
 import { z } from "zod";
 import { supabase } from "@/modules/auth/client";
@@ -63,6 +64,8 @@ const kinds: Record<string, [string, string, string]> = {
   ],
 };
 export default function Classroom() {
+  const interfaceLocale = useStore().state.locale;
+
   const { state } = useStore();
   const li = state.locale === "kk" ? 0 : state.locale === "en" ? 2 : 1;
   const l = (kk: string, ru: string, en: string) => [kk, ru, en][li];
@@ -252,7 +255,7 @@ export default function Classroom() {
               {l("Бағдарлама", "Программа", "Program")}
               <select name="program">
                 <option value="399-annex84-11-nonkk">
-                  11 · №399 / 84 · Қазақ тілі мен әдебиеті
+                  {editorialText(interfaceLocale, "interface.41")}
                 </option>
                 <option value="manual">
                   {l(

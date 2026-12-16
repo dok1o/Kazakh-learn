@@ -1,4 +1,5 @@
 "use client";
+import { editorialText } from "@/lib/editorial-i18n";
 import { useEffect, useState, useRef } from "react";
 import type { Session } from "@supabase/supabase-js";
 import { supabase, redirectUrl } from "./client";
@@ -7,7 +8,11 @@ import { migrateState } from "@/modules/assessment/migration";
 import { p } from "@/lib/product-i18n";
 
 export default function Account() {
-  const { state, patch } = useStore();
+  const interfaceLocale = useStore().state.locale;
+
+  const { state, patch, cloudSyncStatus, enableCloudSync, disableCloudSync } =
+    useStore();
+  const [snapshotRevision, setSnapshotRevision] = useState<number | null>(null);
   const t = (kk: string, ru: string, en: string) =>
     state.locale === "kk" ? kk : state.locale === "ru" ? ru : en;
   const [session, setSession] = useState<Session | null>(null);
@@ -20,6 +25,7 @@ export default function Account() {
   const [busy, setBusy] = useState(false);
   const [cloudExists, setCloudExists] = useState<boolean | null>(null);
   const identity = useRef<string | null>(null);
+  const authEpoch = useRef(0);
   useEffect(() => {
     if (!supabase) return;
     let active = true,
@@ -39,24 +45,36 @@ export default function Account() {
     });
     const { data } = supabase.auth.onAuthStateChange((event, s) => {
       authObserved = true;
-      identity.current = s?.user.id ?? null;
+      const uid = s?.user.id ?? null;
+      if (identity.current !== uid) {
+        authEpoch.current++;
+        setMessage("");
+        setBusy(false);
+        setEmail("");
+        if (event !== "PASSWORD_RECOVERY") setMode("login");
+      }
+      identity.current = uid;
       setPassword("");
       setSession(s);
       setCloudExists(null);
+      setSnapshotRevision(null);
       if (event === "PASSWORD_RECOVERY") setMode("update");
     });
     return () => {
       active = false;
+      authEpoch.current++;
       identity.current = null;
       data.subscription.unsubscribe();
     };
   }, []);
-  const action = async (fn: () => Promise<void>) => {
+  const action = async (fn: (epoch: number) => Promise<void>) => {
+    const epoch = authEpoch.current;
     setBusy(true);
     setMessage("");
     try {
-      await fn();
+      await fn(epoch);
     } catch {
+      if (authEpoch.current !== epoch) return;
       setMessage(
         t(
           "Әрекет орындалмады. Қосылымды, кіру деректерін және аккаунт рұқсатын тексеріп, қайталаңыз.",
@@ -65,13 +83,15 @@ export default function Account() {
         ),
       );
     } finally {
-      setBusy(false);
+      if (authEpoch.current === epoch) setBusy(false);
     }
   };
   if (!supabase)
     return (
       <div className="workspace workspace-narrow">
-        <p className="eyebrow">TIL / ACCOUNT</p>
+        <p className="eyebrow">
+          {editorialText(interfaceLocale, "interface.19")}
+        </p>
         <h1 className="editorial-title mt-3">{p(state.locale, "account")}</h1>
         <p className="notice mt-8">
           {t(
@@ -85,14 +105,16 @@ export default function Account() {
   const client = supabase;
   return (
     <div className="workspace workspace-narrow">
-      <p className="eyebrow">TIL / ACCOUNT</p>
+      <p className="eyebrow">
+        {editorialText(interfaceLocale, "interface.19")}
+      </p>
       <h1 className="editorial-title mt-3">{p(state.locale, "account")}</h1>
       {!session || mode === "update" ? (
         <form
           className="grid gap-5 mt-8 max-w-md"
           onSubmit={(e) => {
             e.preventDefault();
-            action(async () => {
+            action(async (epoch) => {
               const result =
                 mode === "signup"
                   ? await client.auth.signUp({
@@ -110,6 +132,7 @@ export default function Account() {
                           email,
                           password,
                         });
+              if (authEpoch.current !== epoch) return;
               if (result.error) throw result.error;
               setMessage(
                 mode === "signup" || mode === "reset"
@@ -184,7 +207,7 @@ export default function Account() {
             disabled={busy}
             className="btn-3d btn-ghost3d py-3"
             onClick={() =>
-              action(async () => {
+              action(async (epoch) => {
                 const { error } = await client.auth.signInWithOAuth({
                   provider: "google",
                   options: { redirectTo: redirectUrl() },
@@ -210,15 +233,26 @@ export default function Account() {
             disabled={busy}
             className="btn-3d btn-ghost3d px-4 py-3"
             onClick={() =>
-              action(async () => {
+              action(async (epoch) => {
                 const { data, error } = await client
                   .from("learner_snapshots")
-                  .select("payload")
+                  .select("payload,revision")
                   .eq("user_id", session.user.id)
                   .maybeSingle();
-                if (identity.current !== session.user.id) return;
+                if (
+                  identity.current !== session.user.id ||
+                  authEpoch.current !== epoch
+                )
+                  return;
                 if (error) throw error;
                 setCloudExists(!!data);
+                setSnapshotRevision(
+                  data && Number.isSafeInteger(data.revision)
+                    ? data.revision
+                    : data
+                      ? null
+                      : 0,
+                );
                 setMessage(
                   data
                     ? t(
@@ -246,13 +280,18 @@ export default function Account() {
               disabled={busy}
               className="btn-3d btn-Forest px-4 py-3"
               onClick={() =>
-                action(async () => {
+                action(async (epoch) => {
                   const { error } = await client
                     .from("learner_snapshots")
                     .insert({ user_id: session.user.id, payload: state });
-                  if (identity.current !== session.user.id) return;
+                  if (
+                    identity.current !== session.user.id ||
+                    authEpoch.current !== epoch
+                  )
+                    return;
                   if (error) throw error;
                   setCloudExists(true);
+                  setSnapshotRevision(1);
                   setMessage(
                     t(
                       "Тарих бір рет көшірілді. Қайталанған жазбалар жасалмады.",
@@ -275,7 +314,7 @@ export default function Account() {
               disabled={busy}
               className="btn-3d btn-ghost3d px-4 py-3"
               onClick={() =>
-                action(async () => {
+                action(async (epoch) => {
                   if (
                     !window.confirm(
                       t(
@@ -288,16 +327,24 @@ export default function Account() {
                     return;
                   const { data, error } = await client
                     .from("learner_snapshots")
-                    .select("payload")
+                    .select("payload,revision")
                     .eq("user_id", session.user.id)
                     .single();
-                  if (identity.current !== session.user.id) return;
+                  if (
+                    identity.current !== session.user.id ||
+                    authEpoch.current !== epoch
+                  )
+                    return;
                   if (error) throw error;
                   localStorage.setItem(
                     "til-before-cloud-restore",
                     JSON.stringify(state),
                   );
+                  disableCloudSync?.();
                   patch(migrateState(data.payload, DEFAULT_STATE));
+                  setSnapshotRevision(
+                    Number.isSafeInteger(data.revision) ? data.revision : null,
+                  );
                   setMessage(
                     t(
                       "Қалпына келтірілді. Құрылғыдағы сақтық көшірме сақталды.",
@@ -315,11 +362,93 @@ export default function Account() {
               )}
             </button>
           )}
+          <section
+            className="notice"
+            aria-label={t(
+              "Жеке бұлттық синхрондау",
+              "Личная облачная синхронизация",
+              "Personal cloud sync",
+            )}
+          >
+            <p>
+              {t(
+                "Синхрондау осы кіру сеансында ғана, жеке келісіммен жұмыс істейді. Басқа тіркелгіге ауысқанда тоқтайды. Қайшылық болса, автоматты алмастыру болмайды. Бұл — расталған мектеп бағасы емес.",
+                "Синхронизация работает только в этом сеансе после согласия, останавливается при смене аккаунта. При конфликте автоматической перезаписи нет. Это не подтверждённые школьные оценки.",
+                "Sync is opt-in for this sign-in session and stops on account changes. Conflicts never silently overwrite another device. This is not verified school assessment data.",
+              )}
+            </p>
+            <p role="status">
+              {cloudSyncStatus === "pending"
+                ? t(
+                    "Сақтау күтілуде…",
+                    "Сохранение ожидается…",
+                    "Save pending…",
+                  )
+                : cloudSyncStatus === "saved"
+                  ? t(
+                      "Бұлтта сақталды.",
+                      "Сохранено в облаке.",
+                      "Saved to cloud.",
+                    )
+                  : cloudSyncStatus === "conflict"
+                    ? t(
+                        "Қайшылық: басқа құрылғыдағы нұсқа өзгерді. Алдымен синхрондауды тоқтатып, бұлттағы тарихты тексеріңіз. Қажет болса, бұлт көшірмесін қалпына келтіріңіз немесе осы құрылғы нұсқасын саналы түрде таңдаңыз.",
+                        "Конфликт: другая версия изменилась. Остановите синхронизацию и проверьте облачную историю. Восстановите облачный снимок или явно выберите версию этого устройства.",
+                        "Conflict: another device changed the snapshot. Stop sync and check cloud history. Restore the cloud copy or explicitly choose this device's version.",
+                      )
+                    : cloudSyncStatus === "error"
+                      ? t(
+                          "Сақталмады. Жергілікті деректер сақталған; қосылым оралғанда не келесі өзгерісте қайталанады.",
+                          "Не сохранено. Локальные данные сохранены; повтор при восстановлении соединения или следующем изменении.",
+                          "Not saved. Local data is retained; retry on reconnect or the next change.",
+                        )
+                      : t(
+                          "Автоматты синхрондау өшірулі.",
+                          "Автоматическая синхронизация выключена.",
+                          "Automatic sync is off.",
+                        )}
+            </p>
+            <button
+              className="underline py-3"
+              type="button"
+              disabled={busy || snapshotRevision === null || !enableCloudSync}
+              onClick={() => {
+                if (
+                  snapshotRevision !== null &&
+                  window.confirm(
+                    t(
+                      "Осы құрылғыдағы жеке тарихты бұлтпен синхрондауға келісесіз бе? Бұл бұлттағы тексерілген нұсқаны осы құрылғы нұсқасымен алмастырады; жаңа қайшылық болса, сақтау тоқтайды.",
+                      "Синхронизировать личную историю этого устройства? Это заменит проверенную облачную версию локальной; при новом конфликте сохранение остановится.",
+                      "Sync this device's personal history? This replaces the inspected cloud version with this device's version; a new conflict will stop saving.",
+                    ),
+                  )
+                )
+                  enableCloudSync(snapshotRevision);
+              }}
+            >
+              {t(
+                "Осы құрылғы нұсқасын синхрондау",
+                "Синхронизировать версию этого устройства",
+                "Sync this device's version",
+              )}
+            </button>
+            <button
+              type="button"
+              className="underline p-3"
+              onClick={() => disableCloudSync?.()}
+            >
+              {t(
+                "Синхрондауды тоқтату",
+                "Остановить синхронизацию",
+                "Stop sync",
+              )}
+            </button>
+          </section>
           <button
             disabled={busy}
             className="underline text-left"
             onClick={() =>
-              action(async () => {
+              action(async (epoch) => {
                 const { error } = await client.auth.signOut();
                 if (error) throw error;
                 setCloudExists(null);
@@ -332,7 +461,7 @@ export default function Account() {
             disabled={busy}
             className="text-wrong underline text-left"
             onClick={() =>
-              action(async () => {
+              action(async (epoch) => {
                 if (
                   !window.confirm(
                     t(
@@ -346,6 +475,7 @@ export default function Account() {
                 const { error } =
                   await client.functions.invoke("delete-account");
                 if (error) throw error;
+                if (authEpoch.current !== epoch) return;
                 await client.auth.signOut();
               })
             }

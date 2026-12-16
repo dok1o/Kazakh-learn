@@ -1,4 +1,5 @@
 "use client";
+import { editorialText } from "@/lib/editorial-i18n";
 import React, { Suspense, lazy, useEffect, useState } from "react";
 import {
   Home,
@@ -56,7 +57,9 @@ type View =
   | "culture"
   | "live";
 function Shell() {
-  const { state, ready, completeLesson } = useStore();
+  const interfaceLocale = useStore().state.locale;
+
+  const { state, ready, completeLesson, storageError } = useStore();
   const [screen, setScreen] = useState<"landing" | "onboarding" | "app">(
     "landing",
   );
@@ -242,7 +245,7 @@ function Shell() {
         <button
           className="text-left"
           onClick={() => setScreen("landing")}
-          aria-label="TIL home"
+          aria-label={editorialText(interfaceLocale, "interface.0")}
         >
           <Logo size="lg" />
         </button>
@@ -270,16 +273,16 @@ function Shell() {
           <button
             onClick={() => setScreen("landing")}
             className="md:hidden"
-            aria-label="TIL home"
+            aria-label={editorialText(interfaceLocale, "interface.0")}
           >
             <Logo />
           </button>
           <p className="eyebrow">
             {view === "school"
-              ? "TIL EDUCATION"
+              ? p(state.locale, "schoolNav")
               : view === "studio"
-                ? "TEACHER STUDIO"
-                : "TIL EXPLORE"}
+                ? p(state.locale, "studioNav")
+                : p(state.locale, "culture")}
           </p>
           <button className="text-sm text-ink2" onClick={() => open("account")}>
             {p(state.locale, "account")}
@@ -307,8 +310,17 @@ function Shell() {
           >
             {state.locale === "kk" && (
               <p className="notice m-5">
-                Қазақша интерфейс — редакциялық нұсқа. Кейбір бөлімдер орысша
-                немесе ағылшынша көрсетіледі. Мұғалімнің тексеруі қажет.
+                Қазақша интерфейс — редакциялық нұсқа. Тәуелсіз тілдік тексеру
+                күтілуде.
+              </p>
+            )}
+            {storageError && (
+              <p role="alert" className="notice m-5">
+                {state.locale === "kk"
+                  ? "Браузердегі деректерді оқу не сақтау мүмкін болмады. Оқу қатесінде бастапқы деректер қайта жазылмайды. Жаңа жұмысыңызды жаппас бұрын көшіріп алыңыз; қажет болса баптауларда деректерді саналы түрде тазалаңыз."
+                  : state.locale === "ru"
+                    ? "Не удалось прочитать или сохранить данные браузера. При ошибке чтения исходные данные не перезаписываются. Скопируйте новую работу перед закрытием; при необходимости явно сбросьте данные в настройках."
+                    : "Could not read or save browser data. A read error never overwrites the original. Copy new work before closing; explicitly reset in Settings only if needed."}
               </p>
             )}
             {notice && (

@@ -1,4 +1,5 @@
 "use client";
+import { editorialText } from "@/lib/editorial-i18n";
 import Dialog from "./Dialog";
 import React, { useMemo, useState } from "react";
 import {
@@ -96,9 +97,7 @@ export function PracticeScreen({
               {tr("sounds")}
             </span>
             <span className="block text-sm text-ink2">
-              {locale === "ru"
-                ? "Қ против К, Ө против О — тренируйте ухо."
-                : "Қ vs К, Ө vs О — train your ear."}
+              {editorialText(locale, "locale-pair.13")}
             </span>
           </button>
           <button
@@ -110,18 +109,18 @@ export function PracticeScreen({
               {tr("stories")}
             </span>
             <span className="block text-sm text-ink2">
-              {locale === "ru"
-                ? "Живые сцены: кампус, гости, базар."
-                : "Real-life scenes: campus, guests, bazaar."}
+              {editorialText(locale, "locale-pair.14")}
             </span>
           </button>
         </div>
         {weak > 0 && (
           <p className="text-sm font-bold text-ink3 flex items-center gap-2">
             <Dumbbell className="w-4 h-4" />
-            {locale === "ru"
-              ? `${weak} слов пока даются трудно — повторение поднимет именно их первыми.`
-              : `${weak} words are still tricky — review lifts those first.`}
+            {locale === "kk"
+              ? `${weak} сөз әлі қиындық туғызады — қайталауда алдымен солар беріледі.`
+              : locale === "ru"
+                ? `${weak} слов пока даются трудно — повторение поднимет именно их первыми.`
+                : `${weak} words are still tricky — review lifts those first.`}
           </p>
         )}
       </div>
@@ -131,6 +130,8 @@ export function PracticeScreen({
 
 /* ================= Vocabulary ================= */
 export function VocabScreen() {
+  const interfaceLocale = useStore().state.locale;
+
   const { locale, tr } = useTr();
   const { state, patch, toggleSaved, dueVocabIds } = useStore();
   const [query, setQuery] = useState("");
@@ -164,11 +165,9 @@ export function VocabScreen() {
         {tr("vocabSub")} · {knownIds.length} {tr("wordsKnown")}
       </p>
       <label className="field mt-5">
-        {locale === "ru"
-          ? "Добавить слово или фразу из курса вручную"
-          : "Manually add a course word or phrase"}
+        {editorialText(locale, "locale-pair.15")}
         <select
-          aria-label="Add course word"
+          aria-label={editorialText(interfaceLocale, "interface.11")}
           value=""
           onChange={(e) => {
             if (e.target.value) toggleSaved(e.target.value);
@@ -177,7 +176,7 @@ export function VocabScreen() {
           <option value="">＋</option>
           {VOCAB.filter((v) => !state.notebook[v.id]).map((v) => (
             <option key={v.id} value={v.id}>
-              {v.kz} — {locale === "ru" ? v.ru : v.en}
+              {v.kz} — {locale === "kk" ? v.kz : locale === "ru" ? v.ru : v.en}
             </option>
           ))}
         </select>
@@ -192,7 +191,11 @@ export function VocabScreen() {
           aria-label={tr("searchWords")}
         />
       </label>
-      <div className="flex gap-2 mt-4" role="tablist" aria-label="Filter">
+      <div
+        className="flex gap-2 mt-4"
+        role="tablist"
+        aria-label={editorialText(interfaceLocale, "interface.12")}
+      >
         {(
           [
             ["all", tr("allWords")],
@@ -232,7 +235,7 @@ export function VocabScreen() {
                       {v.kz}
                     </span>
                     <span className="block text-sm text-ink3 font-semibold truncate">
-                      {locale === "ru" ? v.ru : v.en}
+                      {locale === "kk" ? v.kz : locale === "ru" ? v.ru : v.en}
                       {state.showTranslit ? ` · [${v.tr}]` : ""}
                     </span>
                   </span>
@@ -274,7 +277,10 @@ export function VocabScreen() {
               <span className="text-[11px] font-black tracking-[0.18em] uppercase text-ink3">
                 {open.pos} · {tr("chapter")} {open.chapter}
               </span>
-              <button onClick={() => setOpenId(null)} aria-label="Close">
+              <button
+                onClick={() => setOpenId(null)}
+                aria-label={editorialText(interfaceLocale, "interface.13")}
+              >
                 <X className="w-6 h-6 text-ink3" />
               </button>
             </div>
@@ -288,28 +294,34 @@ export function VocabScreen() {
               </div>
             </div>
             <p className="text-xl font-extrabold text-Forest mt-3">
-              {locale === "ru" ? open.ru : open.en}
+              {locale === "kk" ? open.kz : locale === "ru" ? open.ru : open.en}
             </p>
             <div className="bg-surface2 border-2 border-line rounded-2xl p-4 mt-4 flex gap-3 items-start">
               <div className="flex-1">
                 <p className="kz font-bold">{open.exKz}</p>
                 <p className="text-sm text-ink3 font-medium">
-                  {locale === "ru" ? open.exRu : open.exEn}
+                  {locale === "kk"
+                    ? open.exKz
+                    : locale === "ru"
+                      ? open.exRu
+                      : open.exEn}
                 </p>
               </div>
               <AudioButton text={open.exKz} size="sm" variant="plain" />
             </div>
             {openState && (
               <p className="text-sm text-ink2 font-medium mt-4">
-                {locale === "ru"
-                  ? `Видели ${openState.seen} раз · верно ${openState.correct} · уровень памяти ${openState.box}/5 · повторение ${new Date(openState.due).toLocaleDateString("ru-RU")}`
-                  : `Seen ${openState.seen}× · correct ${openState.correct}× · memory level ${openState.box}/5 · next review ${new Date(openState.due).toLocaleDateString("en-GB")}`}
+                {locale === "kk"
+                  ? `${openState.seen} рет көрдіңіз · ${openState.correct} дұрыс · есте сақтау деңгейі ${openState.box}/5 · келесі қайталау ${new Date(openState.due).toLocaleDateString("kk-KZ")}`
+                  : locale === "ru"
+                    ? `Видели ${openState.seen} раз · верно ${openState.correct} · уровень памяти ${openState.box}/5 · повторение ${new Date(openState.due).toLocaleDateString("ru-RU")}`
+                    : `Seen ${openState.seen}× · correct ${openState.correct}× · memory level ${openState.box}/5 · next review ${new Date(openState.due).toLocaleDateString("en-GB")}`}
               </p>
             )}
             {state.notebook[open.id] && (
               <div className="mt-4 text-sm text-ink2">
                 <p>
-                  {locale === "ru" ? "Источник" : "Source"}:{" "}
+                  {editorialText(locale, "locale-pair.16")}:{" "}
                   {state.notebook[open.id].source}
                 </p>
                 <label className="flex gap-2 items-center mt-2">
@@ -328,9 +340,7 @@ export function VocabScreen() {
                       })
                     }
                   />
-                  {locale === "ru"
-                    ? "Сложное выражение"
-                    : "Difficult expression"}
+                  {editorialText(locale, "locale-pair.17")}
                 </label>
               </div>
             )}
@@ -339,12 +349,8 @@ export function VocabScreen() {
               className={`btn-3d w-full py-3 mt-5 ${!!(openId && state.notebook[openId]) ? "btn-saffron" : "btn-ghost3d"}`}
             >
               {!!(openId && state.notebook[openId])
-                ? locale === "ru"
-                  ? "Сохранено ★"
-                  : "Saved ★"
-                : locale === "ru"
-                  ? "Сохранить слово"
-                  : "Save this word"}
+                ? editorialText(locale, "locale-pair.18")
+                : editorialText(locale, "locale-pair.19")}
             </button>
           </div>
         </Dialog>
@@ -399,19 +405,15 @@ export function GrammarScreen() {
         <div className="mt-6 text-center">
           <p className="kz text-4xl sm:text-5xl font-black">
             <span className="text-ink">{w.root}</span>
-            <span className={revealed ? "text-correct" : "text-ink3/50"}>
+            <span className={revealed ? "text-correct" : "text-ink2"}>
               {revealed ? w.suffix : " + ?"}
             </span>
           </p>
           <p className="text-ink3 font-semibold mt-1">
-            {locale === "ru" ? w.ru : w.en} ·{" "}
+            {locale === "kk" ? w.root : locale === "ru" ? w.ru : w.en} ·{" "}
             {w.vowelType === "back"
-              ? locale === "ru"
-                ? "твёрдые гласные"
-                : "back vowels"
-              : locale === "ru"
-                ? "мягкие гласные"
-                : "front vowels"}
+              ? editorialText(locale, "locale-pair.20")
+              : editorialText(locale, "locale-pair.21")}
           </p>
         </div>
         <div className="flex justify-center gap-2 mt-5 flex-wrap">
@@ -435,7 +437,7 @@ export function GrammarScreen() {
             }}
             className="btn-3d btn-sky w-full py-3 mt-5"
           >
-            {locale === "ru" ? "Открыть ответ" : "Reveal"}
+            {editorialText(locale, "locale-pair.22")}
           </button>
         ) : (
           <p
@@ -443,34 +445,34 @@ export function GrammarScreen() {
           >
             {guess === w.suffix ? "✓ " : "✕ "}
             <span className="kz">{w.plural}</span> —{" "}
-            {locale === "ru"
-              ? `гармония гласных определяет а/е, а конечный звук основы — л/д/т. Для «${w.root}» выбираем -${w.suffix}.`
-              : `Vowel harmony selects а/е; the stem’s final sound selects л/д/т. For “${w.root}”, use -${w.suffix}.`}
+            {locale === "kk"
+              ? `Үндестік а/е нұсқасын, негіздің соңғы дыбысы л/д/т нұсқасын анықтайды. «${w.root}» сөзіне -${w.suffix} жалғанады.`
+              : locale === "ru"
+                ? `гармония гласных определяет а/е, а конечный звук основы — л/д/т. Для «${w.root}» выбираем -${w.suffix}.`
+                : `Vowel harmony selects а/е; the stem’s final sound selects л/д/т. For “${w.root}”, use -${w.suffix}.`}
           </p>
         )}
       </section>
 
       <section className="mt-7 border-y border-line py-6">
         <h2 className="text-xl font-semibold">
-          {locale === "ru"
-            ? "Множественное число: два шага"
-            : "Plural forms: two decisions"}
+          {editorialText(locale, "locale-pair.23")}
         </h2>
         <p className="text-ink2 mt-3">
-          {locale === "ru"
-            ? "1. Посмотрите на гармонию основы: а/е в суффиксе. 2. Учтите конечный звук. После гласных и й, р, у — л; после л, м, н, ң, з, ж — д; после глухих согласных — т. Заимствованные слова и сложные основы требуют отдельного разбора."
-            : "1. Use stem harmony to choose а/е. 2. Check the final sound: after vowels and й, р, у use л; after л, м, н, ң, з, ж use д; after voiceless consonants use т. Loanwords and complex stems need individual analysis."}
+          {editorialText(locale, "locale-pair.24")}
         </p>
         <div className="overflow-x-auto mt-5">
           <table className="w-full text-left text-sm">
             <thead>
               <tr>
-                <th className="p-2">{locale === "ru" ? "Основа" : "Stem"}</th>
                 <th className="p-2">
-                  {locale === "ru" ? "Суффикс" : "Suffix"}
+                  {editorialText(locale, "locale-pair.25")}
                 </th>
                 <th className="p-2">
-                  {locale === "ru" ? "Результат" : "Result"}
+                  {editorialText(locale, "locale-pair.26")}
+                </th>
+                <th className="p-2">
+                  {editorialText(locale, "locale-pair.27")}
                 </th>
               </tr>
             </thead>
@@ -496,14 +498,10 @@ export function GrammarScreen() {
           </table>
         </div>
         <p className="text-ink2 mt-4">
-          {locale === "ru"
-            ? "Частая ошибка: мектеплар. Мягкие гласные требуют е, а конечный п — т: мектептер. После числительного существительное обычно остаётся в единственном числе: екі кітап, не екі кітаптар."
-            : "Common error: мектеплар. Front vowels require е and final п selects т: мектептер. After a numeral the noun normally stays singular: екі кітап, not екі кітаптар."}
+          {editorialText(locale, "locale-pair.28")}
         </p>
         <p className="content-note">
-          {locale === "ru"
-            ? "Связанные темы: гармония гласных → падежные окончания. Материал требует проверки квалифицированным преподавателем; упрощённое правило не покрывает все заимствования."
-            : "Related topics: vowel harmony → case endings. Pending qualified teacher review; this simplified rule does not cover every loanword."}
+          {editorialText(locale, "locale-pair.29")}
         </p>
       </section>
 
@@ -524,10 +522,18 @@ export function GrammarScreen() {
                 </span>
                 <span className="flex-1">
                   <span className="block font-extrabold">
-                    {locale === "ru" ? g.titleRu : g.titleEn}
+                    {locale === "kk"
+                      ? g.titleKk
+                      : locale === "ru"
+                        ? g.titleRu
+                        : g.titleEn}
                   </span>
                   <span className="block text-sm text-ink2">
-                    {locale === "ru" ? g.blurbRu : g.blurbEn}
+                    {locale === "kk"
+                      ? g.blurbKk
+                      : locale === "ru"
+                        ? g.blurbRu
+                        : g.blurbEn}
                   </span>
                 </span>
                 <ChevronDown
@@ -536,7 +542,12 @@ export function GrammarScreen() {
               </button>
               {open && (
                 <div className="px-5 pb-6">
-                  {(locale === "ru" ? g.bodyRu : g.bodyEn).map((p, i) => (
+                  {(locale === "kk"
+                    ? (g.bodyKk ?? [])
+                    : locale === "ru"
+                      ? g.bodyRu
+                      : g.bodyEn
+                  ).map((p, i) => (
                     <p key={i} className="text-ink2 leading-relaxed mt-2">
                       {p}
                     </p>
@@ -551,7 +562,11 @@ export function GrammarScreen() {
                         <Volume2 className="w-5 h-5 text-Forest shrink-0" />
                         <span className="kz font-extrabold">{ex.kz}</span>
                         <span className="text-sm text-ink3 font-semibold ml-auto text-right">
-                          {locale === "ru" ? ex.ru : ex.en}
+                          {locale === "kk"
+                            ? ex.kz
+                            : locale === "ru"
+                              ? ex.ru
+                              : ex.en}
                         </span>
                       </button>
                     ))}
@@ -559,9 +574,11 @@ export function GrammarScreen() {
                   {g.tryExercise && (
                     <div className="mt-5">
                       <p className="font-extrabold">
-                        {locale === "ru"
-                          ? g.tryExercise.promptRu
-                          : g.tryExercise.promptEn}
+                        {locale === "kk"
+                          ? g.tryExercise.promptKk
+                          : locale === "ru"
+                            ? g.tryExercise.promptRu
+                            : g.tryExercise.promptEn}
                       </p>
                       <div className="flex flex-wrap gap-2 mt-3">
                         {g.tryExercise.options.map((opt, i) => {
@@ -589,9 +606,11 @@ export function GrammarScreen() {
                       </div>
                       {picked !== undefined && (
                         <p className="mt-3 font-semibold text-ink2">
-                          {locale === "ru"
-                            ? g.tryExercise.explainRu
-                            : g.tryExercise.explainEn}
+                          {locale === "kk"
+                            ? g.tryExercise.explainKk
+                            : locale === "ru"
+                              ? g.tryExercise.explainRu
+                              : g.tryExercise.explainEn}
                         </p>
                       )}
                     </div>
@@ -615,6 +634,8 @@ const CONTRASTS = [
     wordB: "Күн",
     noteEn: "Қ is deep in the throat; К is at the soft palate.",
     noteRu: "Қ глубоко в горле; К — у мягкого нёба.",
+    noteKk:
+      "Қ — тіл арты, К — тіл ортасы дауыссызы; жасалу орнына назар аударыңыз.",
   },
   {
     a: "Ө ө",
@@ -623,6 +644,7 @@ const CONTRASTS = [
     wordB: "Ол",
     noteEn: "Ө rounds the lips on an “e”; О is a plain round “o”.",
     noteRu: "Ө — «э» с округлёнными губами; О — обычное «о».",
+    noteKk: "Ө — жіңішке, О — жуан еріндік дауысты.",
   },
   {
     a: "Ү ү",
@@ -631,6 +653,7 @@ const CONTRASTS = [
     wordB: "Ұл",
     noteEn: "Ү is front and bright; Ұ is back and deep.",
     noteRu: "Ү — переднее и яркое; Ұ — заднее и глубокое.",
+    noteKk: "Ү — жіңішке, Ұ — жуан қысаң еріндік дауысты.",
   },
   {
     a: "Ң ң",
@@ -639,9 +662,12 @@ const CONTRASTS = [
     wordB: "Нан",
     noteEn: "Ң sends air through the nose, like “ng” in sing.",
     noteRu: "При Ң воздух идёт через нос, как ng в sing.",
+    noteKk: "Ң дыбысын айтқанда ауа мұрын арқылы шығады.",
   },
 ];
 export function SoundsScreen() {
+  const interfaceLocale = useStore().state.locale;
+
   const { locale, tr } = useTr();
   const [qIdx, setQIdx] = useState(0);
   const [picked, setPicked] = useState<string | null>(null);
@@ -660,11 +686,11 @@ export function SoundsScreen() {
       {/* contrast quiz */}
       <section
         className="card mt-6 p-6 text-center relative overflow-hidden"
-        aria-label="Listening contrast"
+        aria-label={editorialText(interfaceLocale, "interface.14")}
       >
         <div className="absolute top-0 left-0 right-0 h-2 bg-plum" />
         <p className="font-extrabold">
-          {locale === "ru" ? "Что вы слышите?" : "What do you hear?"}
+          {editorialText(locale, "locale-pair.30")}
         </p>
         <div className="my-5 flex justify-center">
           <AudioButton text={targetWord} size="lg" variant="Forest" />
@@ -697,7 +723,11 @@ export function SoundsScreen() {
           <div className="mt-4 pop-in">
             <p className="font-bold">
               <span className="kz">{targetWord}</span> —{" "}
-              {locale === "ru" ? c.noteRu : c.noteEn}
+              {locale === "kk"
+                ? c.noteKk
+                : locale === "ru"
+                  ? c.noteRu
+                  : c.noteEn}
             </p>
             <button
               onClick={() => {
@@ -707,7 +737,7 @@ export function SoundsScreen() {
               }}
               className="btn-3d btn-Forest px-8 py-2.5 mt-3 text-sm"
             >
-              {locale === "ru" ? "Следующая пара" : "Next pair"}
+              {editorialText(locale, "locale-pair.31")}
             </button>
           </div>
         )}
@@ -715,10 +745,7 @@ export function SoundsScreen() {
 
       {/* letters grid */}
       <h2 className="text-sm font-black tracking-[0.18em] uppercase text-ink3 mt-8">
-        {locale === "ru"
-          ? "Алфавит: особые буквы и друзья"
-          : "Alphabet: the special letters & friends"}{" "}
-        · 42
+        {editorialText(locale, "locale-pair.32")} · 42
       </h2>
       <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mt-4">
         {LETTERS.map((l) => (
@@ -735,12 +762,21 @@ export function SoundsScreen() {
               {l.group === "special" ? " · ★" : ""}
             </span>
             <span className="block text-sm text-ink2 font-medium leading-snug mt-1">
-              {locale === "ru" ? l.hintRu : l.hintEn}
+              {locale === "kk"
+                ? l.hintKk
+                : locale === "ru"
+                  ? l.hintRu
+                  : l.hintEn}
             </span>
             <span className="kz block font-extrabold mt-2 text-Forest">
               {l.exampleKz}{" "}
               <span className="text-ink3 text-sm font-semibold">
-                · {locale === "ru" ? l.exampleRu : l.exampleEn}
+                ·{" "}
+                {locale === "kk"
+                  ? l.exampleKz
+                  : locale === "ru"
+                    ? l.exampleRu
+                    : l.exampleEn}
               </span>
             </span>
           </button>
@@ -774,10 +810,18 @@ export function StoriesScreen({ onOpen }: { onOpen: (s: Story) => void }) {
                 {s.scene} {state.storiesDone.includes(s.id) ? "· ✓" : "·"}
               </span>
               <span className="block text-xl font-extrabold mt-0.5">
-                {locale === "ru" ? s.titleRu : s.titleEn}
+                {locale === "kk"
+                  ? s.titleKk
+                  : locale === "ru"
+                    ? s.titleRu
+                    : s.titleEn}
               </span>
               <span className="block text-ink2 mt-0.5">
-                {locale === "ru" ? s.introRu : s.introEn}
+                {locale === "kk"
+                  ? s.introKk
+                  : locale === "ru"
+                    ? s.introRu
+                    : s.introEn}
               </span>
             </span>
             <Play
@@ -798,6 +842,8 @@ export function StoryPlayer({
   story: Story;
   onExit: () => void;
 }) {
+  const interfaceLocale = useStore().state.locale;
+
   const { locale, tr } = useTr();
   const { completeStory, introduceVocab } = useStore();
   const [shown, setShown] = useState(1);
@@ -823,7 +869,7 @@ export function StoryPlayer({
       <header className="max-w-2xl mx-auto px-5 pt-5 flex items-center gap-3">
         <button
           onClick={onExit}
-          aria-label="Exit story"
+          aria-label={editorialText(interfaceLocale, "interface.15")}
           className="text-ink3 hover:text-ink p-1"
         >
           <X className="w-7 h-7" strokeWidth={2.6} />
@@ -837,10 +883,18 @@ export function StoryPlayer({
           {story.scene}
         </p>
         <h1 className="kz text-3xl font-black mt-1">
-          {locale === "ru" ? story.titleRu : story.titleEn}
+          {locale === "kk"
+            ? story.titleKk
+            : locale === "ru"
+              ? story.titleRu
+              : story.titleEn}
         </h1>
         <p className="text-ink2 mt-1">
-          {locale === "ru" ? story.introRu : story.introEn}
+          {locale === "kk"
+            ? story.introKk
+            : locale === "ru"
+              ? story.introRu
+              : story.introEn}
         </p>
 
         <div className="flex flex-col gap-4 mt-8">
@@ -871,7 +925,11 @@ export function StoryPlayer({
                           {line.kz}
                         </p>
                         <p className="text-sm text-ink3 font-medium">
-                          {locale === "ru" ? line.ru : line.en}
+                          {locale === "kk"
+                            ? line.kz
+                            : locale === "ru"
+                              ? line.ru
+                              : line.en}
                         </p>
                       </div>
                     </div>
@@ -905,7 +963,11 @@ export function StoryPlayer({
                       >
                         <span className="kz block font-extrabold">{ch.kz}</span>
                         <span className="block text-sm text-ink3 font-semibold">
-                          {locale === "ru" ? ch.ru : ch.en}
+                          {locale === "kk"
+                            ? ch.kz
+                            : locale === "ru"
+                              ? ch.ru
+                              : ch.en}
                         </span>
                       </button>
                     ))}
@@ -931,13 +993,17 @@ export function StoryPlayer({
             onClick={next}
             className="btn-3d btn-Forest w-full py-3.5 mt-8"
           >
-            {locale === "ru" ? "Следующая реплика" : "Next line"}
+            {editorialText(locale, "locale-pair.33")}
           </button>
         )}
         {allShown && !finished && (
           <div className="card p-5 mt-8 pop-in">
             <p className="font-extrabold text-lg">
-              {locale === "ru" ? story.questionRu : story.questionEn}
+              {locale === "kk"
+                ? story.questionKk
+                : locale === "ru"
+                  ? story.questionRu
+                  : story.questionEn}
             </p>
             <div className="flex flex-col gap-2.5 mt-4">
               {story.qOptions.map((o, i) => (
@@ -949,7 +1015,7 @@ export function StoryPlayer({
                   }}
                   className="answer-card p-3.5 text-left font-bold"
                 >
-                  {locale === "ru" ? o.ru : o.en}
+                  {locale === "kk" ? o.kk : locale === "ru" ? o.ru : o.en}
                 </button>
               ))}
             </div>
@@ -959,20 +1025,18 @@ export function StoryPlayer({
           <div className="text-center mt-10 pop-in">
             <p className="font-black text-2xl mt-2">
               {answer === story.qAnswer
-                ? locale === "ru"
-                  ? "История понята!"
-                  : "Story understood!"
-                : locale === "ru"
-                  ? "История прочитана!"
-                  : "Story complete!"}
+                ? editorialText(locale, "locale-pair.34")
+                : editorialText(locale, "locale-pair.35")}
             </p>
             {answer !== story.qAnswer && (
               <p className="text-ink2 mt-1">
-                {locale === "ru" ? "Правильный ответ:" : "The answer was:"}{" "}
+                {editorialText(locale, "locale-pair.36")}{" "}
                 <b>
-                  {locale === "ru"
-                    ? story.qOptions[story.qAnswer].ru
-                    : story.qOptions[story.qAnswer].en}
+                  {locale === "kk"
+                    ? story.qOptions[story.qAnswer].kk
+                    : locale === "ru"
+                      ? story.qOptions[story.qAnswer].ru
+                      : story.qOptions[story.qAnswer].en}
                 </b>
               </p>
             )}
@@ -991,11 +1055,15 @@ export function StoryPlayer({
 
 /* ================= Progress ================= */
 export function ProgressScreen() {
+  const interfaceLocale = useStore().state.locale;
+
   const { locale, tr } = useTr();
   const { state } = useStore();
   return (
     <div className="workspace">
-      <p className="eyebrow">TIL / LEARNING RECORD</p>
+      <p className="eyebrow">
+        {editorialText(interfaceLocale, "interface.16")}
+      </p>
       <h1 className="editorial-title mt-3">{tr("progressTitle")}</h1>
       <div className="grid sm:grid-cols-3 gap-6 border-y border-line py-8 mt-8">
         {[
@@ -1013,23 +1081,27 @@ export function ProgressScreen() {
         ))}
       </div>
       <h2 className="text-xl font-semibold mt-8">
-        {locale === "ru" ? "Изученные темы" : "Topics explored"}
+        {editorialText(locale, "locale-pair.37")}
       </h2>
       {LESSONS.filter((l) => state.completedLessons[l.id]).map((l) => (
         <div key={l.id} className="py-5 border-b border-line">
           <h3 className="font-semibold">
-            {locale === "ru" ? l.titleRu : l.titleEn}
+            {locale === "kk"
+              ? l.titleKk
+              : locale === "ru"
+                ? l.titleRu
+                : l.titleEn}
           </h3>
           <p className="text-ink2 text-sm mt-2">
-            {locale === "ru" ? l.objectiveRu : l.objectiveEn}
+            {locale === "kk"
+              ? l.objectiveKk
+              : locale === "ru"
+                ? l.objectiveRu
+                : l.objectiveEn}
           </p>
         </div>
       ))}
-      <p className="content-note">
-        {locale === "ru"
-          ? "Завершение урока — запись об участии, а не подтверждение владения навыком. Рекомендации повторения основаны на ваших ответах."
-          : "Lesson completion records participation, not verified skill mastery. Review recommendations are based on your responses."}
-      </p>
+      <p className="content-note">{editorialText(locale, "locale-pair.38")}</p>
     </div>
   );
 }
@@ -1093,7 +1165,7 @@ export function SettingsScreen({
             onClick={() => patch({ name: name.trim() })}
             className="btn-3d btn-Forest px-5 py-2.5 text-sm"
           >
-            {locale === "ru" ? "Сохранить" : "Save"}
+            {editorialText(locale, "locale-pair.39")}
           </button>
         </div>
         <h2 className="font-extrabold mt-6">{tr("interfaceLang")}</h2>
@@ -1168,26 +1240,20 @@ export function SettingsScreen({
               }}
               className="btn-3d btn-clay px-5 py-2.5 text-sm"
             >
-              {locale === "ru" ? "Да, сбросить" : "Yes, reset"}
+              {editorialText(locale, "locale-pair.40")}
             </button>
             <button
               onClick={() => setConfirmReset(false)}
               className="btn-3d btn-ghost3d px-5 py-2.5 text-sm"
             >
-              {locale === "ru" ? "Отмена" : "Cancel"}
+              {editorialText(locale, "locale-pair.41")}
             </button>
           </div>
         )}
         <button
           className="block mt-5 text-wrong underline text-sm"
           onClick={() => {
-            if (
-              !window.confirm(
-                locale === "ru"
-                  ? "Удалить все локальные данные TIL, включая резервную копию v1, школьный план и черновики преподавателя? Экспортируйте нужные материалы заранее. Облачные данные не удаляются."
-                  : "Delete all local TIL data, including the v1 backup, school plan and teacher drafts? Export needed materials first. Cloud data is not deleted.",
-              )
-            )
+            if (!window.confirm(editorialText(locale, "locale-pair.42")))
               return;
             for (const key of Object.keys(localStorage))
               if (key.startsWith("til-")) localStorage.removeItem(key);
@@ -1196,17 +1262,13 @@ export function SettingsScreen({
             window.location.reload();
           }}
         >
-          {locale === "ru"
-            ? "Удалить все данные TIL с этого устройства"
-            : "Erase all TIL data from this device"}
+          {editorialText(locale, "locale-pair.43")}
         </button>
         <button
           onClick={onBackToLanding}
           className="block mt-6 text-sm font-bold text-ink3 hover:text-Forest underline underline-offset-4"
         >
-          {locale === "ru"
-            ? "Посмотреть главную страницу"
-            : "View the landing page"}
+          {editorialText(locale, "locale-pair.44")}
         </button>
       </section>
     </div>

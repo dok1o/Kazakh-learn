@@ -1,3 +1,13 @@
+# Current release closure — 2026-10-20
+
+This section supersedes historical statements below. Personal snapshot sync is now explicitly opt-in per sign-in session, serialized and revision/CAS-protected (`202610200011_snapshot_sync.sql`). Conflict stops writes; account changes invalidate pending responses and disable consent. Manual restore disables sync. Browser storage read failures preserve original data; write failures show a localized recovery warning. Classroom work/grades are separate from untrusted personal snapshots. No managed-cloud or multi-device success is claimed.
+
+Local isolation evidence:26embedded PostgreSQL security/workflow tests; auth identity-switch and CAS transport mocks. Authenticated managed RLS/PostgREST, private Realtime, Storage deny-by-default, SMTP/OAuth and deletion still require the isolated synthetic test cloud. No browser Storage upload path/public bucket is added. Source/export/history pattern scan found only deliberately synthetic public-config fixtures, not actual credentials; this is not an exhaustive secret audit. No production/minor-data authorization.
+
+See `OWNER_SETUP.md` and `evidence/LOCAL_READINESS_TESTS.md` for current deployment boundaries and actual checks. Older implementation notes below are historical, not current absence-of-sync claims.
+
+---
+
 # Architecture — TIL 2 foundation
 
 ## One product, one exercise engine

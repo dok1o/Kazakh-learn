@@ -1,4 +1,5 @@
 "use client";
+import { editorialText } from "@/lib/editorial-i18n";
 import { useEffect, useState } from "react";
 import { z } from "zod";
 import { useStore } from "@/lib/store";
@@ -15,6 +16,8 @@ export default function Culture({
 }: {
   onStartLesson: (id: string) => void;
 }) {
+  const interfaceLocale = useStore().state.locale;
+
   const { state, patch, toggleSaved } = useStore();
   const [saved, setSaved] = useState(() => savedSchema.parse({})),
     [ready, setReady] = useState(false),
@@ -66,7 +69,10 @@ export default function Culture({
     state.translationMode === "always" ||
     (state.translationMode === "request" && revealed);
   return (
-    <div className="workspace" aria-label="TIL cultural journeys">
+    <div
+      className="workspace"
+      aria-label={editorialText(interfaceLocale, "interface.22")}
+    >
       <header className="border-b border-line pb-8">
         <p className="eyebrow">
           TIL EXPLORE ·{" "}
