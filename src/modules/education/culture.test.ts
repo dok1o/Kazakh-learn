@@ -34,7 +34,11 @@ describe("original independent culture journeys", () => {
   it("registers 36 usable vocabulary entries without replacing old ids or creating enforced sequential prerequisites", () => {
     expect(culturalVocabulary).toHaveLength(36);
     expect(new Set(culturalVocabulary.map((w) => w.id)).size).toBe(36);
-    for (const v of culturalVocabulary) expect(vocabById[v.id]).toEqual(v);
+    for (const v of culturalVocabulary) {
+      expect(vocabById[v.id]).toEqual(v);
+      expect(v.meaningKk).toBeTruthy();
+      expect(v.meaningKk).not.toBe(v.kz);
+    }
     for (const lesson of culturalLessons) {
       expect(lessonById[lesson.id]).toEqual(lesson);
       expect(LESSONS.some((l) => l.id === lesson.id)).toBe(false);

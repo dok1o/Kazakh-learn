@@ -1100,6 +1100,7 @@ export const culturalVocabulary: Vocab[] = culturalModules.flatMap((m) =>
   m.words.map((word) => ({
     id: word.id,
     kz: word.kz,
+    meaningKk: word.meaning.kk,
     en: word.meaning.en,
     ru: word.meaning.ru,
     tr: word.tr,

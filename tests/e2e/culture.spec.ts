@@ -167,6 +167,24 @@ for (const [locale, button, heading] of [
           ? "Требуется проверка человеком"
           : "Human review required",
     );
+    if (locale === "kk") {
+      await workspace
+        .getByRole("button", {
+          name: "Оқу мен аралас практиканы бастау",
+          exact: true,
+        })
+        .click();
+      for (let i = 0; i < 5; i++)
+        await page
+          .getByRole("button", { name: "Түсіндім", exact: true })
+          .click();
+      await expect(
+        page.getByRole("button", {
+          name: culturalModules[0].words[0].meaning.kk,
+          exact: true,
+        }),
+      ).toBeVisible();
+    }
     if (locale === "en")
       await page.screenshot({ path: ".cache/culture-375.png", fullPage: true });
   });
