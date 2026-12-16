@@ -1,3 +1,27 @@
+# Current workflow/source increment — 2026-10-20
+
+| Executed check | Result / actual scope |
+|---|---|
+| `npm run lint` + root/PagesNextbuild | Passed; build includes TS after final book-selection persistence fix |
+| `npm test` |145/145 in21files; includes24PGlite teacher/editorial/erasureSQLchecks and5planimport checks |
+| `npm run test:e2e:sandbox` |75/75 final serial rerun,3.1minutes; sourceTOC/reusedsupport and manualplanimport included |
+| `BASE_PATH=/Kazakh-learn npm run build` then `node scripts/check-static-export.mjs /Kazakh-learn` | Passed; actual JS/font/assets at prefix,select/reload375px,0HTTP/page exceptions,31resources |
+| `npm run build` then `node scripts/check-static-export.mjs` | Passed root equivalent;root export restored |
+| Deno2.9.9 `check --config supabase/functions/deno.json` (three function index files) | All3passed |
+| Deno `test --config supabase/functions/deno.json --allow-env=ALLOWED_ORIGINS supabase/functions/_shared/http_test.ts` |2/2;exactorigin denial/UTF8bytebound/malformed/missing/streamcancel |
+| `npm audit --omit=dev` |0vulnerabilities |
+| curriculum/engine/benchmark validators |Passed;104benchmark cases validated,0modelcalls |
+| `npm run locale:audit` |0binarybranches;591UIcandidates+3shared dictionaries exported;NOT translation approval |
+| `npm run readiness:check` |Expected exit2,not ready;110stable registry rows retained |
+
+Ignored logs `.cache/phase-ab-{final-unit,final-browser,root,pages,root-smoke,pages-smoke,audit,curriculum,engine,benchmark,readiness}.log`,`.cache/edge-deno-{check,test}.log`; screenshots and resource measurements `.cache/static-check/` are local disposable artifacts, not portable independent evidence. Cache-warm reloadDOMready18msPages/19msroot not fieldperformance.
+
+Failures fixed, not hidden: manualplanimport ambiguous selectors corrected; first account-erasure audit trigger made strictly erased-actor-only; Deno test first ran without edgeconfig and typefailed, rerun correctconfig passes without skipping typecheck; static-prefix smoke exposed selected-book reload loss, fixed separately from trajectory/mastery. No test removed/disabled. Full browser invocation exceeded an initial180s tool limit but process completed75/75; final clean serial rerun exited0.
+
+No Docker/localSupabase reset, managedauth/PostgREST/privateWebSocket, independenttester, actualmodel/audio/nativehumanreview/physicaldevice acceptance. Official DenoGitHub releaseasset fetch denied by network;official npm platformbinary installed only inignoredcache. No new app dependency or lockfile change. No cloud request/deploy/push.
+
+---
+
 # Final local rerun for this increment — 2026-10-20
 
 After the Studio history change: TypeScript passed; **135/135 unit/integration checks20files**; **73/73 browser checks**; root and `/Kazakh-learn` static export builds passed. Runtime logs `.cache/expanded-final-{unit,browser,root,pages}.log` are ignored local evidence, not portable committed artifacts. Includes actual copied-draft snapshot restoration. Earlier scoped runs below retained for transparency. No cloud/independent/physical-device acceptance inferred.

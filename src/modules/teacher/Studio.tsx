@@ -13,6 +13,8 @@ import { supabase } from "@/modules/auth/client";
 import Live from "./Live";
 import { schoolLessons } from "../education/school-lessons";
 import ReviewPanel from "./ReviewPanel";
+import CloudReview from "./CloudReview";
+import PlanImport from "./PlanImport";
 import LessonPlayer from "@/components/LessonPlayer";
 import { useStore } from "@/lib/store";
 import { editorialText } from "@/lib/editorial-i18n";
@@ -191,6 +193,19 @@ export default function Studio() {
           ))}
         </section>
       )}
+      <PlanImport
+        onLoad={(d) => {
+          setDraft(d);
+          setMessage("");
+        }}
+      />
+      <CloudReview
+        draft={draft}
+        onLoad={(d) => {
+          setDraft(d);
+          setMessage("");
+        }}
+      />
       {draft && (
         <div className="grid gap-6 mt-8">
           <div className="grid sm:grid-cols-[1fr_100px] gap-4">

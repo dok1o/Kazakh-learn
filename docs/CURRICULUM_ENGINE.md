@@ -1,3 +1,11 @@
+# Workflow/provenance delta — 2026-10-20
+
+100original school lessons/1260tasks unchanged. The9section/36heading Mektep9language2019 sourceTOC is metadata, pending independent review, separate from verified publication manifests. UI optionally reuses matching original skill support and never labels it the textbook topic or gives completion for viewing metadata. Book catalogue selection now restores separately from school position/mastery.
+
+Server-review migrations0006–0010 distinguish Draft/PendingReview/ChangesRequested/Approved/Published and independent roles. Generated-cache legacy review is now methodist/admin-only with author exclusion and explicit decision. Cache review is not curricular publication. Source imports and local teacher copies never mark human approval automatically. PGlite integration checks are not real Supabase delivery/auth evidence.
+
+---
+
 # Latest local content delta — 2026-10-20
 
 100 factory specs/100 distinct passages/1260 prompt-answer-distinct tasks.77 supplemental packs add seven original lessons for each grade1–11;106 compact foundations remain separate. Origin `teacher` denotes original authoring, not verified teacher identity or approval. Editorial quarters are not official programme alignment.100 structural validations do not close human semantic/linguistic/methodical review.1106 legacy records are regression-hash preserved. `original-lessons.test.ts` and `original-courses.spec.ts` check content/provenance/direct launch/restoration. No new model or cloud call.

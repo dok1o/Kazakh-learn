@@ -14,7 +14,7 @@
     {
       "id": "catalogue",
       "status": "In Progress",
-      "evidence": "23/91 records have individual primary-source observations;68 remain without them. New exact publisher observations distinguish Arman/Mektep grade10 tracks and Atamura11 part1. No complete TOC/current-admission claim.",
+      "evidence": "42/91 individually observed,49 pending. One complete Mektep9language2019 teaching TOC (9sections/36headings) extracted pending independent review, browser-tested metadata/support launch;0 independently verified published structures/annualroutes. Per-record publisher observations retained.",
       "phase": "A",
       "acceptance": "Scope must be exercised end-to-end; existence of metadata, SQL or UI does not suffice."
     },
@@ -77,14 +77,14 @@
     {
       "id": "methodical",
       "status": "In Progress",
-      "evidence": "Local history is not verified publication.",
+      "evidence": "CloudReview UI and migration0006 implement independent methodist/admin workflow, immutable versions,comments/checks/publication.24teacherSQLtests include self-review/revision/erasure; real authenticated multi-context UI still unverified.",
       "phase": "A",
       "acceptance": "Scope must be exercised end-to-end; existence of metadata, SQL or UI does not suffice."
     },
     {
       "id": "live",
       "status": "In Progress",
-      "evidence": "SQL/private Realtime client contracts and partial UI; reconnect/private multi-client acceptance still missing. Not only an external blocker.",
+      "evidence": "Owner roster/currentanswers,presentation and auth-change cleanup UI.0008SQL denies student roster;revision/idempotency/pause checks in24teacherSQLtests. No genuine privateWebSocket/reconnect test before managed stack.",
       "phase": "A",
       "acceptance": "Scope must be exercised end-to-end; existence of metadata, SQL or UI does not suffice."
     },
@@ -126,7 +126,7 @@
     {
       "id": "configuration",
       "status": "In Progress",
-      "evidence": "Publicconfigorigin/keyshapechecker runsbeforebuild;safe doctor5tests;OWNER_SETUP/.env.exampleupdated.Fullcloudsetupgatestillunfinished.",
+      "evidence": "Local supabase/config.toml with emailconfirmation/privateRealtime/functions; .env.example distinguishes public/server/OAuth/unimplementedTTS. Doctor runs beforebuild. Supabase reset not yet possible withoutDocker.",
       "phase": "A",
       "acceptance": "Scope must be exercised end-to-end; existence of metadata, SQL or UI does not suffice."
     },
@@ -191,7 +191,7 @@
       "parent": "catalogue",
       "phase": "A",
       "status": "In Progress",
-      "evidence": "75 records still require individual source research. Shell outbound allowlist is restricted, but fetch_page successfully read the ministry index; this is unfinished research, not a proven environment blocker.",
+      "evidence": "42observed/49pending; old stable requirement ID retained to avoid creating a parallel registry. Includes ministry892700 and publisher8/9/10/11 observations; remaining queue in processing-queue.json.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
     {
@@ -199,7 +199,7 @@
       "parent": "catalogue",
       "phase": "A",
       "status": "In Progress",
-      "evidence": "Grade/medium/track/part/year and ISBN disambiguation remain incomplete.",
+      "evidence": "Exact title/copyright confirmed for Mektep9language2019; multiple other editions previewed. Track/year/part/author discrepancies retained; current admissions not reconciled.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
     {
@@ -207,7 +207,7 @@
       "parent": "catalogue",
       "phase": "A",
       "status": "In Progress",
-      "evidence": "5 partial exact editions; no complete verified TOC.",
+      "evidence": "Exact Mektep9language2019 ISBN978-601-07-1083-2 has9sections/36headings, source locators and page discrepancy. Metadata not complete runnable route; independent review pending. Remaining90books lack complete extracted TOCs.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
     {
@@ -455,7 +455,7 @@
       "parent": "teacher",
       "phase": "A",
       "status": "In Progress",
-      "evidence": "SQL/model tests do not complete UI/cloud invite journeys.",
+      "evidence": "Class detailsUI includes rename/inviterotation/archive;server ownership/revision checks. Real authUI end-to-end pending.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
     {
@@ -463,7 +463,7 @@
       "parent": "teacher",
       "phase": "A",
       "status": "In Progress",
-      "evidence": "SQL membership contracts tested; multi-context operational UI incomplete.",
+      "evidence": "Member removal/subgroupassignment selectionUI+RPC implemented;revoked accessSQLtested. Real authbrowser pending.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
     {
@@ -471,7 +471,7 @@
       "parent": "teacher",
       "phase": "A",
       "status": "In Progress",
-      "evidence": "Schoolbook selection exists locally; classroom-wide saved position not fully verified.",
+      "evidence": "Class book/topic RPC andUI track schoolposition independent ofpractice;SQLchecked. Multi-context pending.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
     {
@@ -479,7 +479,7 @@
       "parent": "teacher",
       "phase": "A",
       "status": "In Progress",
-      "evidence": "Database cases exist; complete teacher/student interface journey missing.",
+      "evidence": "Creation and pre-workeditUI(title/instructions/rubric/device-time deadline),RPC rejects editsafterworkstarts;SQLchecked. Authbrowser pending.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
     {
@@ -487,7 +487,7 @@
       "parent": "teacher",
       "phase": "A",
       "status": "In Progress",
-      "evidence": "SQLdraft/submission/review/revision/resubmit/history/archive cases exist; not full browser acceptance.",
+      "evidence": "Draft/submitted/review/revision/resubmit/history server/ UI;24SQLtests coverrevisioncycle. Realstudent/teachercontexts pending.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
     {
@@ -495,7 +495,7 @@
       "parent": "teacher",
       "phase": "A",
       "status": "In Progress",
-      "evidence": "Partial event summaries/exports; full classroom reports not ready.",
+      "evidence": "Class completion counts bystatus,overdueunsubmitted count,CSVexport formulaescaped withoutresponses;explicitly not inferredgrades. Authbrowser download coverage pending.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
     {
@@ -511,7 +511,7 @@
       "parent": "teacher",
       "phase": "A",
       "status": "In Progress",
-      "evidence": "JSON original draft import exists; arbitrary ҚМЖ/КТЖ document recognition/manual mapping not complete.",
+      "evidence": "Private200KB/50blockҚМЖ/200rowКТЖ parser,preview/correct/confirm/save/reload/reuse/delete;5unittests+mobilebrowser pass. NoAI/cloud upload. Nativepedagogy review pending.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
     {
@@ -519,7 +519,7 @@
       "parent": "methodical",
       "phase": "A",
       "status": "In Progress",
-      "evidence": "Localsubmit/requestchanges/localattestation intentionally not approved/published.",
+      "evidence": "Draft→PendingReview→ChangesRequested→Approved→Published via server RPC; revisions reset approval;24SQLtests and linked Studio UI. No actual human approvals/publications claimed.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
     {
@@ -535,7 +535,7 @@
       "parent": "methodical",
       "phase": "A",
       "status": "In Progress",
-      "evidence": "SQL roles audited by tests but no verified cloud identity/publication acceptance.",
+      "evidence": "0006 immutable workflow audit and0009 erased-actor anonymization;00010 removes legacy teacher/self-approval loophole in generated cache. SQL denies teacher review,self-review,null decision. Managed auth/RLS and browser separation still pending.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
     {
@@ -543,7 +543,7 @@
       "parent": "methodical",
       "phase": "A",
       "status": "In Progress",
-      "evidence": "LocalMarkdownexport available; methodist authenticated end-to-end pending.",
+      "evidence": "Existing local export retained, cloud comments/version/objective checks in Studio. Independent reviewer UX and final methodist acceptance still pending.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
     {
@@ -551,7 +551,7 @@
       "parent": "live",
       "phase": "A",
       "status": "In Progress",
-      "evidence": "PartialLiveUI/SQL; real lobby/link/QRjoin acceptance pending.",
+      "evidence": "Live creation/join/code/QR and safe reload retained;actual cloud contexts not yet exercised.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
     {
@@ -559,7 +559,7 @@
       "parent": "live",
       "phase": "A",
       "status": "In Progress",
-      "evidence": "PrivateWS contracts exist; actual answers/pause/resume/end/reload/reports need completion/acceptance.",
+      "evidence": "Owner room control/stage RPC and roster replies implemented;SQLchecked. Real two-contextRealtime remains unverified.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
     {
@@ -567,7 +567,7 @@
       "parent": "live",
       "phase": "A",
       "status": "External Verification Required",
-      "evidence": "No realSupabaseRealtimeconnection; polling not accepted as substitute.",
+      "evidence": "Private Supabase Realtime subscription, no polling substitute. Managed delivery/reconnect not yet exercised.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
     {
@@ -575,7 +575,7 @@
       "parent": "live",
       "phase": "A",
       "status": "In Progress",
-      "evidence": "Not independently verified on16:9board/touchdevice.",
+      "evidence": "Owner-only presentation and roster/openanswers visible; missing independent browser multi-context verification.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
     {
@@ -583,7 +583,7 @@
       "parent": "live",
       "phase": "A",
       "status": "In Progress",
-      "evidence": "Localcontracts tested; full connected reload/reconnect/tokenexpiry proof pending.",
+      "evidence": "Server first-answer idempotency and stale revision boundsSQLtested. UI ignores stale room refresh and clears prior room on auth identity change; actualWebSocket reconnect still unverified.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
     {
@@ -591,7 +591,7 @@
       "parent": "localization",
       "phase": "A",
       "status": "In Progress",
-      "evidence": "Registered dictionaries complete; legacy inline/two-language strings remain.",
+      "evidence": "Account now kk/ru/en, session notices and generic localized error; classmanagement/planimport/sourcecontents trilingual. Large remaining school UI still not fully localized;590candidate review export is not completeness proof.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
     {
@@ -599,7 +599,7 @@
       "parent": "localization",
       "phase": "A",
       "status": "In Progress",
-      "evidence": "Binary-branch auditor and dictionary tests do not cover allJSX/data/runtimeerrors.",
+      "evidence": "AST inventory export and binary-branch check;0binary branches,591UI candidates. Does not validate linguistic quality/all dynamic text.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
     {
@@ -607,7 +607,7 @@
       "parent": "localization",
       "phase": "A",
       "status": "In Progress",
-      "evidence": "106foundationMarkdownexports exist; whole-platformKazakhreviewpackage pending.",
+      "evidence": "docs/review/INTERFACE_LANGUAGE_REVIEW.md exports591UI candidates +3shared dictionaries using TypeScript AST; locale:audit passes. Independent human review pending.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
     {
@@ -727,7 +727,7 @@
       "parent": "security",
       "phase": "A",
       "status": "In Progress",
-      "evidence": "PGlitesyntheticrole tests; realmanagedgrants/RLSnotverified.",
+      "evidence": "24PGlite teacherSQLtests include memberrevocation,teacherownership,independentroles,immutableversions,erasure,generatedcache selfreviewdenial. No managedSupabaseauth/RLS acceptance inferred.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
     {
@@ -775,7 +775,7 @@
       "parent": "phase-b",
       "phase": "B",
       "status": "In Progress",
-      "evidence": "130/130unit19files,71/71fullChromiumE2E;12/12culturepost-final-nativefix;root+Pagesbuildspassed.NotindependentPhaseBacceptance.",
+      "evidence": "145unit/integration21files;75browser checks all passed;root and Pages builds,3Deno entrypointchecks+2HTTPtests. Agent-owned local checks, not independent acceptance. See docs/evidence/LOCAL_READINESS_TESTS.md.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
     {
@@ -783,7 +783,7 @@
       "parent": "phase-b",
       "phase": "B",
       "status": "External Verification Required",
-      "evidence": "docker,deno,supabaseexecutablesnotavailableatinspection.",
+      "evidence": "Deno2.9.9 obtained via official npm platform package after release host download blocked.3Edge entrypoints typechecked;2realDeno HTTP/CORS tests pass. Docker absent;Supabase reset not executed. Managed realtime/auth not inferred.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
     {
@@ -791,7 +791,7 @@
       "parent": "phase-b",
       "phase": "B",
       "status": "In Progress",
-      "evidence": "Updatedrootand/Kazakh-learnstaticbuildspassed; noVerceltestdeploymentbeforegate.",
+      "evidence": "Root and /Kazakh-learn static builds pass current increment;75browser tests root. No Vercel runtime/deploy verification.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
     {

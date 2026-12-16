@@ -490,10 +490,17 @@
       "executableBookLessons": 0,
       "fullYearRoutes": 0,
       "permittedCovers": 0,
-      "searchHistory": [],
-      "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
+      "searchHistory": [
+        {
+          "method": "fetch_page primary publisher/ministry;exact scope stated",
+          "source": "https://www.gov.kz/org/edu/press/article/details/98056?directionId=3599&lang=kk",
+          "observedOn": "2026-10-20",
+          "result": "Chunk6 individually matches grade10 Жазушы2019 four authors С.Қасқабасов,Р.Әлмұханова,Е.Раушанов,Қ.Қайырбай and separate humanities blog49/STEM blog50. Both HTTP publisher URLs failed fetch;HTTPS blog49 also failed. Secondary search names Тиынтай instead of Қайырбай;not merged. No TOC;not yet exhausted all legal alternatives."
+        }
+      ],
+      "blocker": "Primary metadata/preview observed; source-processing, official objective/annual-route reconciliation and independent review remain incomplete. Not a complete research claim.",
       "fallback": "request-topic-title-or-private-reviewed-toc",
-      "sourceFound": null,
+      "sourceFound": true,
       "editionConfirmed": false,
       "structureStatus": "not-obtained",
       "methodicalReview": "no-lesson-yet"
@@ -579,10 +586,17 @@
       "executableBookLessons": 0,
       "fullYearRoutes": 0,
       "permittedCovers": 0,
-      "searchHistory": [],
-      "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
+      "searchHistory": [
+        {
+          "method": "fetch_page primary publisher/ministry;exact scope stated",
+          "source": "https://free.atamura.kz/?mbdb_book=%D2%9B%D0%B0%D0%B7%D0%B0%D2%9B-%D1%82%D1%96%D0%BB%D1%96-%D0%B6%D0%BC%D0%B1",
+          "observedOn": "2026-10-20",
+          "result": "Publisher grade10 STEM page names Ж.Дәулетбекова,Қ.Рай,Л.Жұмекенова;4409EPUB linked. Ministry chunk6 matches2019. Direct EPUB fetch returnedHTTP500; no TOC. Method guide Юсуп must not replace textbook Рай."
+        }
+      ],
+      "blocker": "Primary metadata/preview observed; source-processing, official objective/annual-route reconciliation and independent review remain incomplete. Not a complete research claim.",
       "fallback": "request-topic-title-or-private-reviewed-toc",
-      "sourceFound": null,
+      "sourceFound": true,
       "editionConfirmed": false,
       "structureStatus": "not-obtained",
       "methodicalReview": "no-lesson-yet"
@@ -604,10 +618,23 @@
       "executableBookLessons": 0,
       "fullYearRoutes": 0,
       "permittedCovers": 0,
-      "searchHistory": [],
-      "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
+      "searchHistory": [
+        {
+          "method": "fetch_page primary publisher/ministry;exact scope stated",
+          "source": "https://free.atamura.kz/?mbdb_book=%D2%9B%D0%B0%D0%B7%D0%B0%D2%9B-%D3%99%D0%B4%D0%B5%D0%B1%D0%B8%D0%B5%D1%82%D1%96-%D2%9B%D0%B3%D0%B1",
+          "observedOn": "2026-10-20",
+          "result": "Publisher grade10 humanities page names А.С.Ақтанова,А.К.Жундибаева,Л.К.Жүмекенова;4413EPUB linked."
+        },
+        {
+          "method": "fetch_page primary publisher/ministry;exact scope stated",
+          "source": "https://free.atamura.kz/?mbdb_book=%D2%9B%D0%B0%D0%B7%D0%B0%D2%9B-%D3%99%D0%B4%D0%B5%D0%B1%D0%B8%D0%B5%D1%82%D1%96-%D0%B6%D0%BC%D0%B1",
+          "observedOn": "2026-10-20",
+          "result": "Publisher grade10 STEM same authors,4410EPUB. Track editions distinct;year2019 from ministry chunk6 only. No complete TOCs."
+        }
+      ],
+      "blocker": "Primary metadata/preview observed; source-processing, official objective/annual-route reconciliation and independent review remain incomplete. Not a complete research claim.",
       "fallback": "request-topic-title-or-private-reviewed-toc",
-      "sourceFound": null,
+      "sourceFound": true,
       "editionConfirmed": false,
       "structureStatus": "not-obtained",
       "methodicalReview": "no-lesson-yet"
@@ -789,10 +816,17 @@
       "executableBookLessons": 0,
       "fullYearRoutes": 0,
       "permittedCovers": 0,
-      "searchHistory": [],
-      "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
+      "searchHistory": [
+        {
+          "method": "fetch_page primary publisher/ministry;exact scope stated",
+          "source": "https://free.atamura.kz/?mbdb_book=%D2%9B%D0%B0%D0%B7%D0%B0%D2%9B-%D1%82%D1%96%D0%BB%D1%96-%D2%9B%D0%B3%D0%B1",
+          "observedOn": "2026-10-20",
+          "result": "Publisher grade10 humanities page names Ж.Қ.Балтабаева,Е.О.Арын,Г.Ы.Әбдіраман;open4392EPUB linked. Ministry chunk5–6 matches2019. EPUB/year title page and TOC not extracted."
+        }
+      ],
+      "blocker": "Primary metadata/preview observed; source-processing, official objective/annual-route reconciliation and independent review remain incomplete. Not a complete research claim.",
       "fallback": "request-topic-title-or-private-reviewed-toc",
-      "sourceFound": null,
+      "sourceFound": true,
       "editionConfirmed": false,
       "structureStatus": "not-obtained",
       "methodicalReview": "no-lesson-yet"
@@ -814,10 +848,17 @@
       "executableBookLessons": 0,
       "fullYearRoutes": 0,
       "permittedCovers": 0,
-      "searchHistory": [],
-      "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
+      "searchHistory": [
+        {
+          "method": "fetch_page primary publisher/ministry;exact scope stated",
+          "source": "https://mektep.kz/catalog/show/kazak_tili_men_adebieti_10",
+          "observedOn": "2026-10-20",
+          "result": "Publisher grade10 Russian-medium textbook2019;Г.Косымова,Ш.Ерхожина,Г.Каримова;216pages;ISBN978-601-07-1101-3. No TOC."
+        }
+      ],
+      "blocker": "Primary metadata/preview observed; source-processing, official objective/annual-route reconciliation and independent review remain incomplete. Not a complete research claim.",
       "fallback": "request-topic-title-or-private-reviewed-toc",
-      "sourceFound": null,
+      "sourceFound": true,
       "editionConfirmed": false,
       "structureStatus": "not-obtained",
       "methodicalReview": "no-lesson-yet"
@@ -839,10 +880,17 @@
       "executableBookLessons": 0,
       "fullYearRoutes": 0,
       "permittedCovers": 0,
-      "searchHistory": [],
-      "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
+      "searchHistory": [
+        {
+          "method": "fetch_page primary publisher/ministry;exact scope stated",
+          "source": "https://free.atamura.kz/?mbdb_book=%D2%9B%D0%B0%D0%B7%D0%B0%D2%9B-%D3%99%D0%B4%D0%B5%D0%B1%D0%B8%D0%B5%D1%82%D1%96-5",
+          "observedOn": "2026-10-20",
+          "result": "Publisher grade9 literature page confirms three authors Ақтанова/Жундибаева/Жүмекенова;4351EPUB linked. Ministry chunk5 matches2019. Not2026 four-author edition."
+        }
+      ],
+      "blocker": "Primary metadata/preview observed; source-processing, official objective/annual-route reconciliation and independent review remain incomplete. Not a complete research claim.",
       "fallback": "request-topic-title-or-private-reviewed-toc",
-      "sourceFound": null,
+      "sourceFound": true,
       "editionConfirmed": false,
       "structureStatus": "not-obtained",
       "methodicalReview": "no-lesson-yet"
@@ -864,12 +912,25 @@
       "executableBookLessons": 0,
       "fullYearRoutes": 0,
       "permittedCovers": 0,
-      "searchHistory": [],
-      "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
+      "searchHistory": [
+        {
+          "method": "fetch_page primary publisher/ministry;exact scope stated",
+          "source": "https://mektep.kz/2c81",
+          "observedOn": "2026-10-20",
+          "result": "Publisher grade9 language2019 page links EPUB."
+        },
+        {
+          "method": "fetch_page primary publisher/ministry;exact scope stated",
+          "source": "https://mektep.kz/userfiles/2dcdfbfe10392799be821a7f84f932c7.epub",
+          "observedOn": "2026-10-20",
+          "result": "EPUB chunk0 title/copyright confirms М.Мамаева,Ж.Мұқашова;2019;144pages;ISBN978-601-07-1083-2. Chunks31–32 of33 contain complete teaching TOC:9sections,36headings. Metadata retained in confirmed-contents.json. Printed TOC chapter8 p93 conflicts with href anchor94;discrepancy retained. No textbook passages imported; no independent human review/current admission/full learning route inferred."
+        }
+      ],
+      "blocker": "Primary metadata/preview observed; source-processing, official objective/annual-route reconciliation and independent review remain incomplete. Not a complete research claim.",
       "fallback": "request-topic-title-or-private-reviewed-toc",
-      "sourceFound": null,
-      "editionConfirmed": false,
-      "structureStatus": "not-obtained",
+      "sourceFound": true,
+      "editionConfirmed": true,
+      "structureStatus": "complete-teaching-toc-extracted-pending-review",
       "methodicalReview": "no-lesson-yet"
     },
     {
@@ -939,10 +1000,17 @@
       "executableBookLessons": 0,
       "fullYearRoutes": 0,
       "permittedCovers": 0,
-      "searchHistory": [],
-      "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
+      "searchHistory": [
+        {
+          "method": "fetch_page primary publisher/ministry;exact scope stated",
+          "source": "https://free.atamura.kz/?mbdb_book=%D2%9B%D0%B0%D0%B7%D0%B0%D2%9B-%D1%82%D1%96%D0%BB%D1%96-5",
+          "observedOn": "2026-10-20",
+          "result": "Publisher grade9 language page Ж.Дәулетбекова,А.Раундина,М.Дусимбаева;4350EPUB linked. Ministry chunk4 matches2019. Not2026 four-author edition."
+        }
+      ],
+      "blocker": "Primary metadata/preview observed; source-processing, official objective/annual-route reconciliation and independent review remain incomplete. Not a complete research claim.",
       "fallback": "request-topic-title-or-private-reviewed-toc",
-      "sourceFound": null,
+      "sourceFound": true,
       "editionConfirmed": false,
       "structureStatus": "not-obtained",
       "methodicalReview": "no-lesson-yet"
@@ -964,10 +1032,17 @@
       "executableBookLessons": 0,
       "fullYearRoutes": 0,
       "permittedCovers": 0,
-      "searchHistory": [],
-      "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
+      "searchHistory": [
+        {
+          "method": "fetch_page primary publisher/ministry;exact scope stated",
+          "source": "https://www.armanpv.com/_files/ugd/f18fa9_93e4711924b0435383ca3af65f25eebe.pdf",
+          "observedOn": "2026-10-20",
+          "result": "Publisher PDF chunk0:С.Ч.Тұрсынғалиева,Г.Д.Рыскелдиева;grade9 literature2019;272pages;ISBN978-601-318-203-2. Not2026 three-author edition. No complete TOC."
+        }
+      ],
+      "blocker": "Primary metadata/preview observed; source-processing, official objective/annual-route reconciliation and independent review remain incomplete. Not a complete research claim.",
       "fallback": "request-topic-title-or-private-reviewed-toc",
-      "sourceFound": null,
+      "sourceFound": true,
       "editionConfirmed": false,
       "structureStatus": "not-obtained",
       "methodicalReview": "no-lesson-yet"
@@ -1067,10 +1142,17 @@
       "executableBookLessons": 0,
       "fullYearRoutes": 0,
       "permittedCovers": 0,
-      "searchHistory": [],
-      "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
+      "searchHistory": [
+        {
+          "method": "fetch_page primary publisher/ministry;exact scope stated",
+          "source": "https://www.armanpv.com/_files/ugd/f18fa9_b66c88355015413e99dc4bfaa8088c51.pdf",
+          "observedOn": "2026-10-20",
+          "result": "Publisher PDF chunk0:Т.Н.Ермекова,К.Ә.Бертілеуова,Р.А.Абишева;grade9;2019;240pages;ISBN978-601-318-200-1. Preface nine-theme list not complete TOC."
+        }
+      ],
+      "blocker": "Primary metadata/preview observed; source-processing, official objective/annual-route reconciliation and independent review remain incomplete. Not a complete research claim.",
       "fallback": "request-topic-title-or-private-reviewed-toc",
-      "sourceFound": null,
+      "sourceFound": true,
       "editionConfirmed": false,
       "structureStatus": "not-obtained",
       "methodicalReview": "no-lesson-yet"
@@ -1092,10 +1174,17 @@
       "executableBookLessons": 0,
       "fullYearRoutes": 0,
       "permittedCovers": 0,
-      "searchHistory": [],
-      "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
+      "searchHistory": [
+        {
+          "method": "fetch_page primary publisher/ministry;exact scope stated",
+          "source": "https://www.gov.kz/org/edu/press/article/details/98056?directionId=3599&lang=kk",
+          "observedOn": "2026-10-20",
+          "result": "Chunk5 specifically names grade9 literature Жазушы2019;С.Қасқабасов,Р.Әлмұханова,Е.Раушанов,Қ.Қайырбай and links blog46-aza-debieti-10. Title/TOC not yet fetched;do not infer grade10 from URL suffix."
+        }
+      ],
+      "blocker": "Primary metadata/preview observed; source-processing, official objective/annual-route reconciliation and independent review remain incomplete. Not a complete research claim.",
       "fallback": "request-topic-title-or-private-reviewed-toc",
-      "sourceFound": null,
+      "sourceFound": true,
       "editionConfirmed": false,
       "structureStatus": "not-obtained",
       "methodicalReview": "no-lesson-yet"
@@ -1117,10 +1206,17 @@
       "executableBookLessons": 0,
       "fullYearRoutes": 0,
       "permittedCovers": 0,
-      "searchHistory": [],
-      "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
+      "searchHistory": [
+        {
+          "method": "fetch_page primary publisher/ministry;exact scope stated",
+          "source": "https://mektep.kz/f921",
+          "observedOn": "2026-10-20",
+          "result": "Publisher grade9 literature2019 page links f1366fe8e83926ebdb4892a4ccff4be8.epub. Ministry chunk5 names Б.Керімбекова/Ж.Мұқанова. EPUB not yet inspected;not2026 three-author edition."
+        }
+      ],
+      "blocker": "Primary metadata/preview observed; source-processing, official objective/annual-route reconciliation and independent review remain incomplete. Not a complete research claim.",
       "fallback": "request-topic-title-or-private-reviewed-toc",
-      "sourceFound": null,
+      "sourceFound": true,
       "editionConfirmed": false,
       "structureStatus": "not-obtained",
       "methodicalReview": "no-lesson-yet"
@@ -1348,10 +1444,23 @@
       "executableBookLessons": 0,
       "fullYearRoutes": 0,
       "permittedCovers": 0,
-      "searchHistory": [],
-      "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
+      "searchHistory": [
+        {
+          "method": "fetch_page primary publisher/ministry;exact scope stated",
+          "source": "https://www.gov.kz/org/edu/press/article/details/98056?directionId=3599&lang=kk",
+          "observedOn": "2026-10-20",
+          "result": "Chunk4 individually matches grade8 2018 Атамұра literature Ақтанова/Жүндібаева/Жұмекенова;link free.atamura.kz қазақ-әдебиеті-4. Bibliographic lead only;not full TOC/current admission. Publisher/index inspection and complete structure processing remain queued."
+        },
+        {
+          "method": "individual publisher/ministry observation",
+          "source": "https://free.atamura.kz/?mbdb_book=%d2%9b%d0%b0%d0%b7%d0%b0%d2%9b-%d3%99%d0%b4%d0%b5%d0%b1%d0%b8%d0%b5%d1%82%d1%96-4",
+          "observedOn": "2026-10-20",
+          "result": "Publisher explicitly names grade8 literature А.С.Ақтанова/А.К.Жундибаева/Л.К.Жүмекенова. Public EPUB offered, not yet processed. Ministry document892700 kk chunk4 lists2018; publisher page itself no year."
+        }
+      ],
+      "blocker": "Publisher explicitly names grade8 literature А.С.Ақтанова/А.К.Жундибаева/Л.К.Жүмекенова. Public EPUB offered, not yet processed. Ministry document892700 kk chunk4 lists2018; publisher page itself no year. Exact executable textbook route remains unavailable.",
       "fallback": "request-topic-title-or-private-reviewed-toc",
-      "sourceFound": null,
+      "sourceFound": true,
       "editionConfirmed": false,
       "structureStatus": "not-obtained",
       "methodicalReview": "no-lesson-yet"
@@ -1373,10 +1482,23 @@
       "executableBookLessons": 0,
       "fullYearRoutes": 0,
       "permittedCovers": 0,
-      "searchHistory": [],
-      "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
+      "searchHistory": [
+        {
+          "method": "fetch_page primary publisher/ministry;exact scope stated",
+          "source": "https://www.gov.kz/org/edu/press/article/details/98056?directionId=3599&lang=kk",
+          "observedOn": "2026-10-20",
+          "result": "Chunk4 individually matches grade8 2018 Мектеп literature Дәрібаев/Орда/Сатылова;link https://mektep.kz/4372. Bibliographic lead only;not full TOC/current admission. Publisher/index inspection and complete structure processing remain queued."
+        },
+        {
+          "method": "individual publisher/ministry observation",
+          "source": "https://mektep.kz/4372",
+          "observedOn": "2026-10-20",
+          "result": "Publisher title grade8 literature2018; EPUB d6f62009cfe1c48ba8e89b08306fe5c1.epub openly linked. Authors С.Дәрібаев/Г.Орда/А.Сатылова in ministry892700 kk chunk4. EPUB title/TOC not processed."
+        }
+      ],
+      "blocker": "Publisher title grade8 literature2018; EPUB d6f62009cfe1c48ba8e89b08306fe5c1.epub openly linked. Authors С.Дәрібаев/Г.Орда/А.Сатылова in ministry892700 kk chunk4. EPUB title/TOC not processed. Exact executable textbook route remains unavailable.",
       "fallback": "request-topic-title-or-private-reviewed-toc",
-      "sourceFound": null,
+      "sourceFound": true,
       "editionConfirmed": false,
       "structureStatus": "not-obtained",
       "methodicalReview": "no-lesson-yet"
@@ -1431,10 +1553,17 @@
       "executableBookLessons": 0,
       "fullYearRoutes": 0,
       "permittedCovers": 0,
-      "searchHistory": [],
-      "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
+      "searchHistory": [
+        {
+          "method": "fetch_page primary publisher/ministry;exact scope stated",
+          "source": "https://www.gov.kz/org/edu/press/article/details/98056?directionId=3599&lang=kk",
+          "observedOn": "2026-10-20",
+          "result": "Chunk4 individually matches grade8 2018 Арман-ПВ literature Зайкенова/Тұрсынғалиева;link https://www.armanpv.com/8-klass. Bibliographic lead only;not full TOC/current admission. Publisher/index inspection and complete structure processing remain queued."
+        }
+      ],
+      "blocker": "Primary metadata/preview observed; source-processing, official objective/annual-route reconciliation and independent review remain incomplete. Not a complete research claim.",
       "fallback": "request-topic-title-or-private-reviewed-toc",
-      "sourceFound": null,
+      "sourceFound": true,
       "editionConfirmed": false,
       "structureStatus": "not-obtained",
       "methodicalReview": "no-lesson-yet"
@@ -1456,10 +1585,23 @@
       "executableBookLessons": 0,
       "fullYearRoutes": 0,
       "permittedCovers": 0,
-      "searchHistory": [],
-      "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
+      "searchHistory": [
+        {
+          "method": "fetch_page primary publisher/ministry;exact scope stated",
+          "source": "https://www.gov.kz/org/edu/press/article/details/98056?directionId=3599&lang=kk",
+          "observedOn": "2026-10-20",
+          "result": "Chunk4 individually matches grade8 2018 Атамұра language Әрінова/Молдасан/Байшағырова;link free.atamura.kz қазақ-тілі-4. Bibliographic lead only;not full TOC/current admission. Publisher/index inspection and complete structure processing remain queued."
+        },
+        {
+          "method": "individual publisher/ministry observation",
+          "source": "https://free.atamura.kz/?mbdb_book=%d2%9b%d0%b0%d0%b7%d0%b0%d2%9b-%d1%82%d1%96%d0%bb%d1%96-4",
+          "observedOn": "2026-10-20",
+          "result": "Publisher explicitly names grade8 and Б.Әрінова/Қ.Молдасан/А.Байшағырова; offered EPUB filename3505_1-128_Kaz_tili_8kl_kaz_2018.epub. Cover link observed, reuse permission not established; no TOC inspection."
+        }
+      ],
+      "blocker": "Publisher explicitly names grade8 and Б.Әрінова/Қ.Молдасан/А.Байшағырова; offered EPUB filename3505_1-128_Kaz_tili_8kl_kaz_2018.epub. Cover link observed, reuse permission not established; no TOC inspection. Exact executable textbook route remains unavailable.",
       "fallback": "request-topic-title-or-private-reviewed-toc",
-      "sourceFound": null,
+      "sourceFound": true,
       "editionConfirmed": false,
       "structureStatus": "not-obtained",
       "methodicalReview": "no-lesson-yet"
@@ -1481,10 +1623,23 @@
       "executableBookLessons": 0,
       "fullYearRoutes": 0,
       "permittedCovers": 0,
-      "searchHistory": [],
-      "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
+      "searchHistory": [
+        {
+          "method": "fetch_page primary publisher/ministry;exact scope stated",
+          "source": "https://www.gov.kz/org/edu/press/article/details/98056?directionId=3599&lang=kk",
+          "observedOn": "2026-10-20",
+          "result": "Chunk4 individually matches grade8 2018 Жазушы literature Қасқабасов/Әлмұханова/Раушанов/Қайырбай;link http://zhazushy.kz/blog/122-aza-debieti-7. Bibliographic lead only;not full TOC/current admission. Publisher/index inspection and complete structure processing remain queued."
+        },
+        {
+          "method": "individual publisher/ministry observation",
+          "source": "https://www.gov.kz/org/edu/documents/details/892700?lang=kk",
+          "observedOn": "2026-10-20",
+          "result": "Ministry chunk4 links https://zhazushy.kz/images/2024/19/ka8.pdf for2018 literature С.Қасқабасов/Р.Әлмұханова/Е.Раушанов/Қ.Қайырбай; direct permitted PDF fetch failed. No contents/edition confirmation from publisher."
+        }
+      ],
+      "blocker": "Ministry chunk4 links https://zhazushy.kz/images/2024/19/ka8.pdf for2018 literature С.Қасқабасов/Р.Әлмұханова/Е.Раушанов/Қ.Қайырбай; direct permitted PDF fetch failed. No contents/edition confirmation from publisher. Exact executable textbook route remains unavailable.",
       "fallback": "request-topic-title-or-private-reviewed-toc",
-      "sourceFound": null,
+      "sourceFound": true,
       "editionConfirmed": false,
       "structureStatus": "not-obtained",
       "methodicalReview": "no-lesson-yet"
@@ -1506,10 +1661,23 @@
       "executableBookLessons": 0,
       "fullYearRoutes": 0,
       "permittedCovers": 0,
-      "searchHistory": [],
-      "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
+      "searchHistory": [
+        {
+          "method": "fetch_page primary publisher/ministry;exact scope stated",
+          "source": "https://www.gov.kz/org/edu/press/article/details/98056?directionId=3599&lang=kk",
+          "observedOn": "2026-10-20",
+          "result": "Chunk4 individually matches grade8 2018 Арман-ПВ language Ермекова/Ерхожина/Тоқбаева;link https://www.armanpv.com/8-klass. Bibliographic lead only;not full TOC/current admission. Publisher/index inspection and complete structure processing remain queued."
+        },
+        {
+          "method": "individual publisher/ministry observation",
+          "source": "https://www.armanpv.com/_files/ugd/f18fa9_980a66e70ac745d89d8ec4960a7f54ca.pdf",
+          "observedOn": "2026-10-20",
+          "result": "Publisher PDF chunk0:8language2018,Т.Н.Ермекова/Ш.Л.Ерхожина/А.Е.Тоқбаева,256pp,ISBN978-601-318-123-3. Only preview first30pages; damaged extraction; TOC not confirmed."
+        }
+      ],
+      "blocker": "Publisher PDF chunk0:8language2018,Т.Н.Ермекова/Ш.Л.Ерхожина/А.Е.Тоқбаева,256pp,ISBN978-601-318-123-3. Only preview first30pages; damaged extraction; TOC not confirmed. Exact executable textbook route remains unavailable.",
       "fallback": "request-topic-title-or-private-reviewed-toc",
-      "sourceFound": null,
+      "sourceFound": true,
       "editionConfirmed": false,
       "structureStatus": "not-obtained",
       "methodicalReview": "no-lesson-yet"
@@ -1531,10 +1699,23 @@
       "executableBookLessons": 0,
       "fullYearRoutes": 0,
       "permittedCovers": 0,
-      "searchHistory": [],
-      "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
+      "searchHistory": [
+        {
+          "method": "fetch_page primary publisher/ministry;exact scope stated",
+          "source": "https://www.gov.kz/org/edu/press/article/details/98056?directionId=3599&lang=kk",
+          "observedOn": "2026-10-20",
+          "result": "Chunk4 individually matches grade8 2018 Мектеп language Қапалбек/Омарова/Закиряева/Абнасырова;link https://mektep.kz/dd73. Bibliographic lead only;not full TOC/current admission. Publisher/index inspection and complete structure processing remain queued."
+        },
+        {
+          "method": "individual publisher/ministry observation",
+          "source": "https://mektep.kz/userfiles/c965235d1f08dfea429766bbd823b564.epub",
+          "observedOn": "2026-10-20",
+          "result": "Publisher EPUB chunks0,47,48 inspected:8language,2018,Б.Қапалбек/А.Омарова/Г.Закиряева/Г.Абнасырова,200pp,ISBN978-601-07-0952-2. Nine sections visible; TOC beginning chunk46 not yet inspected; several printed pages disagree with anchors. No complete structure claim."
+        }
+      ],
+      "blocker": "Publisher EPUB chunks0,47,48 inspected:8language,2018,Б.Қапалбек/А.Омарова/Г.Закиряева/Г.Абнасырова,200pp,ISBN978-601-07-0952-2. Nine sections visible; TOC beginning chunk46 not yet inspected; several printed pages disagree with anchors. No complete structure claim. Exact executable textbook route remains unavailable.",
       "fallback": "request-topic-title-or-private-reviewed-toc",
-      "sourceFound": null,
+      "sourceFound": true,
       "editionConfirmed": false,
       "structureStatus": "not-obtained",
       "methodicalReview": "no-lesson-yet"
@@ -2617,7 +2798,7 @@
       "comprehension",
       "dialogue"
     ],
-    "catalogueRecordsWithIndividualSourceObservations": 16,
+    "catalogueRecordsWithIndividualSourceObservations": 42,
     "fullYearRoutes": 0,
     "humanApproved": 0,
     "aiRequests": 0,

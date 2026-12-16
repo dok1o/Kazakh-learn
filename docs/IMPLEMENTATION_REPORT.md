@@ -1,3 +1,22 @@
+# Current local workflow increment — 2026-10-20
+
+**A unfinished; B independent acceptance not passed; C closed.** This dated section supersedes historical counts below.
+
+- Added actual Studio server-review UI: separate independent methodist/admin roles, immutable versions, comments, six objective/source/language/safety checks, changes requested, approval and publication RPCs. Editing returns to Draft; no self-approval. No actual human approval is claimed.
+- Added private manual ҚМЖ/КТЖ import: bounded TSV/text, preview/correct/confirm, save/reload/reuse/delete without AI. Five parser tests and mobile browser scenario pass. Input is not auto-published or uploaded.
+- Classes: rename, rotate invitation, remove member, track book/topic; assignment pre-work editing with server rejection after work starts. Completion-status counts and formula-escaped CSV exclude response text and do not infer achievement grades. These cloud-bound UI actions still need real authenticated multi-context browser checks.
+- Live: owner-only roster/current-stage answers and presentation, stale-room refresh rejection and auth-identity cleanup. SQL checks cover membership/ownership, pause, idempotence/revisions; genuine private WebSocket/reconnect remains unverified.
+- Security: owner account erasure cascades owned materials/classes; retained immutable audit actor references are anonymized only after actual auth-user deletion. Migration0010 closes a legacy generated-cache approval bypass: only independent methodist/admin review, never requesting teacher/self. All24teacher SQL tests pass (PGlite, not managed Supabase).
+- Catalogue remains91records: **42 individually observed /49pending**. One exact Mektep9language2019 complete teaching TOC extracted (9sections/36headings), independent review pending. Provenance/ISBN/page-discrepancy and clearly labelled optional reused skill support are runnable in UI; not textbook-equivalent lessons or annual coverage. Verified published structures/full annual routes remain0. Existing100lessons/1260tasks unchanged.
+- Account now kk/ru/en, generic localized failures and reset of snapshot availability on identity change. Whole-platform localization remains incomplete; review export now591UI candidates plus3shared dictionaries, pending independent language review.
+- Actual static-prefix smoke discovered selected catalogue book was not restored unless a topic was started. Fixed with separate validated selection storage, without changing school position or granting mastery. Root and `/Kazakh-learn` browser smoke now pass selection/reload and375px overflow; no broken resources/page exceptions. This is local static hosting, not deployed Pages/Vercel.
+
+Checks: **145unit/integration21files**, **75browser scenarios** final serial rerun; TypeScript/root+Pages builds;3Deno entrypoint typechecks and2Deno HTTP tests; production dependency audit0vulnerabilities;curriculum/engine/104benchmark validation with0model calls. Cache-warm static reload DOM-ready18msPages/19msroot is only a local diagnostic, not field performance or a competition benchmark. See `docs/evidence/LOCAL_READINESS_TESTS.md`.
+
+Remaining local queue:49individual catalogue observations plus complete edition/part/TOC/objective/quarter routes; independent full110requirement reconciliation/14conditiongate; remaining kk/ru/en UI; complete own-model scenario/adaptor UX; native permitted listening material; deeper Teacher/Live/admin/role UX and real multi-context verification; independent8persona/accessibility/security/performance review. No independent-agent tool is available here; agent-owned tests are not independent QA. Docker absent prevents local Supabase reset; no cloud connector request, remote migration, paid request, push, merge or deployment.
+
+---
+
 # Current local increment — 2026-10-20
 
 **Phase A remains incomplete; Phase B independent acceptance and Phase C are not passed.** This section supersedes historical counts below.

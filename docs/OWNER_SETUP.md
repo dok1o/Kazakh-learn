@@ -69,4 +69,21 @@ Supabase Edge Functions получают `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `S
 5. Независимый восьмиперсонный QA, все кнопки/ошибки/zoom/безопасность/производительность, чистая локальная Supabase/Deno-проверка где доступна; окончательный gate из 14 условий.
 6. Только затем тестовое облако и честный connected showcase, финальные отчёты и минимальные оставшиеся действия владельца.
 
+Актуальный срез:42/91позиций имеют индивидуальные наблюдения,49ещё нет; один полный TOC извлечён, но независимая проверка и годовые маршруты не завершены. Deno2.9.9 установлен только в игнорируемый `.cache/tools/package/deno` через официальный npm-пакет;3функции typecheck и2HTTP-теста проходят. Docker отсутствует; локальный Supabase reset не выполнен. Историческая заметка ниже не является текущим счётчиком.
+
 Ограничения данной среды: shell outbound-сеть ограничена GitHub/npm/PyPI-хостами, но отдельный инструмент `fetch_page` успешно прочитал министерский индекс. Поэтому 75 непроверенных позиций — **незавершённое исследование, не доказанный сетевой блокер**. Повторное чтение индекса не превращает их в индивидуально проверенные издания. Не переписывать ранее наблюдавшиеся 16 источников как новые проверки. `docker`, `deno`, `supabase` при последней проверке не найдены. Это внешние ограничения, но **не оправдание** для объявления незавершённого локального продукта готовым.
+
+
+## Новые локальные проверки статического префикса и Edge
+
+```sh
+BASE_PATH=/Kazakh-learn npm run build
+node scripts/check-static-export.mjs /Kazakh-learn
+npm run build
+node scripts/check-static-export.mjs
+# При установленном Deno (путь в текущей среде .cache/tools/package/deno):
+deno check --config supabase/functions/deno.json supabase/functions/generate-lesson/index.ts supabase/functions/curriculum-lesson/index.ts supabase/functions/delete-account/index.ts
+deno test --config supabase/functions/deno.json --allow-env=ALLOWED_ORIGINS supabase/functions/_shared/http_test.ts
+```
+
+`supabase/config.toml` — только локальные исходные настройки. При наличии Docker/CLI выполнить `supabase start` и `supabase db reset` в изолированном локальном окружении с синтетическими аккаунтами; здесь это **не выполнено**. Применять миграции по порядку0001–0010, не пропускать0010: оно закрывает старый путь self-review AIкеша. Не переносить реальные детские данные и не выполнять remote reset. Настройка siteURL/Google/origin тестовогооблака остаётся за будущей фазойCпослеgate; не добавляйте секреты в Git.

@@ -14,6 +14,17 @@ const roomSchema = z.object({
   teacher: z.boolean(),
   code: z.string().nullable(),
   participants: z.number(),
+  roster: z
+    .array(
+      z.object({
+        number: z.number(),
+        joinedAt: z.string(),
+        submitted: z.boolean(),
+        response: z.string().nullable(),
+        correct: z.boolean().nullable(),
+      }),
+    )
+    .nullable(),
   total: z.number(),
   task: z
     .object({
@@ -48,6 +59,33 @@ export default function Live({ draft }: { draft?: LessonDraft }) {
   const [busy, setBusy] = useState(false);
   const [qr, setQr] = useState("");
   const root = useRef<HTMLDivElement>(null);
+  const lastUser = useRef<string | null | undefined>(undefined);
+  useEffect(() => {
+    if (!supabase) return;
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((event, session) => {
+      const uid = session?.user.id ?? null;
+      if (
+        event === "SIGNED_OUT" ||
+        (lastUser.current !== undefined && lastUser.current !== uid)
+      ) {
+        activeRoom.current = "";
+        setRoomId("");
+        setRoom(null);
+        setAnswer("");
+        setQr("");
+        setPresentation(false);
+        try {
+          sessionStorage.removeItem("til-room-id");
+        } catch {}
+      }
+      lastUser.current = uid;
+    });
+    return () => subscription.unsubscribe();
+  }, []);
+  const activeRoom = useRef(roomId);
+  activeRoom.current = roomId;
   useEffect(() => {
     const query = new URLSearchParams(window.location.search).get("room");
     if (query && /^[A-Fa-f0-9]{8}$/.test(query)) {
@@ -67,13 +105,14 @@ export default function Live({ draft }: { draft?: LessonDraft }) {
     const { data, error } = await supabase.rpc("read_live_room", {
       p_room: roomId,
     });
+    if (activeRoom.current !== roomId) return;
     if (error) {
-      setMessage(error.message);
+      setMessage(editorialText(state.locale, "live.23"));
       return;
     }
     const parsed = roomSchema.safeParse(data);
     if (!parsed.success) {
-      setMessage("Invalid room response");
+      setMessage(editorialText(state.locale, "live.23"));
       return;
     }
     setRoom((previous) =>
@@ -83,7 +122,7 @@ export default function Live({ draft }: { draft?: LessonDraft }) {
         : parsed.data,
     );
     setMessage("");
-  }, [roomId]);
+  }, [roomId, state.locale]);
   useEffect(() => {
     if (!roomId || !supabase) return;
     const client = supabase;
@@ -150,6 +189,9 @@ export default function Live({ draft }: { draft?: LessonDraft }) {
     };
   }, [room?.code]);
   const connect = (id: string) => {
+    setRoom(null);
+    setAnswer("");
+    setQr("");
     setRoomId(id);
     try {
       sessionStorage.setItem("til-room-id", id);
@@ -159,8 +201,14 @@ export default function Live({ draft }: { draft?: LessonDraft }) {
     setBusy(true);
     try {
       await fn();
-    } catch (e) {
-      setMessage(e instanceof Error ? e.message : "Service unavailable");
+    } catch {
+      setMessage(
+        state.locale === "kk"
+          ? "Әрекет орындалмады. Сессияны, рұқсатты және байланысты тексеріп, бөлмені жаңартыңыз."
+          : state.locale === "ru"
+            ? "Действие не выполнено. Проверьте сессию, права и соединение; обновите комнату."
+            : "Action failed. Check session, permissions and connection; refresh the room.",
+      );
     } finally {
       setBusy(false);
     }
@@ -335,6 +383,57 @@ export default function Live({ draft }: { draft?: LessonDraft }) {
                 <p className="mt-3">
                   {editorialText(state.locale, "live.28")}: {room.participants}
                 </p>
+                {room.roster && (
+                  <details className="mt-3">
+                    <summary>
+                      {state.locale === "kk"
+                        ? "Қатысушылар мен жауаптар"
+                        : state.locale === "ru"
+                          ? "Участники и ответы"
+                          : "Participants and responses"}
+                    </summary>
+                    <ol>
+                      {room.roster.map((member) => (
+                        <li
+                          key={member.number}
+                          className="py-3 border-b border-line"
+                        >
+                          {state.locale === "kk"
+                            ? "Қатысушы"
+                            : state.locale === "ru"
+                              ? "Участник"
+                              : "Participant"}{" "}
+                          {member.number} ·{" "}
+                          {member.submitted
+                            ? state.locale === "kk"
+                              ? "Жіберілді"
+                              : state.locale === "ru"
+                                ? "Отправлено"
+                                : "Submitted"
+                            : state.locale === "kk"
+                              ? "Жауап жоқ"
+                              : state.locale === "ru"
+                                ? "Нет ответа"
+                                : "No response"}
+                          {member.response && (
+                            <p className="whitespace-pre-wrap">
+                              {member.response}
+                            </p>
+                          )}
+                          {member.submitted && member.correct === null && (
+                            <p className="content-note">
+                              {state.locale === "kk"
+                                ? "Ашық жауап: мұғалімнің тексеруі қажет."
+                                : state.locale === "ru"
+                                  ? "Открытый ответ: нужна проверка преподавателя."
+                                  : "Open response: teacher review required."}
+                            </p>
+                          )}
+                        </li>
+                      ))}
+                    </ol>
+                  </details>
+                )}
               </div>
             </div>
           )}

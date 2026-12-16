@@ -30,6 +30,7 @@
     "supabase/functions/generate-lesson",
     "supabase/functions/delete-account",
     "supabase/functions/_shared/http.ts",
+    "supabase/functions/_shared/http_test.ts",
     "supabase/functions/curriculum-lesson"
   ]
 }

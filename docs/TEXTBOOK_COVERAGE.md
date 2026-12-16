@@ -1,3 +1,15 @@
+# Current source evidence — 2026-10-20
+
+**91catalogue records;42individually observed;49pending.** Existing below sections are historical. The primary per-record history and exact remaining queue are `data/curriculum/{textbook-coverage,processing-queue,discovery-sources}.json`.
+
+One complete teaching TOC has been extracted from the publisher's public Mektep9language2019 EPUB: ISBN978-601-07-1083-2,9sections/36headings. `confirmed-contents.json` records title/copyright/contents locators and printed-page/anchor discrepancy. Status: **extracted pending independent review**, not verified publication. UI displays metadata and optional reused original skill practice with explicit non-equivalence disclaimer. No textbook passages or unlicensed cover files imported; no lesson count increase.
+
+Grade8publisher title/EPUB observations and ministry892700 document links retained individually. Exact Mektep8language title/copyright and partial endingTOC observed, but beginningTOC unprocessed; not marked complete. Жазушы8/9 direct permitted PDFs failed fetch; no contents claim. Ministry indexes are link discovery, not current admission proof. Earlier records dated2026-10-20 follow this session date; future-dated legal effectivity requires separate verification.
+
+**0 independently verified published complete structures,0verified full-year learning routes,0independent linguistic/methodical approvals.** Remaining49searches and unfinished source processing are research work, not exhausted external dependencies.
+
+---
+
 # Latest source-research delta — 2026-10-20
 
 23/91 catalogue records now have individually observed primary-source metadata;68 remain without it. Seven new record observations and exact publisher URLs/results are retained in `data/curriculum/{textbook-coverage,discovery-sources,processing-queue}.json`. Positive observations are bibliography/initial previews, **not full TOCs, admission or annual-route verification**. Atamura11 part1/year/part2 reconciliation and separate grade10 STEM/humanities literature ISBN identities remain explicit gaps. Cover visibility is not reuse permission. Failed exact primary searches for Baltaбаева/Дәулетбекова are retained as unresolved observations, not imported secondary answer-site contents.

@@ -12,6 +12,8 @@ const dashboardSchema = z.object({
       grade: z.number(),
       program: z.string(),
       archived: z.boolean(),
+      currentTopic: z.string(),
+      managementRevision: z.number().int(),
       teacher: z.boolean(),
       inviteCode: z.string().nullable(),
       members: z.array(z.string()),
@@ -274,8 +276,254 @@ export default function Classroom() {
               ? l("Мұрағатта", "В архиве", "Archived")
               : l("Белсенді", "Активен", "Active")}
           </p>
+          <p className="mt-3">
+            {l("Ағымдағы тақырып", "Текущая тема", "Current topic")}:{" "}
+            {c.currentTopic ||
+              l("Әлі берілмеген", "Пока не назначена", "Not assigned yet")}
+          </p>
           {c.teacher && (
             <>
+              <details className="mt-3">
+                <summary>
+                  {l("Сыныпты басқару", "Управление классом", "Manage class")}
+                </summary>
+                {(
+                  [
+                    [
+                      "topic",
+                      l("Ағымдағы тақырып", "Текущая тема", "Current topic"),
+                      c.currentTopic,
+                      500,
+                    ],
+                    [
+                      "rename",
+                      l(
+                        "Сынып атауын өзгерту",
+                        "Переименовать класс",
+                        "Rename class",
+                      ),
+                      c.title,
+                      100,
+                    ],
+                  ] as const
+                ).map(([action, label, value, max]) => (
+                  <form
+                    key={`${c.id}:${c.managementRevision}:${action}`}
+                    className="grid gap-3 mt-3"
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      const input = new FormData(e.currentTarget).get("value");
+                      void act(async () => {
+                        const { error } = await supabase!.rpc(
+                          "manage_school_class",
+                          {
+                            p_class: c.id,
+                            p_revision: c.managementRevision,
+                            p_action: action,
+                            p_value: input,
+                          },
+                        );
+                        if (error) throw error;
+                      });
+                    }}
+                  >
+                    <label className="field">
+                      {label}
+                      <input
+                        name="value"
+                        required
+                        maxLength={max}
+                        defaultValue={value}
+                      />
+                    </label>
+                    <button
+                      disabled={busy || c.archived}
+                      className="underline py-3"
+                    >
+                      {l("Сақтау", "Сохранить", "Save")}
+                    </button>
+                  </form>
+                ))}
+                <button
+                  disabled={busy || c.archived}
+                  className="underline py-3"
+                  onClick={() =>
+                    void act(async () => {
+                      const { error } = await supabase!.rpc(
+                        "manage_school_class",
+                        {
+                          p_class: c.id,
+                          p_revision: c.managementRevision,
+                          p_action: "rotate-invite",
+                          p_value: "",
+                        },
+                      );
+                      if (error) throw error;
+                      setQr("");
+                    })
+                  }
+                >
+                  {l(
+                    "Шақыру кодын жаңарту (ескі код тоқтайды)",
+                    "Обновить код приглашения (старый перестанет работать)",
+                    "Rotate invitation (old code stops working)",
+                  )}
+                </button>
+                <ul>
+                  {c.members.map((id, i) => (
+                    <li key={id} className="flex flex-wrap gap-3 items-center">
+                      {l("Қатысушы", "Участник", "Member")} {i + 1} ·{" "}
+                      {id.slice(0, 8)}
+                      <button
+                        disabled={busy}
+                        className="underline py-3"
+                        onClick={() => {
+                          if (
+                            !window.confirm(
+                              l(
+                                "Қатысушыны сыныптан шығару керек пе? Жұмыс тарихы сақталады.",
+                                "Исключить участника из класса? История работ сохранится.",
+                                "Remove member from class? Work history is retained.",
+                              ),
+                            )
+                          )
+                            return;
+                          void act(async () => {
+                            const { error } = await supabase!.rpc(
+                              "manage_school_class",
+                              {
+                                p_class: c.id,
+                                p_revision: c.managementRevision,
+                                p_action: "remove-member",
+                                p_value: id,
+                              },
+                            );
+                            if (error) throw error;
+                          });
+                        }}
+                      >
+                        {l(
+                          "Сыныптан шығару",
+                          "Исключить из класса",
+                          "Remove from class",
+                        )}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+              <section
+                className="mt-4"
+                aria-label={l(
+                  "Сынып жұмыстарының қорытындысы",
+                  "Сводка работ класса",
+                  "Class work summary",
+                )}
+              >
+                <h4 className="font-semibold">
+                  {l(
+                    "Орындалу барысы (баға емес)",
+                    "Ход выполнения (не оценки)",
+                    "Completion progress (not grades)",
+                  )}
+                </h4>
+                {Object.entries(statuses).map(([status, label]) => (
+                  <p key={status}>
+                    {label[li]}:{" "}
+                    {
+                      data.assignments
+                        .filter((a) => a.classId === c.id)
+                        .flatMap((a) => a.work)
+                        .filter((w) => w.status === status).length
+                    }
+                  </p>
+                ))}
+                <p>
+                  {l(
+                    "Мерзімі өткен, әлі жіберілмеген",
+                    "Просрочено и ещё не сдано",
+                    "Past due and not yet submitted",
+                  )}
+                  :{" "}
+                  {
+                    data.assignments
+                      .filter(
+                        (a) =>
+                          a.classId === c.id &&
+                          a.dueAt &&
+                          Date.parse(a.dueAt) < Date.now(),
+                      )
+                      .flatMap((a) => a.work)
+                      .filter((w) =>
+                        [
+                          "Assigned",
+                          "In Progress",
+                          "Revision Requested",
+                        ].includes(w.status),
+                      ).length
+                  }
+                </p>
+                <button
+                  className="underline py-3"
+                  onClick={() => {
+                    const quote = (v: unknown) =>
+                      `"${String(v ?? "")
+                        .replace(/^([\s]*[=+@-])/, "'$1")
+                        .replace(/"/g, '""')}"`;
+                    const rows = [
+                      [
+                        "assignment_id",
+                        "title",
+                        "member_id",
+                        "status",
+                        "version",
+                        "due_at",
+                      ],
+                      ...data.assignments
+                        .filter((a) => a.classId === c.id)
+                        .flatMap((a) =>
+                          a.work.map((w) => [
+                            a.id,
+                            a.title,
+                            w.studentId,
+                            w.status,
+                            w.version,
+                            a.dueAt,
+                          ]),
+                        ),
+                    ];
+                    const url = URL.createObjectURL(
+                      new Blob(
+                        [
+                          "\uFEFF" +
+                            rows
+                              .map((r) => r.map(quote).join(","))
+                              .join("\r\n"),
+                        ],
+                        { type: "text/csv;charset=utf-8" },
+                      ),
+                    );
+                    const link = document.createElement("a");
+                    link.href = url;
+                    link.download = "til-class-progress.csv";
+                    link.click();
+                    setTimeout(() => URL.revokeObjectURL(url), 0);
+                  }}
+                >
+                  {l(
+                    "Барысын CSV түрінде экспорттау",
+                    "Экспорт хода выполнения CSV",
+                    "Export progress CSV",
+                  )}
+                </button>
+                <p className="content-note">
+                  {l(
+                    "Экспортта қатысушы идентификаторлары бар. Тек рұқсатты жерде сақтаңыз. Мәтін жауаптары қосылмайды; үлгерім бағасы есептелмейді.",
+                    "Экспорт содержит идентификаторы участников. Храните только в разрешённом месте. Текстовые ответы не включаются; оценки успеваемости не вычисляются.",
+                    "Export includes member identifiers. Store only in an approved location. Responses are excluded; no achievement grades are inferred.",
+                  )}
+                </p>
+              </section>
               <p>
                 {l("Қатысушылар саны", "Участников", "Members")}:{" "}
                 {c.members.length}
@@ -442,6 +690,91 @@ export default function Classroom() {
             {a.dueAt && <p>{new Date(a.dueAt).toLocaleString(state.locale)}</p>}
             <p className="whitespace-pre-wrap mt-3">{a.instructions}</p>
             <p className="whitespace-pre-wrap mt-3">{a.rubric}</p>
+            {teacher && a.work.every((w) => w.version === 0) && (
+              <details className="mt-4">
+                <summary>
+                  {l(
+                    "Жұмыс басталғанға дейін тапсырманы өзгерту",
+                    "Изменить задание до начала работы",
+                    "Edit assignment before work starts",
+                  )}
+                </summary>
+                <form
+                  className="grid gap-3 mt-3"
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    const f = new FormData(e.currentTarget);
+                    void act(async () => {
+                      const due = String(f.get("due") ?? "");
+                      const { error } = await supabase!.rpc("edit_assignment", {
+                        p_assignment: a.id,
+                        p_title: f.get("title"),
+                        p_instructions: f.get("instructions"),
+                        p_rubric: f.get("rubric"),
+                        p_due: due ? new Date(due).toISOString() : null,
+                      });
+                      if (error) throw error;
+                    });
+                  }}
+                >
+                  <label className="field">
+                    {l("Атауы", "Название", "Title")}
+                    <input
+                      name="title"
+                      required
+                      maxLength={300}
+                      defaultValue={a.title}
+                    />
+                  </label>
+                  <label className="field">
+                    {l("Нұсқаулық", "Инструкция", "Instructions")}
+                    <textarea
+                      name="instructions"
+                      required
+                      maxLength={20000}
+                      defaultValue={a.instructions}
+                    />
+                  </label>
+                  <label className="field">
+                    {l("Бағалау өлшемдері", "Критерии", "Rubric")}
+                    <textarea
+                      name="rubric"
+                      required
+                      maxLength={10000}
+                      defaultValue={a.rubric}
+                    />
+                  </label>
+                  <label className="field">
+                    {l(
+                      "Мерзім (құрылғы уақыты)",
+                      "Срок (время устройства)",
+                      "Due (device time)",
+                    )}
+                    <input
+                      name="due"
+                      type="datetime-local"
+                      defaultValue={
+                        a.dueAt
+                          ? new Date(
+                              Date.parse(a.dueAt) -
+                                new Date(a.dueAt).getTimezoneOffset() * 60000,
+                            )
+                              .toISOString()
+                              .slice(0, 16)
+                          : ""
+                      }
+                    />
+                  </label>
+                  <button disabled={busy} className="underline py-3">
+                    {l(
+                      "Өзгерістерді сақтау",
+                      "Сохранить изменения",
+                      "Save changes",
+                    )}
+                  </button>
+                </form>
+              </details>
+            )}
             {a.work.map((w, i) => {
               const key = `${a.id}/${w.studentId}/${w.version}`;
               const value = texts[key] ?? (teacher ? w.feedback : w.response);

@@ -48,7 +48,13 @@ const initial: Saved = {
   completed: [],
   privateTopics: [],
 };
-export default function SchoolLearning({ bookId }: { bookId: string }) {
+export default function SchoolLearning({
+  bookId,
+  launchLessonId,
+}: {
+  bookId: string;
+  launchLessonId?: string;
+}) {
   const [saved, setSaved] = useState<Saved>(initial),
     [ready, setReady] = useState(false),
     [error, setError] = useState(""),
@@ -59,6 +65,17 @@ export default function SchoolLearning({ bookId }: { bookId: string }) {
     [privateTopic, setPrivateTopic] = useState("");
   const [reviewUnits, setReviewUnits] = useState<string[]>([]);
   const key = `til-school-learning-v1:${bookId}`;
+  useEffect(() => {
+    if (
+      ready &&
+      launchLessonId &&
+      schoolLessons.some((l) => l.id === launchLessonId && l.bookId === bookId)
+    ) {
+      setSaved((s) => ({ ...s, mode: "book", lessonId: launchLessonId }));
+      setMode("book");
+      setChecked(false);
+    }
+  }, [ready, launchLessonId, bookId]);
   useEffect(() => {
     setReady(false);
     setSaved(initial);

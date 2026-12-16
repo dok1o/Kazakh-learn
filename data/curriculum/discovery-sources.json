@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "observedOn": "2026-10-20",
-  "dateWarning": "Some returned official pages contain dates later than the environment date. Treat future-dated amendments as evidence requiring date/effectivity review, not as currently effective law.",
+  "dateWarning": "Observation date is 2026-10-20 (session date); do not infer current admission from ministry electronic-book indexes. Future-dated amendments require separate effectivity verification.",
   "sources": [
     {
       "url": "https://www.gov.kz/org/edu/documents/details/892700?lang=ru",
@@ -273,6 +273,229 @@
       "kind": "search-outcome",
       "query": "site.atamura.kz \"10\" \"Дәулетбекова\" \"2019\"",
       "observation": "Publisher teacher-method guide found with different author form Юсуп rather than catalogue Рай. Not the textbook; do not merge or confirm record216-6b80a03080bf6807."
+    },
+    {
+      "url": "https://free.atamura.kz/?mbdb_book=%D2%9B%D0%B0%D0%B7%D0%B0%D2%9B-%D1%82%D1%96%D0%BB%D1%96-%D2%9B%D0%B3%D0%B1",
+      "kind": "publisher-or-ministry-observation",
+      "relatedCatalogueId": "216-dfdb75e873ad56db",
+      "observation": "Publisher grade10 humanities page names Ж.Қ.Балтабаева,Е.О.Арын,Г.Ы.Әбдіраман;open4392EPUB linked. Ministry chunk5–6 matches2019. EPUB/year title page and TOC not extracted.",
+      "observedOn": "2026-10-20",
+      "currentAdmissionConfirmed": false
+    },
+    {
+      "url": "https://free.atamura.kz/?mbdb_book=%D2%9B%D0%B0%D0%B7%D0%B0%D2%9B-%D1%82%D1%96%D0%BB%D1%96-%D0%B6%D0%BC%D0%B1",
+      "kind": "publisher-or-ministry-observation",
+      "relatedCatalogueId": "216-6b80a03080bf6807",
+      "observation": "Publisher grade10 STEM page names Ж.Дәулетбекова,Қ.Рай,Л.Жұмекенова;4409EPUB linked. Ministry chunk6 matches2019. Direct EPUB fetch returnedHTTP500; no TOC. Method guide Юсуп must not replace textbook Рай.",
+      "observedOn": "2026-10-20",
+      "currentAdmissionConfirmed": false
+    },
+    {
+      "url": "https://free.atamura.kz/?mbdb_book=%D2%9B%D0%B0%D0%B7%D0%B0%D2%9B-%D3%99%D0%B4%D0%B5%D0%B1%D0%B8%D0%B5%D1%82%D1%96-%D2%9B%D0%B3%D0%B1",
+      "kind": "publisher-or-ministry-observation",
+      "relatedCatalogueId": "216-8af4285f335ae86c",
+      "observation": "Publisher grade10 humanities page names А.С.Ақтанова,А.К.Жундибаева,Л.К.Жүмекенова;4413EPUB linked.",
+      "observedOn": "2026-10-20",
+      "currentAdmissionConfirmed": false
+    },
+    {
+      "url": "https://free.atamura.kz/?mbdb_book=%D2%9B%D0%B0%D0%B7%D0%B0%D2%9B-%D3%99%D0%B4%D0%B5%D0%B1%D0%B8%D0%B5%D1%82%D1%96-%D0%B6%D0%BC%D0%B1",
+      "kind": "publisher-or-ministry-observation",
+      "relatedCatalogueId": "216-8af4285f335ae86c",
+      "observation": "Publisher grade10 STEM same authors,4410EPUB. Track editions distinct;year2019 from ministry chunk6 only. No complete TOCs.",
+      "observedOn": "2026-10-20",
+      "currentAdmissionConfirmed": false
+    },
+    {
+      "url": "https://www.gov.kz/org/edu/press/article/details/98056?directionId=3599&lang=kk",
+      "kind": "publisher-or-ministry-observation",
+      "relatedCatalogueId": "216-2173d4aca182694a",
+      "observation": "Chunk6 individually matches grade10 Жазушы2019 four authors С.Қасқабасов,Р.Әлмұханова,Е.Раушанов,Қ.Қайырбай and separate humanities blog49/STEM blog50. Both HTTP publisher URLs failed fetch;HTTPS blog49 also failed. Secondary search names Тиынтай instead of Қайырбай;not merged. No TOC;not yet exhausted all legal alternatives.",
+      "observedOn": "2026-10-20",
+      "currentAdmissionConfirmed": false
+    },
+    {
+      "url": "https://mektep.kz/catalog/show/kazak_tili_men_adebieti_10",
+      "kind": "publisher-or-ministry-observation",
+      "relatedCatalogueId": "216-ru-10-2019-6",
+      "observation": "Publisher grade10 Russian-medium textbook2019;Г.Косымова,Ш.Ерхожина,Г.Каримова;216pages;ISBN978-601-07-1101-3. No TOC.",
+      "observedOn": "2026-10-20",
+      "currentAdmissionConfirmed": false
+    },
+    {
+      "url": "https://free.atamura.kz/?mbdb_book=%D2%9B%D0%B0%D0%B7%D0%B0%D2%9B-%D3%99%D0%B4%D0%B5%D0%B1%D0%B8%D0%B5%D1%82%D1%96-5",
+      "kind": "publisher-or-ministry-observation",
+      "relatedCatalogueId": "216-131edf92dae8e2bb",
+      "observation": "Publisher grade9 literature page confirms three authors Ақтанова/Жундибаева/Жүмекенова;4351EPUB linked. Ministry chunk5 matches2019. Not2026 four-author edition.",
+      "observedOn": "2026-10-20",
+      "currentAdmissionConfirmed": false
+    },
+    {
+      "url": "https://free.atamura.kz/?mbdb_book=%D2%9B%D0%B0%D0%B7%D0%B0%D2%9B-%D1%82%D1%96%D0%BB%D1%96-5",
+      "kind": "publisher-or-ministry-observation",
+      "relatedCatalogueId": "216-1dcd3b04eec4110b",
+      "observation": "Publisher grade9 language page Ж.Дәулетбекова,А.Раундина,М.Дусимбаева;4350EPUB linked. Ministry chunk4 matches2019. Not2026 four-author edition.",
+      "observedOn": "2026-10-20",
+      "currentAdmissionConfirmed": false
+    },
+    {
+      "url": "https://mektep.kz/2c81",
+      "kind": "publisher-or-ministry-observation",
+      "relatedCatalogueId": "216-138aaa2a59b6aaec",
+      "observation": "Publisher grade9 language2019 page links EPUB.",
+      "observedOn": "2026-10-20",
+      "currentAdmissionConfirmed": false
+    },
+    {
+      "url": "https://mektep.kz/userfiles/2dcdfbfe10392799be821a7f84f932c7.epub",
+      "kind": "publisher-or-ministry-observation",
+      "relatedCatalogueId": "216-138aaa2a59b6aaec",
+      "observation": "EPUB chunk0 title/copyright confirms М.Мамаева,Ж.Мұқашова;2019;144pages;ISBN978-601-07-1083-2. Chunks31–32 of33 contain complete teaching TOC:9sections,36headings. Metadata retained in confirmed-contents.json. Printed TOC chapter8 p93 conflicts with href anchor94;discrepancy retained. No textbook passages imported; no independent human review/current admission/full learning route inferred.",
+      "observedOn": "2026-10-20",
+      "currentAdmissionConfirmed": false
+    },
+    {
+      "url": "https://mektep.kz/f921",
+      "kind": "publisher-or-ministry-observation",
+      "relatedCatalogueId": "216-7a0fddf8a637f104",
+      "observation": "Publisher grade9 literature2019 page links f1366fe8e83926ebdb4892a4ccff4be8.epub. Ministry chunk5 names Б.Керімбекова/Ж.Мұқанова. EPUB not yet inspected;not2026 three-author edition.",
+      "observedOn": "2026-10-20",
+      "currentAdmissionConfirmed": false
+    },
+    {
+      "url": "https://www.armanpv.com/_files/ugd/f18fa9_b66c88355015413e99dc4bfaa8088c51.pdf",
+      "kind": "publisher-or-ministry-observation",
+      "relatedCatalogueId": "216-456942fd19dc12ee",
+      "observation": "Publisher PDF chunk0:Т.Н.Ермекова,К.Ә.Бертілеуова,Р.А.Абишева;grade9;2019;240pages;ISBN978-601-318-200-1. Preface nine-theme list not complete TOC.",
+      "observedOn": "2026-10-20",
+      "currentAdmissionConfirmed": false
+    },
+    {
+      "url": "https://www.armanpv.com/_files/ugd/f18fa9_93e4711924b0435383ca3af65f25eebe.pdf",
+      "kind": "publisher-or-ministry-observation",
+      "relatedCatalogueId": "216-2627776259e0b29c",
+      "observation": "Publisher PDF chunk0:С.Ч.Тұрсынғалиева,Г.Д.Рыскелдиева;grade9 literature2019;272pages;ISBN978-601-318-203-2. Not2026 three-author edition. No complete TOC.",
+      "observedOn": "2026-10-20",
+      "currentAdmissionConfirmed": false
+    },
+    {
+      "url": "https://www.gov.kz/org/edu/press/article/details/98056?directionId=3599&lang=kk",
+      "kind": "publisher-or-ministry-observation",
+      "relatedCatalogueId": "216-54898966650891c4",
+      "observation": "Chunk5 specifically names grade9 literature Жазушы2019;С.Қасқабасов,Р.Әлмұханова,Е.Раушанов,Қ.Қайырбай and links blog46-aza-debieti-10. Title/TOC not yet fetched;do not infer grade10 from URL suffix.",
+      "observedOn": "2026-10-20",
+      "currentAdmissionConfirmed": false
+    },
+    {
+      "url": "https://www.gov.kz/org/edu/press/article/details/98056?directionId=3599&lang=kk",
+      "kind": "publisher-or-ministry-observation",
+      "relatedCatalogueId": "216-1d9f8f96b0cfcab4",
+      "observation": "Chunk4 individually matches grade8 2018 Атамұра literature Ақтанова/Жүндібаева/Жұмекенова;link free.atamura.kz қазақ-әдебиеті-4. Bibliographic lead only;not full TOC/current admission. Publisher/index inspection and complete structure processing remain queued.",
+      "observedOn": "2026-10-20",
+      "currentAdmissionConfirmed": false
+    },
+    {
+      "url": "https://www.gov.kz/org/edu/press/article/details/98056?directionId=3599&lang=kk",
+      "kind": "publisher-or-ministry-observation",
+      "relatedCatalogueId": "216-4857358dacae36e6",
+      "observation": "Chunk4 individually matches grade8 2018 Мектеп literature Дәрібаев/Орда/Сатылова;link https://mektep.kz/4372. Bibliographic lead only;not full TOC/current admission. Publisher/index inspection and complete structure processing remain queued.",
+      "observedOn": "2026-10-20",
+      "currentAdmissionConfirmed": false
+    },
+    {
+      "url": "https://www.gov.kz/org/edu/press/article/details/98056?directionId=3599&lang=kk",
+      "kind": "publisher-or-ministry-observation",
+      "relatedCatalogueId": "216-6308ddd6e6c93084",
+      "observation": "Chunk4 individually matches grade8 2018 Арман-ПВ literature Зайкенова/Тұрсынғалиева;link https://www.armanpv.com/8-klass. Bibliographic lead only;not full TOC/current admission. Publisher/index inspection and complete structure processing remain queued.",
+      "observedOn": "2026-10-20",
+      "currentAdmissionConfirmed": false
+    },
+    {
+      "url": "https://www.gov.kz/org/edu/press/article/details/98056?directionId=3599&lang=kk",
+      "kind": "publisher-or-ministry-observation",
+      "relatedCatalogueId": "216-82c24ecd90427f35",
+      "observation": "Chunk4 individually matches grade8 2018 Атамұра language Әрінова/Молдасан/Байшағырова;link free.atamura.kz қазақ-тілі-4. Bibliographic lead only;not full TOC/current admission. Publisher/index inspection and complete structure processing remain queued.",
+      "observedOn": "2026-10-20",
+      "currentAdmissionConfirmed": false
+    },
+    {
+      "url": "https://www.gov.kz/org/edu/press/article/details/98056?directionId=3599&lang=kk",
+      "kind": "publisher-or-ministry-observation",
+      "relatedCatalogueId": "216-a85ebcfd38ff8229",
+      "observation": "Chunk4 individually matches grade8 2018 Жазушы literature Қасқабасов/Әлмұханова/Раушанов/Қайырбай;link http://zhazushy.kz/blog/122-aza-debieti-7. Bibliographic lead only;not full TOC/current admission. Publisher/index inspection and complete structure processing remain queued.",
+      "observedOn": "2026-10-20",
+      "currentAdmissionConfirmed": false
+    },
+    {
+      "url": "https://www.gov.kz/org/edu/press/article/details/98056?directionId=3599&lang=kk",
+      "kind": "publisher-or-ministry-observation",
+      "relatedCatalogueId": "216-b47da20a36a35373",
+      "observation": "Chunk4 individually matches grade8 2018 Арман-ПВ language Ермекова/Ерхожина/Тоқбаева;link https://www.armanpv.com/8-klass. Bibliographic lead only;not full TOC/current admission. Publisher/index inspection and complete structure processing remain queued.",
+      "observedOn": "2026-10-20",
+      "currentAdmissionConfirmed": false
+    },
+    {
+      "url": "https://www.gov.kz/org/edu/press/article/details/98056?directionId=3599&lang=kk",
+      "kind": "publisher-or-ministry-observation",
+      "relatedCatalogueId": "216-e9a7820a9e392c75",
+      "observation": "Chunk4 individually matches grade8 2018 Мектеп language Қапалбек/Омарова/Закиряева/Абнасырова;link https://mektep.kz/dd73. Bibliographic lead only;not full TOC/current admission. Publisher/index inspection and complete structure processing remain queued.",
+      "observedOn": "2026-10-20",
+      "currentAdmissionConfirmed": false
+    },
+    {
+      "url": "https://free.atamura.kz/?mbdb_book=%d2%9b%d0%b0%d0%b7%d0%b0%d2%9b-%d1%82%d1%96%d0%bb%d1%96-4",
+      "kind": "publisher-or-ministry-observation",
+      "grade": 8,
+      "textbookId": "216-82c24ecd90427f35",
+      "observedOn": "2026-10-20",
+      "observation": "Publisher explicitly names grade8 and Б.Әрінова/Қ.Молдасан/А.Байшағырова; offered EPUB filename3505_1-128_Kaz_tili_8kl_kaz_2018.epub. Cover link observed, reuse permission not established; no TOC inspection."
+    },
+    {
+      "url": "https://free.atamura.kz/?mbdb_book=%d2%9b%d0%b0%d0%b7%d0%b0%d2%9b-%d3%99%d0%b4%d0%b5%d0%b1%d0%b8%d0%b5%d1%82%d1%96-4",
+      "kind": "publisher-or-ministry-observation",
+      "grade": 8,
+      "textbookId": "216-1d9f8f96b0cfcab4",
+      "observedOn": "2026-10-20",
+      "observation": "Publisher explicitly names grade8 literature А.С.Ақтанова/А.К.Жундибаева/Л.К.Жүмекенова. Public EPUB offered, not yet processed. Ministry document892700 kk chunk4 lists2018; publisher page itself no year."
+    },
+    {
+      "url": "https://mektep.kz/4372",
+      "kind": "publisher-or-ministry-observation",
+      "grade": 8,
+      "textbookId": "216-4857358dacae36e6",
+      "observedOn": "2026-10-20",
+      "observation": "Publisher title grade8 literature2018; EPUB d6f62009cfe1c48ba8e89b08306fe5c1.epub openly linked. Authors С.Дәрібаев/Г.Орда/А.Сатылова in ministry892700 kk chunk4. EPUB title/TOC not processed."
+    },
+    {
+      "url": "https://mektep.kz/userfiles/c965235d1f08dfea429766bbd823b564.epub",
+      "kind": "publisher-or-ministry-observation",
+      "grade": 8,
+      "textbookId": "216-e9a7820a9e392c75",
+      "observedOn": "2026-10-20",
+      "observation": "Publisher EPUB chunks0,47,48 inspected:8language,2018,Б.Қапалбек/А.Омарова/Г.Закиряева/Г.Абнасырова,200pp,ISBN978-601-07-0952-2. Nine sections visible; TOC beginning chunk46 not yet inspected; several printed pages disagree with anchors. No complete structure claim."
+    },
+    {
+      "url": "https://www.armanpv.com/_files/ugd/f18fa9_980a66e70ac745d89d8ec4960a7f54ca.pdf",
+      "kind": "publisher-or-ministry-observation",
+      "grade": 8,
+      "textbookId": "216-b47da20a36a35373",
+      "observedOn": "2026-10-20",
+      "observation": "Publisher PDF chunk0:8language2018,Т.Н.Ермекова/Ш.Л.Ерхожина/А.Е.Тоқбаева,256pp,ISBN978-601-318-123-3. Only preview first30pages; damaged extraction; TOC not confirmed."
+    },
+    {
+      "url": "https://www.gov.kz/org/edu/documents/details/892700?lang=kk",
+      "kind": "publisher-or-ministry-observation",
+      "grade": 8,
+      "textbookId": "216-a85ebcfd38ff8229",
+      "observedOn": "2026-10-20",
+      "observation": "Ministry chunk4 links https://zhazushy.kz/images/2024/19/ka8.pdf for2018 literature С.Қасқабасов/Р.Әлмұханова/Е.Раушанов/Қ.Қайырбай; direct permitted PDF fetch failed. No contents/edition confirmation from publisher."
+    },
+    {
+      "url": "https://zhazushy.kz/images/2024/19/ka9.pdf",
+      "kind": "publisher-fetch-failure",
+      "grade": 9,
+      "observedOn": "2026-10-20",
+      "observation": "Actual link from ministry892700 kk chunk5; fetch failed. Link not contents proof."
     }
   ]
 }

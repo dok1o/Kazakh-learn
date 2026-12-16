@@ -1,0 +1,247 @@
+[
+  {
+    "bookId": "216-138aaa2a59b6aaec",
+    "title": "Қазақ тілі",
+    "grade": 9,
+    "authors": [
+      "М. Мамаева",
+      "Ж. Мұқашова"
+    ],
+    "publisher": "Мектеп",
+    "year": 2019,
+    "isbn": "978-601-07-1083-2",
+    "pages": 144,
+    "source": "https://mektep.kz/userfiles/2dcdfbfe10392799be821a7f84f932c7.epub",
+    "observedOn": "2026-10-20",
+    "locator": "EPUB title/copyright and contents pp141–142;fetch_page chunks0,31,32 of33",
+    "tocScope": "complete-teaching-contents-nine-sections-36-headings",
+    "reviewStatus": "extracted-pending-independent-review",
+    "currentAdmissionConfirmed": false,
+    "officialObjectiveMappingConfirmed": false,
+    "fullYearLearningCoverage": false,
+    "notes": [
+      "Only title/TOC metadata retained; no copyrighted passages imported.",
+      "TOC page numbers are printed locators, not lesson numbers; chapter8 religious-concord EPUB anchor points94 while printed TOC93.",
+      "Original support lessons practise related skills only; they do not replace textbook themes, official objectives or the full course."
+    ],
+    "sections": [
+      {
+        "title": "Стилистика. Мәңгілік Ел – мұратым",
+        "entries": [
+          {
+            "title": "Мәңгілік ел және тәуелсіз Қазақстан",
+            "page": 5
+          },
+          {
+            "title": "Білімді ұрпақ – іргелі елдің кепілі",
+            "page": 9
+          },
+          {
+            "title": "Тәуелсіздіктің тұғыры болар тұлғалар",
+            "page": 14
+          },
+          {
+            "title": "Қорытынды сабақ",
+            "page": 17
+          }
+        ],
+        "supportLessonIds": [
+          "til-g9-style-change",
+          "til-g9-two-reports"
+        ]
+      },
+      {
+        "title": "Стилистика. Жаһандану мәселелері",
+        "entries": [
+          {
+            "title": "Жаһандану және ел тағдыры",
+            "page": 20
+          },
+          {
+            "title": "Жаһанданудың мәдени үрдістерге әсері",
+            "page": 23
+          },
+          {
+            "title": "Қазіргі жаһандық мәселелер",
+            "page": 27
+          },
+          {
+            "title": "Қорытынды сабақ",
+            "page": 30
+          }
+        ],
+        "supportLessonIds": [
+          "til-g9-style-change"
+        ]
+      },
+      {
+        "title": "Синтаксис. Тәуелсіздік жылдарындағы Қазақстан. ЭКСПО-2017",
+        "entries": [
+          {
+            "title": "Тәуелсіздік – ел мұраты",
+            "page": 32
+          },
+          {
+            "title": "Тәуелсіздік жылдарындағы жетістіктер",
+            "page": 36
+          },
+          {
+            "title": "ЭКСПО-2017 көрмесінің маңызы",
+            "page": 39
+          },
+          {
+            "title": "Қорытынды сабақ",
+            "page": 42
+          }
+        ],
+        "supportLessonIds": [
+          "til-g9-sentence-conditions"
+        ]
+      },
+      {
+        "title": "Синтаксис. Адам құқығы мен бостандығы",
+        "entries": [
+          {
+            "title": "Бостандықта өмір сүру – әр адамның арманы",
+            "page": 44
+          },
+          {
+            "title": "Адам құқықтарының жалпыға ортақ Декларациясы",
+            "page": 47
+          },
+          {
+            "title": "Бала және жастар құқығы",
+            "page": 50
+          },
+          {
+            "title": "Қорытынды сабақ",
+            "page": 53
+          }
+        ],
+        "supportLessonIds": [
+          "til-g9-urban-access",
+          "til-g9-interview-silence"
+        ]
+      },
+      {
+        "title": "Синтаксис. Отбасы және демографиялық өзгеріс",
+        "entries": [
+          {
+            "title": "Демография – ұлт тағдыры",
+            "page": 55
+          },
+          {
+            "title": "Қазақстандағы және әлемдегі демографиялық ахуал",
+            "page": 58
+          },
+          {
+            "title": "Отбасы тәрбиесінің бала дамуында алатын орны",
+            "page": 61
+          },
+          {
+            "title": "Қорытынды сабақ",
+            "page": 63
+          }
+        ],
+        "supportLessonIds": [
+          "til-g9-sentence-conditions"
+        ]
+      },
+      {
+        "title": "Синтаксис. Биотехнология және гендік инженерия келешегі",
+        "entries": [
+          {
+            "title": "Биотехнологияның негізгі бағыттары және отандық жетістіктері",
+            "page": 66
+          },
+          {
+            "title": "Гендік инженерияның пайда болуы және ген инженериясы шешетін мәселелер",
+            "page": 70
+          },
+          {
+            "title": "Гендік модификацияланған өнімдер",
+            "page": 72
+          },
+          {
+            "title": "Қорытынды сабақ",
+            "page": 75
+          }
+        ],
+        "supportLessonIds": [
+          "til-g9-two-reports"
+        ]
+      },
+      {
+        "title": "Синтаксис. Бұқаралық ақпарат құралдары",
+        "entries": [
+          {
+            "title": "Газет-журналдардың адам өміріндегі орны",
+            "page": 78
+          },
+          {
+            "title": "Радио және теледидардың пайдасы мен зияны",
+            "page": 81
+          },
+          {
+            "title": "Ғаламтор желісінің мүмкіндіктері",
+            "page": 84
+          },
+          {
+            "title": "Қорытынды сабақ",
+            "page": 86
+          }
+        ],
+        "supportLessonIds": [
+          "til-g9-interview-silence",
+          "til-g9-literary-choice"
+        ]
+      },
+      {
+        "title": "Синтаксис. Әлемдегі қақтығыстар және бейбітшілік",
+        "entries": [
+          {
+            "title": "Әлем назарын өзіне аудартқан қақтығыстар",
+            "page": 90
+          },
+          {
+            "title": "Дінаралық келісім – қоғам тұрақтылығының кепілі",
+            "page": 93
+          },
+          {
+            "title": "Бейбітшілік – әлем халқының арманы",
+            "page": 98
+          },
+          {
+            "title": "Қорытынды сабақ",
+            "page": 101
+          }
+        ],
+        "supportLessonIds": [
+          "til-g9-sentence-conditions"
+        ]
+      },
+      {
+        "title": "Пунктуация. Табиғи ресурстарды тиімді пайдалану",
+        "entries": [
+          {
+            "title": "Сарқылатын және сарқылмайтын табиғи ресурстар",
+            "page": 105
+          },
+          {
+            "title": "Табиғи ресурстың жай-күйі",
+            "page": 109
+          },
+          {
+            "title": "Қазақстандағы ерекше қорғалатын табиғи аумақтар",
+            "page": 113
+          },
+          {
+            "title": "Қорытынды сабақ",
+            "page": 117
+          }
+        ],
+        "supportLessonIds": []
+      }
+    ]
+  }
+]

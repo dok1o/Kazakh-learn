@@ -8,7 +8,8 @@ import { p } from "@/lib/product-i18n";
 
 export default function Account() {
   const { state, patch } = useStore();
-  const ru = state.locale === "ru";
+  const t = (kk: string, ru: string, en: string) =>
+    state.locale === "kk" ? kk : state.locale === "ru" ? ru : en;
   const [session, setSession] = useState<Session | null>(null);
   const [mode, setMode] = useState<"login" | "signup" | "reset" | "update">(
     "login",
@@ -21,11 +22,19 @@ export default function Account() {
   useEffect(() => {
     if (!supabase) return;
     supabase.auth.getSession().then(({ data, error }) => {
-      if (error) setMessage(error.message);
+      if (error)
+        setMessage(
+          t(
+            "Сессия оқылмады. Қайта кіріңіз.",
+            "Не удалось прочитать сессию. Войдите заново.",
+            "Could not read session. Sign in again.",
+          ),
+        );
       setSession(data.session);
     });
     const { data } = supabase.auth.onAuthStateChange((event, s) => {
       setSession(s);
+      setCloudExists(null);
       if (event === "PASSWORD_RECOVERY") setMode("update");
     });
     return () => data.subscription.unsubscribe();
@@ -35,8 +44,14 @@ export default function Account() {
     setMessage("");
     try {
       await fn();
-    } catch (e) {
-      setMessage(e instanceof Error ? e.message : "Service unavailable");
+    } catch {
+      setMessage(
+        t(
+          "Әрекет орындалмады. Қосылымды, кіру деректерін және аккаунт рұқсатын тексеріп, қайталаңыз.",
+          "Действие не выполнено. Проверьте соединение, данные входа и права аккаунта; повторите попытку.",
+          "Action failed. Check connection, sign-in details and account permissions, then retry.",
+        ),
+      );
     } finally {
       setBusy(false);
     }
@@ -47,9 +62,11 @@ export default function Account() {
         <p className="eyebrow">TIL / ACCOUNT</p>
         <h1 className="editorial-title mt-3">{p(state.locale, "account")}</h1>
         <p className="notice mt-8">
-          {ru
-            ? "Облачное подключение не настроено. Вход через Google и email станет доступен после подключения Supabase владельцем платформы. Ваши уроки и словарь продолжают сохраняться локально. Это не регистрация в облаке."
-            : "Cloud access is not configured. Google and email sign-in require the operator to connect Supabase. Lessons and your notebook continue to work locally. No cloud account is created in this mode."}
+          {t(
+            "Бұлттық қосылым бапталмаған. Google және электрондық пошта арқылы кіру платформа иесі Supabase-ті қосқаннан кейін қолжетімді болады. Сабақтар мен сөздік осы құрылғыда сақтала береді. Бұл режим бұлтта аккаунт ашпайды.",
+            "Облачное подключение не настроено. Вход через Google и email станет доступен после подключения Supabase владельцем платформы. Ваши уроки и словарь продолжают сохраняться локально. Это не регистрация в облаке.",
+            "Cloud access is not configured. Google and email sign-in require the operator to connect Supabase. Lessons and your notebook continue to work locally. No cloud account is created in this mode.",
+          )}
         </p>
       </div>
     );
@@ -84,12 +101,12 @@ export default function Account() {
               if (result.error) throw result.error;
               setMessage(
                 mode === "signup" || mode === "reset"
-                  ? ru
-                    ? "Проверьте вашу почту."
-                    : "Check your email."
-                  : ru
-                    ? "Готово."
-                    : "Done.",
+                  ? t(
+                      "Электрондық поштаңызды тексеріңіз.",
+                      "Проверьте вашу почту.",
+                      "Check your email.",
+                    )
+                  : t("Дайын.", "Готово.", "Done."),
               );
             });
           }}
@@ -103,22 +120,20 @@ export default function Account() {
                 className={mode === m ? "underline" : "text-ink2"}
               >
                 {m === "login"
-                  ? ru
-                    ? "Вход"
-                    : "Sign in"
+                  ? t("Кіру", "Вход", "Sign in")
                   : m === "signup"
-                    ? ru
-                      ? "Регистрация"
-                      : "Sign up"
-                    : ru
-                      ? "Восстановить пароль"
-                      : "Reset password"}
+                    ? t("Тіркелу", "Регистрация", "Sign up")
+                    : t(
+                        "Құпиясөзді қалпына келтіру",
+                        "Восстановить пароль",
+                        "Reset password",
+                      )}
               </button>
             ))}
           </div>
           {mode !== "update" && (
             <label className="field">
-              Email
+              {t("Электрондық пошта", "Электронная почта", "Email")}
               <input
                 type="email"
                 autoComplete="email"
@@ -131,9 +146,11 @@ export default function Account() {
           )}
           {mode !== "reset" && (
             <label className="field">
-              {ru
-                ? "Пароль (не менее 12 символов)"
-                : "Password (at least 12 characters)"}
+              {t(
+                "Құпиясөз (кемінде 12 таңба)",
+                "Пароль (не менее 12 символов)",
+                "Password (at least 12 characters)",
+              )}
               <input
                 type="password"
                 autoComplete={
@@ -148,7 +165,7 @@ export default function Account() {
             </label>
           )}
           <button disabled={busy} className="btn-3d btn-Forest py-3">
-            {ru ? "Продолжить" : "Continue"}
+            {t("Жалғастыру", "Продолжить", "Continue")}
           </button>
           <button
             type="button"
@@ -171,9 +188,11 @@ export default function Account() {
         <div className="mt-8 grid gap-5">
           <p>{session.user.email}</p>
           <p className="notice">
-            {ru
-              ? "Перенос гостевой истории — только по вашему запросу. Оригинал til-state-v1 не удаляется. Снимок не является подтверждённой школьной успеваемостью."
-              : "Guest history transfer is opt-in. The original til-state-v1 backup is retained. A personal snapshot is not verified school assessment data."}
+            {t(
+              "Қонақ тарихы тек сіздің сұрауыңызбен көшіріледі. Бастапқы til-state-v1 жойылмайды. Көшірме расталған мектеп бағалауы емес.",
+              "Перенос гостевой истории — только по вашему запросу. Оригинал til-state-v1 не удаляется. Снимок не является подтверждённой школьной успеваемостью.",
+              "Guest history transfer is opt-in. The original til-state-v1 backup is retained. A personal snapshot is not verified school assessment data.",
+            )}
           </p>
           <button
             disabled={busy}
@@ -189,17 +208,25 @@ export default function Account() {
                 setCloudExists(!!data);
                 setMessage(
                   data
-                    ? ru
-                      ? "В облаке уже есть история. Можно восстановить её; перезапись отключена для защиты данных."
-                      : "A cloud snapshot exists. Restore it below; overwriting is disabled to protect existing data."
-                    : ru
-                      ? "Облачного снимка нет. Можно перенести локальную историю."
-                      : "No cloud snapshot yet. You can transfer local history.",
+                    ? t(
+                        "Бұлтта тарих бар. Оны қалпына келтіруге болады; деректерді қорғау үшін үстінен жазу өшірілген.",
+                        "В облаке уже есть история. Можно восстановить её; перезапись отключена для защиты данных.",
+                        "A cloud snapshot exists. Restore it below; overwriting is disabled to protect existing data.",
+                      )
+                    : t(
+                        "Бұлттық көшірме жоқ. Құрылғыдағы тарихты көшіруге болады.",
+                        "Облачного снимка нет. Можно перенести локальную историю.",
+                        "No cloud snapshot yet. You can transfer local history.",
+                      ),
                 );
               })
             }
           >
-            {ru ? "Проверить облачную историю" : "Check cloud history"}
+            {t(
+              "Бұлттағы тарихты тексеру",
+              "Проверить облачную историю",
+              "Check cloud history",
+            )}
           </button>
           {cloudExists === false && (
             <button
@@ -213,14 +240,20 @@ export default function Account() {
                   if (error) throw error;
                   setCloudExists(true);
                   setMessage(
-                    ru
-                      ? "История перенесена один раз. Дубликаты не созданы."
-                      : "History transferred once. No duplicate records created.",
+                    t(
+                      "Тарих бір рет көшірілді. Қайталанған жазбалар жасалмады.",
+                      "История перенесена один раз. Дубликаты не созданы.",
+                      "History transferred once. No duplicate records created.",
+                    ),
                   );
                 })
               }
             >
-              {ru ? "Перенести гостевую историю" : "Transfer guest history"}
+              {t(
+                "Қонақ тарихын көшіру",
+                "Перенести гостевую историю",
+                "Transfer guest history",
+              )}
             </button>
           )}
           {cloudExists && (
@@ -231,9 +264,11 @@ export default function Account() {
                 action(async () => {
                   if (
                     !window.confirm(
-                      ru
-                        ? "Заменить локальную историю облачным снимком?"
-                        : "Replace local history with the cloud snapshot?",
+                      t(
+                        "Құрылғыдағы тарихты бұлттық көшірмемен алмастыру керек пе?",
+                        "Заменить локальную историю облачным снимком?",
+                        "Replace local history with the cloud snapshot?",
+                      ),
                     )
                   )
                     return;
@@ -249,16 +284,20 @@ export default function Account() {
                   );
                   patch(migrateState(data.payload, DEFAULT_STATE));
                   setMessage(
-                    ru
-                      ? "Восстановлено. Локальная резервная копия сохранена."
-                      : "Restored. A local backup was retained.",
+                    t(
+                      "Қалпына келтірілді. Құрылғыдағы сақтық көшірме сақталды.",
+                      "Восстановлено. Локальная резервная копия сохранена.",
+                      "Restored. A local backup was retained.",
+                    ),
                   );
                 })
               }
             >
-              {ru
-                ? "Восстановить снимок на устройстве"
-                : "Restore snapshot to this device"}
+              {t(
+                "Көшірмені осы құрылғыда қалпына келтіру",
+                "Восстановить снимок на устройстве",
+                "Restore snapshot to this device",
+              )}
             </button>
           )}
           <button
@@ -272,7 +311,7 @@ export default function Account() {
               })
             }
           >
-            {ru ? "Выйти" : "Sign out"}
+            {t("Шығу", "Выйти", "Sign out")}
           </button>
           <button
             disabled={busy}
@@ -281,9 +320,11 @@ export default function Account() {
               action(async () => {
                 if (
                   !window.confirm(
-                    ru
-                      ? "Удалить облачный аккаунт и все связанные данные?"
-                      : "Delete your cloud account and all associated data?",
+                    t(
+                      "Бұлттағы аккаунт пен оған байланысты барлық деректерді жою керек пе?",
+                      "Удалить облачный аккаунт и все связанные данные?",
+                      "Delete your cloud account and all associated data?",
+                    ),
                   )
                 )
                   return;
@@ -294,12 +335,16 @@ export default function Account() {
               })
             }
           >
-            {ru ? "Удалить облачный аккаунт" : "Delete cloud account"}
+            {t(
+              "Бұлттағы аккаунтты жою",
+              "Удалить облачный аккаунт",
+              "Delete cloud account",
+            )}
           </button>
         </div>
       )}
       <p role="status" className="mt-5 text-ink2 break-words">
-        {busy ? (ru ? "Подождите…" : "Please wait…") : message}
+        {busy ? t("Күте тұрыңыз…", "Подождите…", "Please wait…") : message}
       </p>
     </div>
   );

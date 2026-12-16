@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import SchoolLearning from "./SchoolLearning";
+import SourceContents from "./SourceContents";
 import EngineWorkspace from "@/modules/curriculum-engine/EngineWorkspace";
 import books from "@/data/education/textbooks.json";
 import {
@@ -37,12 +38,15 @@ export default function TextbookWorkspace() {
     [checked, setChecked] = useState(false);
   useEffect(() => {
     try {
+      const chosen = localStorage.getItem("til-catalogue-selected-v1");
+      if (chosen && books.some((b) => b.id === chosen)) setSelected(chosen);
       const raw = localStorage.getItem("til-trajectory-v1");
       if (raw) {
         const parsed = trajectorySchema.safeParse(JSON.parse(raw));
         if (parsed.success) {
           setState(parsed.data);
-          if (parsed.data.current) setSelected(parsed.data.current.bookId);
+          if (!chosen && parsed.data.current)
+            setSelected(parsed.data.current.bookId);
         } else
           setError("Сохранённая история не распознана; она не перезаписана.");
       }
@@ -61,6 +65,14 @@ export default function TextbookWorkspace() {
         );
       }
   }, [state, ready, error]);
+  useEffect(() => {
+    if (ready && !error)
+      try {
+        localStorage.setItem("til-catalogue-selected-v1", selected);
+      } catch {
+        setError("Не удалось сохранить выбранный учебник.");
+      }
+  }, [selected, ready, error]);
   const book = books.find((b) => b.id === selected) ?? books[0];
   const filtered = books.filter(
     (b) =>
@@ -212,6 +224,7 @@ export default function TextbookWorkspace() {
           </article>
         ))}
       </div>
+      <SourceContents key={`source-${selected}`} bookId={selected} />
       <SchoolLearning key={selected} bookId={selected} />
       <form
         className="mt-8"

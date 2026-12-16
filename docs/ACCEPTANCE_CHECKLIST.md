@@ -1,3 +1,18 @@
+## Latest local evidence — gate still CLOSED (2026-10-20)
+
+- [x]145unit/integration checks21files,24teacherSQLchecks included;75full serial browser checks.
+- [x]Current root and `/Kazakh-learn` builds plus actual static-prefix browser select/reload375px smoke;0resource/page errors. No deploy implied.
+- [x]Deno2.9.9:3Edge entrypoints typechecked;2CORS/UTF8/bodylimit tests passed with checking enabled.
+- [x]Private ҚМЖ/КТЖ preview/save/reload/reuse/delete browser scenario;exact sourceTOC/supportlaunch browser scenario.
+- [x]Server workflow/erasure/role safeguards checked inPGlite, including legacy generated-cache independent-review restriction.
+- [ ]Teacher/edit/export/role/admin UI authenticated multi-context acceptance, real Supabase reset/Realtime/OAuth.
+- [ ]49remaining individual catalogue observations; complete official edition/TOC/objective/full-year routes and reviews.
+- [ ]Whole-platform locale closure (591UI review candidates), permitted native audio/model scenario closure.
+- [ ]Independent8personaQA, full110criteria reconciliation and14conditiongate.
+- [ ]PhaseCauthorization/testinfrastructure: not requested whileA/Bunfinished.
+
+---
+
 ## Current request: predeploy gate remains CLOSED
 
 - [x]130unit/integration checks across19files;71/71full browser regression plus12/12post-fix culture checks; updated root andPages static builds.

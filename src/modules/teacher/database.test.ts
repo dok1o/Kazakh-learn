@@ -22,7 +22,7 @@ async function rpc(name: string, args: unknown[] = []) {
   return r.rows[0].result;
 }
 beforeAll(async () => {
-  await db.exec(`create schema auth;create table auth.users(id uuid primary key);create role authenticated;create role anon;
+  await db.exec(`create schema auth;create table auth.users(id uuid primary key);create role authenticated;create role anon;create role service_role;
  create function auth.uid() returns uuid language sql stable as $$select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid$$;
  grant usage on schema public,auth to authenticated;grant execute on function auth.uid() to authenticated;`);
   await db.exec(
@@ -50,7 +50,40 @@ beforeAll(async () => {
   );
   await db.exec(
     readFileSync(
+      "supabase/migrations/202610200004_curriculum_engine.sql",
+      "utf8",
+    ),
+  );
+  await db.exec(
+    readFileSync(
       "supabase/migrations/202610200005_live_draft_bounds.sql",
+      "utf8",
+    ),
+  );
+  await db.exec(
+    readFileSync(
+      "supabase/migrations/202610200006_editorial_workflow.sql",
+      "utf8",
+    ),
+  );
+  await db.exec(
+    readFileSync(
+      "supabase/migrations/202610200007_class_management.sql",
+      "utf8",
+    ),
+  );
+  await db.exec(
+    readFileSync("supabase/migrations/202610200008_live_roster.sql", "utf8"),
+  );
+  await db.exec(
+    readFileSync(
+      "supabase/migrations/202610200009_account_erasure.sql",
+      "utf8",
+    ),
+  );
+  await db.exec(
+    readFileSync(
+      "supabase/migrations/202610200010_generated_review_roles.sql",
       "utf8",
     ),
   );
@@ -446,4 +479,292 @@ it("Live rejects malformed/oversized draft payloads and nullable revision bypass
   await expect(
     rpc("control_live_room", [room, "Active", null, 0]),
   ).rejects.toThrow("Invalid transition");
+});
+
+it("version-bound independent editorial review, permissions and immutable publication", async () => {
+  const checks = {
+    objectives: true,
+    language: true,
+    age: true,
+    answers: true,
+    permissions: true,
+    audio: true,
+  };
+  await asUser(student);
+  await expect(
+    rpc("save_editorial_material", [null, 0, emptyDraft()]),
+  ).rejects.toThrow("Teacher role");
+  await asUser(teacher);
+  const id = await rpc("save_editorial_material", [
+    null,
+    0,
+    { ...emptyDraft(), status: "reviewed" },
+  ]);
+  let list = (await rpc("read_editorial_materials")) as any;
+  expect(list.materials.find((m: any) => m.id === id).status).toBe("Draft");
+  await expect(
+    rpc("transition_editorial_material", [id, null, "submit", "Review", {}]),
+  ).rejects.toThrow("refresh first");
+  await rpc("transition_editorial_material", [
+    id,
+    1,
+    "submit",
+    "Please review objectives",
+    {},
+  ]);
+  await expect(
+    rpc("transition_editorial_material", [
+      id,
+      1,
+      "approve",
+      "I approve",
+      checks,
+    ]),
+  ).rejects.toThrow("Independent reviewer");
+  await asUser(outsider);
+  expect(((await rpc("read_editorial_materials")) as any).materials).toEqual(
+    [],
+  );
+  await expect(
+    rpc("save_editorial_material", [id, 1, emptyDraft()]),
+  ).rejects.toThrow("Access denied");
+  await db.exec("reset role");
+  await db.query(
+    "insert into public.platform_roles(user_id,role) values($1,'methodist')",
+    [outsider],
+  );
+  await asUser(outsider);
+  await expect(
+    rpc("transition_editorial_material", [id, 1, "approve", "Checked", {}]),
+  ).rejects.toThrow("checks required");
+  await rpc("transition_editorial_material", [
+    id,
+    1,
+    "request-changes",
+    "Clarify examples",
+    {},
+  ]);
+  await asUser(teacher);
+  await rpc("save_editorial_material", [id, 1, emptyDraft()]);
+  await expect(
+    rpc("transition_editorial_material", [id, 1, "submit", "Stale", {}]),
+  ).rejects.toThrow("refresh first");
+  await rpc("transition_editorial_material", [id, 2, "submit", "Revised", {}]);
+  await asUser(outsider);
+  await rpc("transition_editorial_material", [
+    id,
+    2,
+    "approve",
+    "Six checks completed",
+    checks,
+  ]);
+  await expect(
+    rpc("transition_editorial_material", [id, 2, "publish", "Publish", {}]),
+  ).rejects.toThrow("Administrator");
+  await db.exec("reset role");
+  await db.query(
+    "insert into public.platform_roles(user_id,role) values($1,'administrator')",
+    [outsider],
+  );
+  await asUser(outsider);
+  await rpc("transition_editorial_material", [
+    id,
+    2,
+    "publish",
+    "Publish approved revision",
+    {},
+  ]);
+  const published = (await rpc("read_published_editorial")) as any[];
+  expect(published.find((x) => x.id === id).revision).toBe(2);
+  await asUser(teacher);
+  await rpc("save_editorial_material", [
+    id,
+    2,
+    { ...emptyDraft(), title: "Unreviewed secret revision" },
+  ]);
+  expect(
+    ((await rpc("read_editorial_materials")) as any).materials.find(
+      (x: any) => x.id === id,
+    ).status,
+  ).toBe("Draft");
+  expect(
+    ((await rpc("read_published_editorial")) as any[]).find((x) => x.id === id)
+      .draft.title,
+  ).not.toBe("Unreviewed secret revision");
+  await asUser(student);
+  expect(((await rpc("read_editorial_materials")) as any).materials).toEqual(
+    [],
+  );
+  expect(await rpc("read_published_editorial")).toEqual([]);
+  await expect(
+    db.query(
+      "update public.editorial_materials set status='Approved' where id=$1",
+      [id],
+    ),
+  ).resolves.toMatchObject({ affectedRows: 0 });
+  await db.exec("reset role");
+  await expect(
+    db.query(
+      "update public.editorial_versions set draft='{}' where material_id=$1",
+      [id],
+    ),
+  ).rejects.toThrow("immutable");
+});
+
+it("class management rotates invitations, shares a topic and revokes removed membership", async () => {
+  await asUser(teacher);
+  const c = await db.query<{ id: string }>(
+    "insert into public.school_classes(teacher_id,title,grade) values($1,'Synthetic management',7) returning id",
+    [teacher],
+  );
+  const id = c.rows[0].id;
+  let d = (await rpc("school_dashboard")) as any;
+  const code = d.classes.find((c: any) => c.id === id).inviteCode;
+  await asUser(student);
+  await rpc("join_school_class", [code]);
+  await expect(
+    rpc("manage_school_class", [id, 0, "topic", "Қала"]),
+  ).rejects.toThrow("teacher required");
+  await asUser(teacher);
+  await rpc("manage_school_class", [id, 0, "topic", "Қала"]);
+  await expect(
+    rpc("manage_school_class", [id, 0, "rename", "Stale"]),
+  ).rejects.toThrow("refresh first");
+  const a = await rpc("create_assignment", [
+    id,
+    "Reading",
+    "reading",
+    "Read",
+    "Evidence",
+    null,
+    null,
+  ]);
+  await rpc("edit_assignment", [
+    a,
+    "Reading revised",
+    "Read twice",
+    "Evidence",
+    null,
+  ]);
+  await rpc("manage_school_class", [id, 1, "rotate-invite", ""]);
+  await asUser(student);
+  d = (await rpc("school_dashboard")) as any;
+  expect(d.classes.find((c: any) => c.id === id).currentTopic).toBe("Қала");
+  expect(d.classes.find((c: any) => c.id === id).inviteCode).toBeNull();
+  expect(await rpc("join_school_class", [code])).toBeNull();
+  await expect(
+    rpc("update_assignment_work", [a, student, null, "Submitted", "Response"]),
+  ).rejects.toThrow("version and status");
+  await rpc("update_assignment_work", [
+    a,
+    student,
+    0,
+    "In Progress",
+    "My draft",
+  ]);
+  await asUser(teacher);
+  await expect(
+    rpc("edit_assignment", [a, "Changed", "Changed", "Changed", null]),
+  ).rejects.toThrow("already started");
+  await rpc("manage_school_class", [id, 2, "remove-member", student]);
+  await asUser(student);
+  d = (await rpc("school_dashboard")) as any;
+  expect(d.classes.some((c: any) => c.id === id)).toBe(false);
+  expect(d.assignments.some((x: any) => x.id === a)).toBe(false);
+  await expect(
+    rpc("update_assignment_work", [a, student, 1, "Submitted", "Response"]),
+  ).rejects.toThrow("Access denied");
+});
+
+it("Live roster exposes member responses only to room owner, never another teacher/student", async () => {
+  await asUser(teacher);
+  const draft = { ...emptyDraft(), status: "reviewed" };
+  draft.blocks[0].accepted = [];
+  const room = await rpc("create_live_room", [draft]);
+  const initial = (await rpc("read_live_room", [room])) as any;
+  await asUser(student);
+  await rpc("join_live_room", [initial.code]);
+  expect(((await rpc("read_live_room", [room])) as any).roster).toBeNull();
+  await asUser(teacher);
+  await rpc("control_live_room", [room, "Active", 0, 0]);
+  await asUser(student);
+  await rpc("submit_live_answer", [room, 0, "Менің дәлелім."]);
+  await rpc("submit_live_answer", [
+    room,
+    0,
+    "Duplicate cannot replace original",
+  ]);
+  await asUser(teacher);
+  let view = (await rpc("read_live_room", [room])) as any;
+  expect(view.roster).toHaveLength(1);
+  expect(view.roster[0].response).toBe("Менің дәлелім.");
+  expect(view.roster[0].correct).toBeNull();
+  await rpc("control_live_room", [room, "Paused", 0, 1]);
+  await asUser(student);
+  expect(((await rpc("read_live_room", [room])) as any).roster).toBeNull();
+  await expect(rpc("submit_live_answer", [room, 0, "Paused"])).rejects.toThrow(
+    "closed",
+  );
+  await asUser(outsider);
+  await expect(rpc("read_live_room", [room])).rejects.toThrow("Access denied");
+  await expect(rpc("read_live_room_base", [room])).rejects.toThrow(
+    "permission denied",
+  );
+});
+
+it("account erasure cascades private editorial content and does not leave identity FK blockers", async () => {
+  const user = "44444444-4444-4444-8444-444444444444";
+  await db.exec("reset role");
+  await db.query("insert into auth.users values($1)", [user]);
+  await db.query(
+    "insert into public.platform_roles(user_id,role) values($1,'teacher')",
+    [user],
+  );
+  await asUser(user);
+  const id = await rpc("save_editorial_material", [null, 0, emptyDraft()]);
+  await db.exec("reset role");
+  await db.query("delete from auth.users where id=$1", [user]);
+  expect(
+    (
+      await db.query("select * from public.editorial_materials where id=$1", [
+        id,
+      ])
+    ).rows,
+  ).toEqual([]);
+  expect(
+    (
+      await db.query(
+        "select * from public.editorial_versions where material_id=$1",
+        [id],
+      )
+    ).rows,
+  ).toEqual([]);
+});
+
+it("generated cache reviews cannot be self-approved by teachers or methodists", async () => {
+  const key = "til-v1-" + "a".repeat(64);
+  await db.exec("reset role");
+  await rpc("enqueue_curriculum_job", [key, teacher, {}]);
+  await db.query(
+    "insert into public.curriculum_content(cache_key,context,lesson,technical_status) values($1,'{}','{}','passed')",
+    [key],
+  );
+  await asUser(teacher);
+  await expect(rpc("review_curriculum_content", [key, true])).rejects.toThrow(
+    "methodist",
+  );
+  await db.exec("reset role");
+  await db.query(
+    "insert into public.platform_roles(user_id,role) values($1,'methodist')",
+    [teacher],
+  );
+  await asUser(teacher);
+  await expect(rpc("review_curriculum_content", [key, true])).rejects.toThrow(
+    "Independent reviewer",
+  );
+  await asUser(outsider);
+  await expect(rpc("review_curriculum_content", [key, null])).rejects.toThrow(
+    "Explicit review",
+  );
+  await rpc("review_curriculum_content", [key, true]);
 });
