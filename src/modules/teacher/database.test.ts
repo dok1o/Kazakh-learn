@@ -25,6 +25,10 @@ beforeAll(async () => {
   await db.exec(`create schema auth;create table auth.users(id uuid primary key);create role authenticated;create role anon;create role service_role;
  create function auth.uid() returns uuid language sql stable as $$select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid$$;
  grant usage on schema public,auth to authenticated;grant execute on function auth.uid() to authenticated;`);
+  // Model hosted Supabase's explicit default grants, not just PostgreSQL PUBLIC.
+  await db.exec(
+    "alter default privileges in schema public grant execute on functions to anon,authenticated,service_role",
+  );
   await db.exec(
     readFileSync(
       "supabase/migrations/202610190000_legacy_baseline.sql",
@@ -89,6 +93,12 @@ beforeAll(async () => {
   );
   await db.exec(
     readFileSync("supabase/migrations/202610200011_snapshot_sync.sql", "utf8"),
+  );
+  await db.exec(
+    readFileSync(
+      "supabase/migrations/202610200012_explicit_rpc_grants.sql",
+      "utf8",
+    ),
   );
   await db.exec(
     "grant select,insert,update,delete on all tables in schema public to authenticated;grant usage on all sequences in schema public to authenticated;",
@@ -851,4 +861,27 @@ it("synthetic seed is idempotent and refuses a project with non-test identities"
     [student],
   );
   await expect(db.exec(seed)).rejects.toThrow("non-test identities");
+});
+
+it("hosted default function ACLs cannot expose service jobs or internal base RPCs", async () => {
+  await db.exec("reset role");
+  const r = await db.query<{
+    anon: boolean;
+    auth: boolean;
+    service: boolean;
+    client: boolean;
+    internal: boolean;
+  }>(`select
+    has_function_privilege('anon','public.sync_learner_snapshot(integer,jsonb)','execute') as anon,
+    has_function_privilege('authenticated','public.claim_curriculum_job()','execute') as auth,
+    has_function_privilege('service_role','public.claim_curriculum_job()','execute') as service,
+    has_function_privilege('authenticated','public.sync_learner_snapshot(integer,jsonb)','execute') as client,
+    has_function_privilege('authenticated','public.read_live_room_base(uuid)','execute') as internal`);
+  expect(r.rows[0]).toEqual({
+    anon: false,
+    auth: false,
+    service: true,
+    client: true,
+    internal: false,
+  });
 });
