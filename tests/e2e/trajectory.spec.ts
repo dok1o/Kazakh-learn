@@ -6,34 +6,38 @@ for (const width of [320, 375, 390, 430, 768, 1024, 1440])
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/");
     await page.locator(".direction").nth(1).getByRole("button").click();
-    await page.getByLabel("Класс каталога", { exact: true }).selectOption("11");
     await page
-      .getByLabel("Поиск по автору, названию, издательству")
+      .getByLabel("Catalogue grade", { exact: true })
+      .selectOption("11");
+    await page
+      .getByLabel("Search author, title or publisher")
       .fill("Ерназарова");
     await expect(
-      page.getByLabel("Результаты поиска учебников").locator("article"),
+      page.getByLabel("Textbook search results").locator("article"),
     ).toHaveCount(1);
-    await page.getByLabel("Номер темы", { exact: true }).fill("25");
+    await page.getByLabel("Topic number", { exact: true }).fill("25");
     await page
-      .getByRole("button", { name: "Начать с этой темы", exact: true })
+      .getByRole("button", { name: "Start from this topic", exact: true })
       .click();
     const current = page.getByRole("region", {
-      name: "Текущая школьная позиция",
+      name: "Current school position",
     });
-    await expect(current.getByRole("heading")).toHaveText("Тема 25");
-    await expect(current).toContainText("Нет данных о знаниях");
+    await expect(current.getByRole("heading")).toHaveText("Topic 25");
+    await expect(current).toContainText("No knowledge evidence yet");
     await current
-      .getByRole("button", { name: "Ранее изучал(а)", exact: true })
+      .getByRole("button", { name: "Previously studied", exact: true })
       .click();
     await page.reload();
     await page.locator(".direction").nth(1).getByRole("button").click();
-    await expect(current).toContainText("Ранее изучал(а) — со слов ученика");
-    await page.getByLabel("Номер темы", { exact: true }).fill("1");
+    await expect(current).toContainText(
+      "Previously studied — learner-reported",
+    );
+    await page.getByLabel("Topic number", { exact: true }).fill("1");
     await page
-      .getByRole("button", { name: "Начать с этой темы", exact: true })
+      .getByRole("button", { name: "Start from this topic", exact: true })
       .click();
-    await expect(current.getByRole("heading")).toHaveText("Тема 1");
-    await expect(current).toContainText("Нет данных о знаниях");
+    await expect(current.getByRole("heading")).toHaveText("Topic 1");
+    await expect(current).toContainText("No knowledge evidence yet");
     expect(
       await page.evaluate(
         () => document.documentElement.scrollWidth <= innerWidth,
@@ -45,27 +49,27 @@ test("optional diagnosis distinguishes unknown and error without blocking naviga
 }) => {
   await page.goto("/");
   await page.locator(".direction").nth(1).getByRole("button").click();
-  await page.getByLabel("Номер темы", { exact: true }).fill("25");
+  await page.getByLabel("Topic number", { exact: true }).fill("25");
   await page
-    .getByRole("button", { name: "Начать с этой темы", exact: true })
+    .getByRole("button", { name: "Start from this topic", exact: true })
     .click();
   await page
     .getByRole("button", {
-      name: "Необязательная мини-диагностика",
+      name: "Optional mini-diagnostic",
       exact: true,
     })
     .click();
   await page
-    .getByLabel("Мен … кітап оқимын. (в библиотеке)", { exact: true })
+    .getByLabel("Мен … кітап оқимын. (in the library)", { exact: true })
     .selectOption("кітапхана");
-  await page.getByRole("button", { name: "Показать рекомендации" }).click();
-  await expect(page.getByLabel("Мини-диагностика")).toContainText(
-    "Жатыс септік: в этом задании есть ошибка",
+  await page.getByRole("button", { name: "Show recommendations" }).click();
+  await expect(page.getByLabel("Mini-diagnostic")).toContainText(
+    "Жатыс септік: this answer contains an error",
   );
-  await expect(page.getByLabel("Мини-диагностика")).toContainText(
-    "Тәуелдік жалғау: нет данных",
+  await expect(page.getByLabel("Mini-diagnostic")).toContainText(
+    "Тәуелдік жалғау: no evidence",
   );
   await expect(
-    page.getByRole("button", { name: "Начать с этой темы", exact: true }),
+    page.getByRole("button", { name: "Start from this topic", exact: true }),
   ).toBeEnabled();
 });

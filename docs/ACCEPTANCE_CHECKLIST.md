@@ -6,8 +6,9 @@
 - [x]Private ҚМЖ/КТЖ preview/save/reload/reuse/delete browser scenario;exact sourceTOC/supportlaunch browser scenario.
 - [x]Server workflow/erasure/role safeguards checked inPGlite, including legacy generated-cache independent-review restriction.
 - [ ]Teacher/edit/export/role/admin UI authenticated multi-context acceptance, real Supabase reset/Realtime/OAuth.
-- [ ]49remaining individual catalogue observations; complete official edition/TOC/objective/full-year routes and reviews.
-- [ ]Whole-platform locale closure (591UI review candidates), permitted native audio/model scenario closure.
+- [x]91individual first-pass research histories;87source observations,4unresolved targeted searches (not exhaustive-access claims).
+- [ ]Exact-edition TOC/objective/full-year routes and independent reviews.
+- [ ]Whole-platform locale closure (automatic409entry dictionary audit; whole-platform review still pending), permitted native audio/model scenario closure.
 - [ ]Independent8personaQA, full110criteria reconciliation and14conditiongate.
 - [ ]PhaseCauthorization/testinfrastructure: not requested whileA/Bunfinished.
 

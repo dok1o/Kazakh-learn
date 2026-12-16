@@ -1,3 +1,13 @@
+# Latest research checkpoint — 2026-10-20
+
+All **91 records have individual research histories** after the remaining49 were investigated in two passes. **87 source observations / 4 unresolved targeted searches** is not87 exact-edition confirmations: evidence includes publisher extracts, ministry link indexes and explicitly labelled search snippets. No unseen TOC was invented. Records retain edition/year/author/medium/part conflicts. Four searches without an exact result are not represented as exhausted lawful access. The2026 grade9 snippets require primary title-page verification;2019 files were not silently substituted. A publisher PDF path dated2026-10-22 is future-dated relative to this session and establishes neither present availability nor legal effectivity.
+
+Remaining research work is precise title/contents/program alignment, not unperformed first-pass searches. One Mektep9language2019 partial metadata structure remains pending independent review; **zero independently approved published full-year textbook routes**. Safe existing fallback: labelled official-program route where supported, or private user/teacher topic/TOC with confirmation; an unknown number alone never launches an unrelated topic. External inaccessible TOCs/human review must be separated from unfinished local software at the gate.
+
+Earlier counts below are historical and superseded by `data/curriculum/textbook-coverage.json`.
+
+---
+
 # Current source evidence — 2026-10-20
 
 **91catalogue records;42individually observed;49pending.** Existing below sections are historical. The primary per-record history and exact remaining queue are `data/curriculum/{textbook-coverage,processing-queue,discovery-sources}.json`.

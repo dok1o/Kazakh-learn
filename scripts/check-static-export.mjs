@@ -90,15 +90,13 @@ try {
   });
   await page.goto(origin + base + "/", { waitUntil: "networkidle" });
   await page.locator(".direction").nth(1).getByRole("button").click();
-  await page.getByLabel("Класс каталога", { exact: true }).selectOption("9");
+  await page.getByLabel("Catalogue grade", { exact: true }).selectOption("9");
+  await page.getByLabel("Search author, title or publisher").fill("Мамаева");
   await page
-    .getByLabel("Поиск по автору, названию, издательству")
-    .fill("Мамаева");
-  await page
-    .getByLabel("Результаты поиска учебников")
+    .getByLabel("Textbook search results")
     .getByRole("article")
     .filter({ has: page.getByText("М. Мамаева, Ж. Мукашова", { exact: true }) })
-    .getByRole("button", { name: "Выбрать учебник", exact: true })
+    .getByRole("button", { name: "Select textbook", exact: true })
     .click();
   await page
     .getByLabel("Publisher contents metadata", { exact: true })

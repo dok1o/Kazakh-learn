@@ -44,10 +44,91 @@ for (const path of await files("src")) {
   }
   visit(source);
 }
+// Dictionary shape is a technical gate, independent of linguistic approval.
+const dictionaryErrors = [];
+let checkedEntries = 0;
+for (const [file, name] of [
+  ["src/lib/product-i18n.ts", "strings"],
+  ["src/lib/editorial-i18n.ts", "editorialStrings"],
+  ["src/lib/learning-i18n.ts", "learningStrings"],
+  ["src/lib/i18n.ts", "dict"],
+]) {
+  const source = ts.createSourceFile(
+    file,
+    await readFile(file, "utf8"),
+    ts.ScriptTarget.Latest,
+    true,
+  );
+  const objects = {};
+  const unwrap = (n) =>
+    ts.isAsExpression(n) ||
+    ts.isSatisfiesExpression(n) ||
+    ts.isParenthesizedExpression(n)
+      ? unwrap(n.expression)
+      : n;
+  for (const statement of source.statements)
+    if (ts.isVariableStatement(statement))
+      for (const d of statement.declarationList.declarations) {
+        if (d.initializer) {
+          const obj = unwrap(d.initializer);
+          if (ts.isObjectLiteralExpression(obj))
+            objects[d.name.getText(source)] = obj;
+        }
+      }
+  const props = (obj) =>
+    new Map(
+      obj.properties
+        .filter(ts.isPropertyAssignment)
+        .map((p) => [
+          ts.isStringLiteral(p.name) ? p.name.text : p.name.getText(source),
+          p.initializer,
+        ]),
+    );
+  const fail = (key) =>
+    dictionaryErrors.push(
+      `${file}:${key}: missing, empty or invalid translation`,
+    );
+  if (!objects[name]) {
+    fail(name);
+    continue;
+  }
+  if (name === "dict") {
+    const locales = props(objects.dict);
+    const en = props(locales.get("en")),
+      ru = props(locales.get("ru")),
+      kk = props(objects.kk);
+    if (objects.kk.properties.some(ts.isSpreadAssignment))
+      dictionaryErrors.push(
+        `${file}: Kazakh dictionary must not inherit another language`,
+      );
+    for (const key of en.keys()) {
+      for (const lang of [en, ru, kk]) {
+        const value = lang.get(key);
+        if (!value || !ts.isStringLiteral(value) || !value.text.trim())
+          fail(key);
+      }
+      checkedEntries++;
+    }
+    for (const lang of [ru, kk])
+      for (const key of lang.keys())
+        if (!en.has(key)) dictionaryErrors.push(`${file}: unknown key ${key}`);
+  } else
+    for (const [key, value] of props(objects[name])) {
+      checkedEntries++;
+      if (
+        !ts.isArrayLiteralExpression(value) ||
+        value.elements.length !== 3 ||
+        value.elements.some((v) => !ts.isStringLiteral(v) || !v.text.trim())
+      )
+        fail(key);
+    }
+}
 const report = {
   scope:
     "AST audit of ru=state.locale!==en ternaries only; inline strings and other patterns still require manual audit",
   linguisticApproval: false,
+  checkedDictionaryEntries: checkedEntries,
+  dictionaryErrors,
   unresolvedBinaryLocaleBranches: findings.length,
   findings,
 };
@@ -59,7 +140,15 @@ await writeFile(
 console.log(
   `${findings.length} unresolved binary-locale branches. Full Kazakh localization is NOT complete. See .cache/localization-audit.json`,
 );
-if (process.argv.includes("--strict") && findings.length) process.exitCode = 1;
+if (
+  dictionaryErrors.length ||
+  (process.argv.includes("--strict") && findings.length)
+)
+  process.exitCode = 1;
+console.log(
+  `${checkedEntries} dictionary entries checked, ${dictionaryErrors.length} completeness errors.`,
+);
+for (const error of dictionaryErrors) console.error(error);
 
 // One review export, not a second readiness registry. Includes inline UI candidates
 // as well as locale dictionaries; educational Kazakh text is not auto-translated.
@@ -120,6 +209,7 @@ for (const name of [
   "src/lib/product-i18n.ts",
   "src/lib/editorial-i18n.ts",
   "src/lib/i18n.ts",
+  "src/lib/learning-i18n.ts",
 ]) {
   const text = await readFile(name, "utf8");
   lines.push("", `## ${name}`, "", "```typescript", text, "```");

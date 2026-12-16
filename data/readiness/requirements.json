@@ -1,40 +1,39 @@
 {
   "statuses": [
-    "Not Started",
-    "In Progress",
-    "Implemented",
-    "Locally Verified",
-    "External Verification Required",
+    "Completed & Locally Verified",
+    "Implemented—Cloud Verification Required",
+    "External Dependency Required",
     "Human Review Required",
-    "Completed"
+    "Legal Review Required",
+    "Unfinished"
   ],
   "phase": "A",
   "gatePassed": false,
   "requirements": [
     {
       "id": "catalogue",
-      "status": "In Progress",
-      "evidence": "42/91 individually observed,49 pending. One complete Mektep9language2019 teaching TOC (9sections/36headings) extracted pending independent review, browser-tested metadata/support launch;0 independently verified published structures/annualroutes. Per-record publisher observations retained.",
+      "status": "Unfinished",
+      "evidence": "91/91 individual research histories recorded; 87 source observations including index/snippet evidence, not 87 exact-edition confirmations. Four targeted searches unresolved. One Mektep9 language2019 partial metadata TOC pending independent review; zero published independently approved annual textbook routes. See data/curriculum/textbook-coverage.json; no invented contents.",
       "phase": "A",
       "acceptance": "Scope must be exercised end-to-end; existence of metadata, SQL or UI does not suffice."
     },
     {
       "id": "programmes",
-      "status": "In Progress",
+      "status": "Unfinished",
       "evidence": "13 grade11 units linked; no full-year route.",
       "phase": "A",
       "acceptance": "Scope must be exercised end-to-end; existence of metadata, SQL or UI does not suffice."
     },
     {
       "id": "expanded-lessons",
-      "status": "In Progress",
+      "status": "Unfinished",
       "evidence": "100 distinct passage lessons (23 existing+77 supplemental,7 per grade1–11),1260 distinct prompt/answer tasks;100 factory validations;77 new lessons launched in mobile browser. Editorial/human age/linguistic/methodical review pending; not official annual programmes.",
       "phase": "A",
       "acceptance": "Scope must be exercised end-to-end; existence of metadata, SQL or UI does not suffice."
     },
     {
       "id": "script",
-      "status": "Locally Verified",
+      "status": "Completed & Locally Verified",
       "evidence": "1260 prompt/answer-distinct tasks;1106 legacy records unchanged (regression hash checked). Structural/property tests are not independent linguistic review.",
       "phase": "A",
       "acceptance": "Scope must be exercised end-to-end; existence of metadata, SQL or UI does not suffice."
@@ -48,126 +47,126 @@
     },
     {
       "id": "personal-path",
-      "status": "In Progress",
+      "status": "Unfinished",
       "evidence": "Known title/private TOC start works; no exact unknown #25 inference.",
       "phase": "A",
       "acceptance": "Scope must be exercised end-to-end; existence of metadata, SQL or UI does not suffice."
     },
     {
       "id": "ocr",
-      "status": "Locally Verified",
+      "status": "Completed & Locally Verified",
       "evidence": "Actual PNG/raster PDF baseline plus actual three-page text PDF page2–3, range/damaged-file preservation browser check; cancellation/empty output resource cleanup unit tests. Physical camera not checked.",
       "phase": "A",
       "acceptance": "Scope must be exercised end-to-end; existence of metadata, SQL or UI does not suffice."
     },
     {
       "id": "explore",
-      "status": "In Progress",
+      "status": "Unfinished",
       "evidence": "12 original standalone reading modules, 36 vocabulary entries, shared mixed practice, persistent notes/dictionary; 7 responsive browser checks plus actual-error/reload path. Not counted as 12 full substantial school lessons.",
       "phase": "A",
       "acceptance": "Scope must be exercised end-to-end; existence of metadata, SQL or UI does not suffice."
     },
     {
       "id": "teacher",
-      "status": "In Progress",
+      "status": "Unfinished",
       "evidence": "All100 school lessons can become new independent editable drafts;browser save/reload and source preservation verified. Exposure blocks no longer represented as repeat/listening. Server Live payload bounds and nullable-control bypass tested in PGlite. Cloud identity/roles/review/publish/WS acceptance still outstanding.",
       "phase": "A",
       "acceptance": "Scope must be exercised end-to-end; existence of metadata, SQL or UI does not suffice."
     },
     {
       "id": "methodical",
-      "status": "In Progress",
+      "status": "Unfinished",
       "evidence": "CloudReview UI and migration0006 implement independent methodist/admin workflow, immutable versions,comments/checks/publication.24teacherSQLtests include self-review/revision/erasure; real authenticated multi-context UI still unverified.",
       "phase": "A",
       "acceptance": "Scope must be exercised end-to-end; existence of metadata, SQL or UI does not suffice."
     },
     {
       "id": "live",
-      "status": "In Progress",
+      "status": "Unfinished",
       "evidence": "Owner roster/currentanswers,presentation and auth-change cleanup UI.0008SQL denies student roster;revision/idempotency/pause checks in24teacherSQLtests. No genuine privateWebSocket/reconnect test before managed stack.",
       "phase": "A",
       "acceptance": "Scope must be exercised end-to-end; existence of metadata, SQL or UI does not suffice."
     },
     {
       "id": "localization",
-      "status": "In Progress",
+      "status": "Unfinished",
       "evidence": "Inline and two-language content remains.",
       "phase": "A",
       "acceptance": "Scope must be exercised end-to-end; existence of metadata, SQL or UI does not suffice."
     },
     {
       "id": "audio",
-      "status": "In Progress",
+      "status": "Unfinished",
       "evidence": "Device voice/local recording cache; no configured server TTS/ASR.",
       "phase": "A",
       "acceptance": "Scope must be exercised end-to-end; existence of metadata, SQL or UI does not suffice."
     },
     {
       "id": "ai",
-      "status": "External Verification Required",
+      "status": "External Dependency Required",
       "evidence": "Own-model adapter; 0 real calls.",
       "phase": "A",
       "acceptance": "Scope must be exercised end-to-end; existence of metadata, SQL or UI does not suffice."
     },
     {
       "id": "design-mobile",
-      "status": "In Progress",
+      "status": "Unfinished",
       "evidence": "58 browser cases baseline; no physical-device verification.",
       "phase": "A",
       "acceptance": "Scope must be exercised end-to-end; existence of metadata, SQL or UI does not suffice."
     },
     {
       "id": "security",
-      "status": "In Progress",
+      "status": "Unfinished",
       "evidence": "RLS synthetic SQL tests exist; full readiness audit not performed.",
       "phase": "A",
       "acceptance": "Scope must be exercised end-to-end; existence of metadata, SQL or UI does not suffice."
     },
     {
       "id": "configuration",
-      "status": "In Progress",
+      "status": "Unfinished",
       "evidence": "Local supabase/config.toml with emailconfirmation/privateRealtime/functions; .env.example distinguishes public/server/OAuth/unimplementedTTS. Doctor runs beforebuild. Supabase reset not yet possible withoutDocker.",
       "phase": "A",
       "acceptance": "Scope must be exercised end-to-end; existence of metadata, SQL or UI does not suffice."
     },
     {
       "id": "fresh-database",
-      "status": "External Verification Required",
+      "status": "Implemented—Cloud Verification Required",
       "evidence": "PGlite contracts tested, not a real Supabase reset.",
       "phase": "A",
       "acceptance": "Scope must be exercised end-to-end; existence of metadata, SQL or UI does not suffice."
     },
     {
       "id": "phase-a",
-      "status": "In Progress",
+      "status": "Unfinished",
       "evidence": "Cloud operations prohibited until local work and gate finish.",
       "phase": "A",
       "acceptance": "Scope must be exercised end-to-end; existence of metadata, SQL or UI does not suffice."
     },
     {
       "id": "phase-b",
-      "status": "Not Started",
+      "status": "Unfinished",
       "evidence": "Must follow Phase A.",
       "phase": "B",
       "acceptance": "Scope must be exercised end-to-end; existence of metadata, SQL or UI does not suffice."
     },
     {
       "id": "phase-c",
-      "status": "Not Started",
+      "status": "Unfinished",
       "evidence": "No connector requests/projects/migrations/deployments authorized before gate.",
       "phase": "C",
       "acceptance": "Scope must be exercised end-to-end; existence of metadata, SQL or UI does not suffice."
     },
     {
       "id": "google-auth",
-      "status": "External Verification Required",
+      "status": "Implemented—Cloud Verification Required",
       "evidence": "Real OAuth setup requires owner/service acceptance.",
       "phase": "A",
       "acceptance": "Scope must be exercised end-to-end; existence of metadata, SQL or UI does not suffice."
     },
     {
       "id": "showcase",
-      "status": "In Progress",
+      "status": "Unfinished",
       "evidence": "Demo documentation exists; truthful integrated showcase pending.",
       "phase": "A",
       "acceptance": "Scope must be exercised end-to-end; existence of metadata, SQL or UI does not suffice."
@@ -181,7 +180,7 @@
     },
     {
       "id": "legal",
-      "status": "External Verification Required",
+      "status": "Legal Review Required",
       "evidence": "Hosting/data locality/consents require qualified verification.",
       "phase": "A",
       "acceptance": "Scope must be exercised end-to-end; existence of metadata, SQL or UI does not suffice."
@@ -190,15 +189,15 @@
       "id": "catalogue/remaining-75",
       "parent": "catalogue",
       "phase": "A",
-      "status": "In Progress",
-      "evidence": "42observed/49pending; old stable requirement ID retained to avoid creating a parallel registry. Includes ministry892700 and publisher8/9/10/11 observations; remaining queue in processing-queue.json.",
+      "status": "Unfinished",
+      "evidence": "All91 records now have individually scoped research histories. Publisher/year/author conflicts and unresolved records retained; external TOC/review dependencies do not authorize substituting another edition. Complete research acceptance not asserted.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
     {
       "id": "catalogue/exact-editions",
       "parent": "catalogue",
       "phase": "A",
-      "status": "In Progress",
+      "status": "Unfinished",
       "evidence": "Exact title/copyright confirmed for Mektep9language2019; multiple other editions previewed. Track/year/part/author discrepancies retained; current admissions not reconciled.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
@@ -206,7 +205,7 @@
       "id": "catalogue/toc",
       "parent": "catalogue",
       "phase": "A",
-      "status": "In Progress",
+      "status": "Unfinished",
       "evidence": "Exact Mektep9language2019 ISBN978-601-07-1083-2 has9sections/36headings, source locators and page discrepancy. Metadata not complete runnable route; independent review pending. Remaining90books lack complete extracted TOCs.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
@@ -214,7 +213,7 @@
       "id": "catalogue/covers",
       "parent": "catalogue",
       "phase": "A",
-      "status": "In Progress",
+      "status": "Unfinished",
       "evidence": "No invented covers; legal usable cover permissions/metadata incomplete.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
@@ -222,7 +221,7 @@
       "id": "catalogue/objective-map",
       "parent": "catalogue",
       "phase": "A",
-      "status": "In Progress",
+      "status": "Unfinished",
       "evidence": "8 objective records; not every grade/objective mapped.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
@@ -230,7 +229,7 @@
       "id": "catalogue/legal-links",
       "parent": "catalogue",
       "phase": "A",
-      "status": "External Verification Required",
+      "status": "Legal Review Required",
       "evidence": "Existing source observations do not establish current admission or reproduction rights.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
@@ -238,7 +237,7 @@
       "id": "catalogue/official-fallback",
       "parent": "catalogue",
       "phase": "A",
-      "status": "In Progress",
+      "status": "Unfinished",
       "evidence": "Partial programme route exists; full 1–11 fallback not populated.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
@@ -246,7 +245,7 @@
       "id": "programmes/quarters",
       "parent": "programmes",
       "phase": "A",
-      "status": "In Progress",
+      "status": "Unfinished",
       "evidence": "13 grade11 units, not all years.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
@@ -254,7 +253,7 @@
       "id": "programmes/themes-skills",
       "parent": "programmes",
       "phase": "A",
-      "status": "In Progress",
+      "status": "Unfinished",
       "evidence": "Grammar/skills/prerequisite framework exists; every theme not populated.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
@@ -262,7 +261,7 @@
       "id": "programmes/direct-topic25",
       "parent": "programmes",
       "phase": "A",
-      "status": "Locally Verified",
+      "status": "Completed & Locally Verified",
       "evidence": "Title/private confirmed topic25 can launch without completing1–24; bare number correctly refused.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
@@ -270,7 +269,7 @@
       "id": "programmes/independent-position",
       "parent": "programmes",
       "phase": "A",
-      "status": "Locally Verified",
+      "status": "Completed & Locally Verified",
       "evidence": "School position and practice state stored separately; prior browser reload checks.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
@@ -278,7 +277,7 @@
       "id": "programmes/optional-diagnosis",
       "parent": "programmes",
       "phase": "A",
-      "status": "In Progress",
+      "status": "Unfinished",
       "evidence": "No mandatory1–24; diagnostic coverage incomplete.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
@@ -286,7 +285,7 @@
       "id": "expanded-lessons/100-substantial",
       "parent": "expanded-lessons",
       "phase": "A",
-      "status": "In Progress",
+      "status": "Unfinished",
       "evidence": "23 passage lessons and106 compact foundations; missing at least77 substantial lessons. Culture modules are separate and not added to this count.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
@@ -294,7 +293,7 @@
       "id": "expanded-lessons/1000-exercises",
       "parent": "expanded-lessons",
       "phase": "A",
-      "status": "Locally Verified",
+      "status": "Completed & Locally Verified",
       "evidence": "1106 school exercise prompt/answer records with technical validators; semantic approval pending.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
@@ -302,7 +301,7 @@
       "id": "expanded-lessons/lesson-rubrics",
       "parent": "expanded-lessons",
       "phase": "A",
-      "status": "In Progress",
+      "status": "Unfinished",
       "evidence": "Long lesson schema supports rubrics;100complete unique lessons not populated.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
@@ -310,7 +309,7 @@
       "id": "expanded-lessons/listening-evidence",
       "parent": "expanded-lessons",
       "phase": "A",
-      "status": "In Progress",
+      "status": "Unfinished",
       "evidence": "No native curated recordings counted; no audio means no listening tasks.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
@@ -318,7 +317,7 @@
       "id": "knowledge/shared-engine",
       "parent": "knowledge",
       "phase": "A",
-      "status": "In Progress",
+      "status": "Unfinished",
       "evidence": "Shared foundation units, exercises, factory/cache/import interfaces exist; full school/Explore ontology not finished.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
@@ -326,7 +325,7 @@
       "id": "knowledge/adaptive-path",
       "parent": "knowledge",
       "phase": "A",
-      "status": "In Progress",
+      "status": "Unfinished",
       "evidence": "Actual errors/SRS and practice snapshots exist; adaptive full-program graph incomplete.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
@@ -342,7 +341,7 @@
       "id": "knowledge/factory-version-cache",
       "parent": "knowledge",
       "phase": "A",
-      "status": "Locally Verified",
+      "status": "Completed & Locally Verified",
       "evidence": "CLI23passages/106foundations repeat cache checks; not own-model generation approval.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
@@ -358,7 +357,7 @@
       "id": "ocr/local-kazakh",
       "parent": "ocr",
       "phase": "A",
-      "status": "Locally Verified",
+      "status": "Completed & Locally Verified",
       "evidence": "Local kaz language worker exercised; no external OCR requests in baseline tests.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
@@ -366,7 +365,7 @@
       "id": "ocr/text-raster-pdf",
       "parent": "ocr",
       "phase": "A",
-      "status": "Locally Verified",
+      "status": "Completed & Locally Verified",
       "evidence": "Both actual rasterPDF and actual three-page textPDF browser paths exercised.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
@@ -374,7 +373,7 @@
       "id": "ocr/confirm-correct",
       "parent": "ocr",
       "phase": "A",
-      "status": "Locally Verified",
+      "status": "Completed & Locally Verified",
       "evidence": "Correction/explicit confirmation/selection/launch exercised; error preserves text.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
@@ -382,7 +381,7 @@
       "id": "ocr/cancel-errors",
       "parent": "ocr",
       "phase": "A",
-      "status": "Locally Verified",
+      "status": "Completed & Locally Verified",
       "evidence": "AbortError worker termination,bitmapclose,blank/range/size tests; cancellation UI added. Not a physical device test.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
@@ -390,7 +389,7 @@
       "id": "explore/12-modules",
       "parent": "explore",
       "phase": "A",
-      "status": "Locally Verified",
+      "status": "Completed & Locally Verified",
       "evidence": "First encounter,Almaty,Astana,hospitality,dastarkhan,Green Bazaar,Nauryz,Turkestan,Jetisu,nature,music,moderncity all selectable at7widths.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
@@ -398,7 +397,7 @@
       "id": "explore/original-stories",
       "parent": "explore",
       "phase": "A",
-      "status": "Implemented",
+      "status": "Unfinished",
       "evidence": "12uniquekk/ru/enfictionalreadings; Kazakhreviewexport docs/review/CULTURE_KK.md, allpendingreview.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
@@ -406,7 +405,7 @@
       "id": "explore/mixed-practice",
       "parent": "explore",
       "phase": "A",
-      "status": "Locally Verified",
+      "status": "Completed & Locally Verified",
       "evidence": "Shared teach/match/dialogue/tiles/type engine; actual mismatch/reload browser test.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
@@ -414,7 +413,7 @@
       "id": "explore/dictionary-notes",
       "parent": "explore",
       "phase": "A",
-      "status": "Locally Verified",
+      "status": "Completed & Locally Verified",
       "evidence": "36vocabulary records; save/remove; per-module writing and selected module persist on reload.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
@@ -422,7 +421,7 @@
       "id": "explore/translation-translit",
       "parent": "explore",
       "phase": "A",
-      "status": "Implemented",
+      "status": "Unfinished",
       "evidence": "Uses global hints and transliteration preferences; no official transliteration standard claimed.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
@@ -438,7 +437,7 @@
       "id": "explore/freepractice",
       "parent": "explore",
       "phase": "A",
-      "status": "In Progress",
+      "status": "Unfinished",
       "evidence": "Shared SRS exercises and open writing/speaking exist; dedicated cultural free dialogue needs own AI.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
@@ -446,7 +445,7 @@
       "id": "explore/legal-photography",
       "parent": "explore",
       "phase": "A",
-      "status": "In Progress",
+      "status": "Unfinished",
       "evidence": "No verified licensed photography collection or visual editorial photo integration.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
@@ -454,7 +453,7 @@
       "id": "teacher/classes-invites",
       "parent": "teacher",
       "phase": "A",
-      "status": "In Progress",
+      "status": "Unfinished",
       "evidence": "Class detailsUI includes rename/inviterotation/archive;server ownership/revision checks. Real authUI end-to-end pending.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
@@ -462,7 +461,7 @@
       "id": "teacher/subgroups-members",
       "parent": "teacher",
       "phase": "A",
-      "status": "In Progress",
+      "status": "Unfinished",
       "evidence": "Member removal/subgroupassignment selectionUI+RPC implemented;revoked accessSQLtested. Real authbrowser pending.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
@@ -470,7 +469,7 @@
       "id": "teacher/book-position",
       "parent": "teacher",
       "phase": "A",
-      "status": "In Progress",
+      "status": "Unfinished",
       "evidence": "Class book/topic RPC andUI track schoolposition independent ofpractice;SQLchecked. Multi-context pending.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
@@ -478,7 +477,7 @@
       "id": "teacher/assignments-deadlines",
       "parent": "teacher",
       "phase": "A",
-      "status": "In Progress",
+      "status": "Unfinished",
       "evidence": "Creation and pre-workeditUI(title/instructions/rubric/device-time deadline),RPC rejects editsafterworkstarts;SQLchecked. Authbrowser pending.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
@@ -486,7 +485,7 @@
       "id": "teacher/submission-cycle",
       "parent": "teacher",
       "phase": "A",
-      "status": "In Progress",
+      "status": "Unfinished",
       "evidence": "Draft/submitted/review/revision/resubmit/history server/ UI;24SQLtests coverrevisioncycle. Realstudent/teachercontexts pending.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
@@ -494,7 +493,7 @@
       "id": "teacher/analytics-export",
       "parent": "teacher",
       "phase": "A",
-      "status": "In Progress",
+      "status": "Unfinished",
       "evidence": "Class completion counts bystatus,overdueunsubmitted count,CSVexport formulaescaped withoutresponses;explicitly not inferredgrades. Authbrowser download coverage pending.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
@@ -502,7 +501,7 @@
       "id": "teacher/manual-builder",
       "parent": "teacher",
       "phase": "A",
-      "status": "Locally Verified",
+      "status": "Completed & Locally Verified",
       "evidence": "Original teacher block builder/save/reorder/preview baseline tests; no AI required.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
@@ -510,7 +509,7 @@
       "id": "teacher/kmzh-ktzh",
       "parent": "teacher",
       "phase": "A",
-      "status": "In Progress",
+      "status": "Unfinished",
       "evidence": "Private200KB/50blockҚМЖ/200rowКТЖ parser,preview/correct/confirm/save/reload/reuse/delete;5unittests+mobilebrowser pass. NoAI/cloud upload. Nativepedagogy review pending.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
@@ -518,7 +517,7 @@
       "id": "methodical/review-transitions",
       "parent": "methodical",
       "phase": "A",
-      "status": "In Progress",
+      "status": "Unfinished",
       "evidence": "Draft→PendingReview→ChangesRequested→Approved→Published via server RPC; revisions reset approval;24SQLtests and linked Studio UI. No actual human approvals/publications claimed.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
@@ -526,7 +525,7 @@
       "id": "methodical/revision-comments",
       "parent": "methodical",
       "phase": "A",
-      "status": "Locally Verified",
+      "status": "Completed & Locally Verified",
       "evidence": "Localreviewhistory/comments/contentchangeinvalidatesattestation tests exist.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
@@ -534,7 +533,7 @@
       "id": "methodical/permissions-audit",
       "parent": "methodical",
       "phase": "A",
-      "status": "In Progress",
+      "status": "Unfinished",
       "evidence": "0006 immutable workflow audit and0009 erased-actor anonymization;00010 removes legacy teacher/self-approval loophole in generated cache. SQL denies teacher review,self-review,null decision. Managed auth/RLS and browser separation still pending.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
@@ -542,7 +541,7 @@
       "id": "methodical/methodist-export",
       "parent": "methodical",
       "phase": "A",
-      "status": "In Progress",
+      "status": "Unfinished",
       "evidence": "Existing local export retained, cloud comments/version/objective checks in Studio. Independent reviewer UX and final methodist acceptance still pending.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
@@ -550,7 +549,7 @@
       "id": "live/rooms-codes",
       "parent": "live",
       "phase": "A",
-      "status": "In Progress",
+      "status": "Unfinished",
       "evidence": "Live creation/join/code/QR and safe reload retained;actual cloud contexts not yet exercised.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
@@ -558,7 +557,7 @@
       "id": "live/teacher-sync",
       "parent": "live",
       "phase": "A",
-      "status": "In Progress",
+      "status": "Unfinished",
       "evidence": "Owner room control/stage RPC and roster replies implemented;SQLchecked. Real two-contextRealtime remains unverified.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
@@ -566,7 +565,7 @@
       "id": "live/private-websocket",
       "parent": "live",
       "phase": "A",
-      "status": "External Verification Required",
+      "status": "Implemented—Cloud Verification Required",
       "evidence": "Private Supabase Realtime subscription, no polling substitute. Managed delivery/reconnect not yet exercised.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
@@ -574,7 +573,7 @@
       "id": "live/presentation",
       "parent": "live",
       "phase": "A",
-      "status": "In Progress",
+      "status": "Unfinished",
       "evidence": "Owner-only presentation and roster/openanswers visible; missing independent browser multi-context verification.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
@@ -582,7 +581,7 @@
       "id": "live/reconnect-idempotence",
       "parent": "live",
       "phase": "A",
-      "status": "In Progress",
+      "status": "Unfinished",
       "evidence": "Server first-answer idempotency and stale revision boundsSQLtested. UI ignores stale room refresh and clears prior room on auth identity change; actualWebSocket reconnect still unverified.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
@@ -590,7 +589,7 @@
       "id": "localization/whole-platform",
       "parent": "localization",
       "phase": "A",
-      "status": "In Progress",
+      "status": "Unfinished",
       "evidence": "Account now kk/ru/en, session notices and generic localized error; classmanagement/planimport/sourcecontents trilingual. Large remaining school UI still not fully localized;590candidate review export is not completeness proof.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
@@ -598,15 +597,15 @@
       "id": "localization/automation",
       "parent": "localization",
       "phase": "A",
-      "status": "In Progress",
-      "evidence": "AST inventory export and binary-branch check;0binary branches,591UI candidates. Does not validate linguistic quality/all dynamic text.",
+      "status": "Completed & Locally Verified",
+      "evidence": "AST dictionary completeness check covers409 entries; missing kk/ru/en branches fail audit. It does not prove whole-platform copy closure or linguistic approval.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
     {
       "id": "localization/kazakh-review-export",
       "parent": "localization",
       "phase": "A",
-      "status": "In Progress",
+      "status": "Unfinished",
       "evidence": "docs/review/INTERFACE_LANGUAGE_REVIEW.md exports591UI candidates +3shared dictionaries using TypeScript AST; locale:audit passes. Independent human review pending.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
@@ -630,7 +629,7 @@
       "id": "audio/cache-speed-repeat",
       "parent": "audio",
       "phase": "A",
-      "status": "Locally Verified",
+      "status": "Completed & Locally Verified",
       "evidence": "Opt-inlocalrecordingcache/speed/delete/reload checked.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
@@ -638,7 +637,7 @@
       "id": "audio/tts-asr",
       "parent": "audio",
       "phase": "A",
-      "status": "In Progress",
+      "status": "Unfinished",
       "evidence": "Kazakhdevicevoice checks exist; realserverTTS/ASRadapters not completed.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
@@ -646,7 +645,7 @@
       "id": "audio/voice-unavailable",
       "parent": "audio",
       "phase": "A",
-      "status": "Locally Verified",
+      "status": "Completed & Locally Verified",
       "evidence": "NoRussian/Englishvoicefallback; unavailableKazakhvoice reported.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
@@ -654,7 +653,7 @@
       "id": "ai/own-model-only",
       "parent": "ai",
       "phase": "A",
-      "status": "Locally Verified",
+      "status": "Completed & Locally Verified",
       "evidence": "Adapterfixturetests andprovider restrictions; no thirdpartyreplacement.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
@@ -662,7 +661,7 @@
       "id": "ai/all-scenarios",
       "parent": "ai",
       "phase": "A",
-      "status": "In Progress",
+      "status": "Unfinished",
       "evidence": "9scenario contracts; fullrequestedinterface suite incomplete.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
@@ -670,7 +669,7 @@
       "id": "ai/secure-server",
       "parent": "ai",
       "phase": "A",
-      "status": "In Progress",
+      "status": "Unfinished",
       "evidence": "Edgeauthentication/ratelimit/cachetimeouts exist; realend-to-endreview pending.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
@@ -678,7 +677,7 @@
       "id": "ai/benchmark104",
       "parent": "ai",
       "phase": "A",
-      "status": "External Verification Required",
+      "status": "External Dependency Required",
       "evidence": "104casesvalidated;0realcalls,expenseagreementrequired.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
@@ -686,7 +685,7 @@
       "id": "ai/offline-independence",
       "parent": "ai",
       "phase": "A",
-      "status": "Locally Verified",
+      "status": "Completed & Locally Verified",
       "evidence": "Localreading/practice/OCR work withoutAIcloudbaseline; noteveryjourneyaudited.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
@@ -694,7 +693,7 @@
       "id": "design-mobile/responsive7",
       "parent": "design-mobile",
       "phase": "A",
-      "status": "In Progress",
+      "status": "Unfinished",
       "evidence": "Culture7widthsandpriorplatformsuite; allscreens/buttonsnotfullyaudited.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
@@ -702,7 +701,7 @@
       "id": "design-mobile/zoom-a11y",
       "parent": "design-mobile",
       "phase": "A",
-      "status": "In Progress",
+      "status": "Unfinished",
       "evidence": "Prioraxechecks; manualzoom/allpersonas/allstatesnotcomplete.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
@@ -718,7 +717,7 @@
       "id": "design-mobile/identity",
       "parent": "design-mobile",
       "phase": "A",
-      "status": "In Progress",
+      "status": "Unfinished",
       "evidence": "EditorialUIpresent; licensedphotographyandcrossscreenconsistencynotfinished.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
@@ -726,7 +725,7 @@
       "id": "security/roles-rls",
       "parent": "security",
       "phase": "A",
-      "status": "In Progress",
+      "status": "Unfinished",
       "evidence": "24PGlite teacherSQLtests include memberrevocation,teacherownership,independentroles,immutableversions,erasure,generatedcache selfreviewdenial. No managedSupabaseauth/RLS acceptance inferred.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
@@ -734,7 +733,7 @@
       "id": "security/secrets",
       "parent": "security",
       "phase": "A",
-      "status": "In Progress",
+      "status": "Unfinished",
       "evidence": "Nopaidsecretsrequested; finalwholetree/bundleauditpending.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
@@ -742,7 +741,7 @@
       "id": "security/privacy",
       "parent": "security",
       "phase": "A",
-      "status": "External Verification Required",
+      "status": "Legal Review Required",
       "evidence": "Kazakhstanlegallocation/retention/minorsreviewrequired; syntheticclouddataonly.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
@@ -750,7 +749,7 @@
       "id": "security/storage",
       "parent": "security",
       "phase": "A",
-      "status": "In Progress",
+      "status": "Unfinished",
       "evidence": "PrivateStoragecontracts not full upload/read/delete acceptance.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
@@ -758,7 +757,7 @@
       "id": "phase-b/independent-qa",
       "parent": "phase-b",
       "phase": "B",
-      "status": "Not Started",
+      "status": "Unfinished",
       "evidence": "Noindependentagentavailableinthistoolset; donotself-labelindependentaudit.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
@@ -766,7 +765,7 @@
       "id": "phase-b/personas-eight",
       "parent": "phase-b",
       "phase": "B",
-      "status": "Not Started",
+      "status": "Unfinished",
       "evidence": "All8persona acceptance notexecuted.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
@@ -774,7 +773,7 @@
       "id": "phase-b/full-regression",
       "parent": "phase-b",
       "phase": "B",
-      "status": "In Progress",
+      "status": "Unfinished",
       "evidence": "145unit/integration21files;75browser checks all passed;root and Pages builds,3Deno entrypointchecks+2HTTPtests. Agent-owned local checks, not independent acceptance. See docs/evidence/LOCAL_READINESS_TESTS.md.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
@@ -782,7 +781,7 @@
       "id": "phase-b/deno-supabase-reset",
       "parent": "phase-b",
       "phase": "B",
-      "status": "External Verification Required",
+      "status": "Implemented—Cloud Verification Required",
       "evidence": "Deno2.9.9 obtained via official npm platform package after release host download blocked.3Edge entrypoints typechecked;2realDeno HTTP/CORS tests pass. Docker absent;Supabase reset not executed. Managed realtime/auth not inferred.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
@@ -790,7 +789,7 @@
       "id": "phase-b/root-subpath-vercel",
       "parent": "phase-b",
       "phase": "B",
-      "status": "In Progress",
+      "status": "Unfinished",
       "evidence": "Root and /Kazakh-learn static builds pass current increment;75browser tests root. No Vercel runtime/deploy verification.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
@@ -798,7 +797,7 @@
       "id": "phase-b/14condition-gate",
       "parent": "phase-b",
       "phase": "B",
-      "status": "Not Started",
+      "status": "Unfinished",
       "evidence": "No passedpredeploygate; cloudmustremainclosed.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
@@ -806,7 +805,7 @@
       "id": "phase-c/connectors",
       "parent": "phase-c",
       "phase": "C",
-      "status": "Not Started",
+      "status": "Unfinished",
       "evidence": "Noappconnected; combinedrequestonlyafterA/B.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
@@ -814,7 +813,7 @@
       "id": "phase-c/test-projects",
       "parent": "phase-c",
       "phase": "C",
-      "status": "Not Started",
+      "status": "Unfinished",
       "evidence": "NoSupabase/Vercelprojectcreation,migrationsordeploy.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
@@ -822,7 +821,7 @@
       "id": "phase-c/google-email-recovery",
       "parent": "phase-c",
       "phase": "C",
-      "status": "External Verification Required",
+      "status": "Implemented—Cloud Verification Required",
       "evidence": "NeedsrealtestAuth/ownerOAuthactionsaftergate.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
@@ -830,7 +829,7 @@
       "id": "phase-c/multicontext",
       "parent": "phase-c",
       "phase": "C",
-      "status": "Not Started",
+      "status": "Unfinished",
       "evidence": "Syntheticteacher/student/outsiderrealcloudacceptancemissing.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
@@ -838,7 +837,7 @@
       "id": "phase-c/pages-preserve",
       "parent": "phase-c",
       "phase": "C",
-      "status": "Implemented",
+      "status": "Unfinished",
       "evidence": "CurrentNextbasePathsupports/Kazakh-learn;productionuntouched.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
@@ -846,7 +845,7 @@
       "id": "showcase/three-journeys",
       "parent": "showcase",
       "phase": "A",
-      "status": "In Progress",
+      "status": "Unfinished",
       "evidence": "Needforeignerculture,schoolOCR25,teacherLivejourneysfullyconnectedwithoutfakes.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
@@ -854,7 +853,7 @@
       "id": "showcase/scripts-3-5-10",
       "parent": "showcase",
       "phase": "A",
-      "status": "In Progress",
+      "status": "Unfinished",
       "evidence": "Existingdemo documentationnotfinalconnectedshowcase.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
@@ -862,7 +861,7 @@
       "id": "showcase/final-documents",
       "parent": "showcase",
       "phase": "A",
-      "status": "In Progress",
+      "status": "Unfinished",
       "evidence": "OWNER_SETUPadded; remainingfinalreportsandindependentacceptancestillrequired.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     }

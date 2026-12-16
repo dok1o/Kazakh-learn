@@ -12,13 +12,13 @@ for (const width of [320, 375, 390, 430, 768, 1024, 1440])
       exact: true,
     });
     await expect(engine).toContainText(
-      "нет опубликованного проверенного оглавления",
+      "No verified contents have been published",
     );
     await expect(
-      engine.getByRole("button", { name: "Запросить материал через сервер" }),
+      engine.getByRole("button", { name: "Request material from server" }),
     ).toBeDisabled();
     await engine
-      .getByLabel("Опора для практики", { exact: true })
+      .getByLabel("Practice prerequisite", { exact: true })
       .selectOption("locative");
     const question = engine.getByLabel("Мен … оқимын. (в школе)", {
       exact: true,
@@ -26,16 +26,16 @@ for (const width of [320, 375, 390, 430, 768, 1024, 1440])
     await question.selectOption("мектептен");
     await question
       .locator("xpath=ancestor::form")
-      .getByRole("button", { name: "Проверить короткое задание" })
+      .getByRole("button", { name: "Check short exercise" })
       .click();
-    await expect(engine).toContainText("Есть ошибка.");
+    await expect(engine).toContainText("There is an error.");
     await expect(engine.locator("ol")).toContainText(
-      "Жатыс септік — Рекомендуется повторить",
+      "Жатыс септік — Revision recommended",
     );
     await page.reload();
     await page.locator(".direction").nth(1).getByRole("button").click();
     await expect(engine.locator("ol")).toContainText(
-      "Жатыс септік — Рекомендуется повторить",
+      "Жатыс септік — Revision recommended",
     );
     expect(
       await page.evaluate(
@@ -57,27 +57,21 @@ test("changing school book preserves common skill evidence, not a fake mastered 
   });
   await question.selectOption("мектепте");
   await question.locator("xpath=ancestor::form").getByRole("button").click();
-  await expect(engine.locator("ol")).toContainText(
-    "Жатыс септік — Формируется",
-  );
-  await page.getByLabel("Класс каталога", { exact: true }).selectOption("7");
+  await expect(engine.locator("ol")).toContainText("Жатыс септік — Developing");
+  await page.getByLabel("Catalogue grade", { exact: true }).selectOption("7");
+  await page.getByLabel("Search author, title or publisher").fill("Оразбаева");
   await page
-    .getByLabel("Поиск по автору, названию, издательству")
-    .fill("Оразбаева");
-  await page
-    .getByLabel("Результаты поиска учебников")
-    .getByRole("button", { name: "Выбрать учебник", exact: true })
+    .getByLabel("Textbook search results")
+    .getByRole("button", { name: "Select textbook", exact: true })
     .click();
-  await page.getByLabel("Номер темы", { exact: true }).fill("25");
+  await page.getByLabel("Topic number", { exact: true }).fill("25");
   await page
-    .getByRole("button", { name: "Начать с этой темы", exact: true })
+    .getByRole("button", { name: "Start from this topic", exact: true })
     .click();
-  await expect(engine.locator("ol")).toContainText(
-    "Жатыс септік — Формируется",
-  );
+  await expect(engine.locator("ol")).toContainText("Жатыс септік — Developing");
   await expect(
-    page.getByRole("region", { name: "Текущая школьная позиция" }),
-  ).toContainText("Нет данных о знаниях");
+    page.getByRole("region", { name: "Current school position" }),
+  ).toContainText("No knowledge evidence yet");
 });
 test("engine automated accessibility checks", async ({ page }) => {
   await page.goto("/");

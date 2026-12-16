@@ -950,10 +950,17 @@
       "executableBookLessons": 0,
       "fullYearRoutes": 0,
       "permittedCovers": 0,
-      "searchHistory": [],
-      "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
+      "searchHistory": [
+        {
+          "method": "individual metadata reconciliation with actual ministry table row",
+          "source": "https://www.gov.kz/org/edu/documents/details/892700?lang=kk",
+          "observedOn": "2026-10-20",
+          "result": "Catalogue target: grade9/kk/2026/Қазақ тілі;Ж. Дәулетбекова,А. Рауандина,М. Дусимбаева,М. Рустемова;Атамұра;parts[]. Targetedwebsearch2026Рустемова returnednoexactbookresult;ministry892700grade9rowlists2019threeauthors,not2026fourauthors.Nosourceconfirmingexactedition/TOCfoundinthispass;notexhaustionofallpermittedsources."
+        }
+      ],
+      "blocker": "Targetedwebsearch2026Рустемова returnednoexactbookresult;ministry892700grade9rowlists2019threeauthors,not2026fourauthors.Nosourceconfirmingexactedition/TOCfoundinthispass;notexhaustionofallpermittedsources. Exact TOC/objectives and runnable full-year coverage remain unverified.",
       "fallback": "request-topic-title-or-private-reviewed-toc",
-      "sourceFound": null,
+      "sourceFound": false,
       "editionConfirmed": false,
       "structureStatus": "not-obtained",
       "methodicalReview": "no-lesson-yet"
@@ -975,10 +982,17 @@
       "executableBookLessons": 0,
       "fullYearRoutes": 0,
       "permittedCovers": 0,
-      "searchHistory": [],
-      "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
+      "searchHistory": [
+        {
+          "method": "individual metadata reconciliation with actual ministry table row",
+          "source": "https://zakon.uchet.kz/kaz/docs/V2000020708",
+          "observedOn": "2026-10-20",
+          "result": "Catalogue target: grade9/kk/2026/Қазақ әдебиеті;С. Тұрсынғалиева,Р. Зайкенова,Г. Рыскелдиева;Арман-ПВ;parts[]. Targetedwebsearch2026РыскелдиеваandКерімбекова9returnsthirdpartydecreemirrorsnippetsrows4-1Armanthreeauthorsand5-1Mektepthreeauthorsmatchingtargets.Primarypublisherindexesinspectedshow2019not2026files;nonewTOCconfirmed."
+        }
+      ],
+      "blocker": "Targetedwebsearch2026РыскелдиеваandКерімбекова9returnsthirdpartydecreemirrorsnippetsrows4-1Armanthreeauthorsand5-1Mektepthreeauthorsmatchingtargets.Primarypublisherindexesinspectedshow2019not2026files;nonewTOCconfirmed. Exact TOC/objectives and runnable full-year coverage remain unverified.",
       "fallback": "request-topic-title-or-private-reviewed-toc",
-      "sourceFound": null,
+      "sourceFound": true,
       "editionConfirmed": false,
       "structureStatus": "not-obtained",
       "methodicalReview": "no-lesson-yet"
@@ -1064,10 +1078,17 @@
       "executableBookLessons": 0,
       "fullYearRoutes": 0,
       "permittedCovers": 0,
-      "searchHistory": [],
-      "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
+      "searchHistory": [
+        {
+          "method": "individual metadata reconciliation with actual ministry table row",
+          "source": "https://zakon.uchet.kz/kaz/docs/V2000020708",
+          "observedOn": "2026-10-20",
+          "result": "Catalogue target: grade9/kk/2026/Қазақ әдебиеті;А. Ақтанова,А. Жүндібаева,Л. Жұмекенова,Ж. Нұрлыбаева;Атамұра;parts[]. Targetedwebsearch2026Нұрлыбаеваgrade9returnsthirdpartydecreemirrorsnippetrow6-1fourmatchingauthors/publisher/year.No independentprimarytitlepageorTOC;mirrorisnotnewcurrentadmissionverification."
+        }
+      ],
+      "blocker": "Targetedwebsearch2026Нұрлыбаеваgrade9returnsthirdpartydecreemirrorsnippetrow6-1fourmatchingauthors/publisher/year.No independentprimarytitlepageorTOC;mirrorisnotnewcurrentadmissionverification. Exact TOC/objectives and runnable full-year coverage remain unverified.",
       "fallback": "request-topic-title-or-private-reviewed-toc",
-      "sourceFound": null,
+      "sourceFound": true,
       "editionConfirmed": false,
       "structureStatus": "not-obtained",
       "methodicalReview": "no-lesson-yet"
@@ -1092,10 +1113,17 @@
       "executableBookLessons": 0,
       "fullYearRoutes": 0,
       "permittedCovers": 0,
-      "searchHistory": [],
-      "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
+      "searchHistory": [
+        {
+          "method": "individual metadata reconciliation with actual ministry table row",
+          "source": "https://www.gov.kz/org/edu/documents/details/892700?lang=ru",
+          "observedOn": "2026-10-20",
+          "result": "Catalogue target: grade9/ru/2019/Қазақ тілі мен әдебиеті;Ф. Оразбаева,Ж. Дәулетбекова,Р. Рахметова,А. Рауандина,Қ. Жайлаубаева;Көкжиек-Горизонт;parts[1, 2]. Chunks4–5 grade9Russianmedium Бәйтерек2019 two parts,five authors match.No executable links in thisrow;do not substitute newer2026seven-author edition."
+        }
+      ],
+      "blocker": "Chunks4–5 grade9Russianmedium Бәйтерек2019 two parts,five authors match.No executable links in thisrow;do not substitute newer2026seven-author edition. Exact TOC/objectives and runnable full-year coverage remain unverified.",
       "fallback": "request-topic-title-or-private-reviewed-toc",
-      "sourceFound": null,
+      "sourceFound": true,
       "editionConfirmed": false,
       "structureStatus": "not-obtained",
       "methodicalReview": "no-lesson-yet"
@@ -1117,10 +1145,17 @@
       "executableBookLessons": 0,
       "fullYearRoutes": 0,
       "permittedCovers": 0,
-      "searchHistory": [],
-      "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
+      "searchHistory": [
+        {
+          "method": "individual metadata reconciliation with actual ministry table row",
+          "source": "https://adilet.zan.kz/kaz/docs/V2000020708/compare",
+          "observedOn": "2026-10-20",
+          "result": "Catalogue target: grade9/kk/2026/Қазақ тілі;А. Зейнулина,Ж. Сыздықова,Ж. Жамбусинова,Ә. Шоқаева;Алматыкітап баспасы;parts[]. Targetedwebsearch2026Зейнулинаreturnsofficialcomparisonsnippetrow3-2fourauthors/publisher/yearmatch.No primarypublisherpreview/TOCdiscoveredinthispass."
+        }
+      ],
+      "blocker": "Targetedwebsearch2026Зейнулинаreturnsofficialcomparisonsnippetrow3-2fourauthors/publisher/yearmatch.No primarypublisherpreview/TOCdiscoveredinthispass. Exact TOC/objectives and runnable full-year coverage remain unverified.",
       "fallback": "request-topic-title-or-private-reviewed-toc",
-      "sourceFound": null,
+      "sourceFound": true,
       "editionConfirmed": false,
       "structureStatus": "not-obtained",
       "methodicalReview": "no-lesson-yet"
@@ -1238,10 +1273,17 @@
       "executableBookLessons": 0,
       "fullYearRoutes": 0,
       "permittedCovers": 0,
-      "searchHistory": [],
-      "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
+      "searchHistory": [
+        {
+          "method": "individual metadata reconciliation with actual ministry table row",
+          "source": "https://adilet.zan.kz/kaz/docs/V2000020708/compare",
+          "observedOn": "2026-10-20",
+          "result": "Catalogue target: grade9/kk/2026/Қазақ тілі;М. Мұқашева,М. Мамаева,Ж. Мұқашова;Мектеп;parts[]. Targetedwebsearch2026Мұқашева/Мамаева returnsofficialcomparisonsnippetrow2-1threeauthors/year/publishermatch;old2019editionremovalnotes2027-01-01.Mektepindexed2019not2026.No2026TOC."
+        }
+      ],
+      "blocker": "Targetedwebsearch2026Мұқашева/Мамаева returnsofficialcomparisonsnippetrow2-1threeauthors/year/publishermatch;old2019editionremovalnotes2027-01-01.Mektepindexed2019not2026.No2026TOC. Exact TOC/objectives and runnable full-year coverage remain unverified.",
       "fallback": "request-topic-title-or-private-reviewed-toc",
-      "sourceFound": null,
+      "sourceFound": true,
       "editionConfirmed": false,
       "structureStatus": "not-obtained",
       "methodicalReview": "no-lesson-yet"
@@ -1266,10 +1308,17 @@
       "executableBookLessons": 0,
       "fullYearRoutes": 0,
       "permittedCovers": 0,
-      "searchHistory": [],
-      "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
+      "searchHistory": [
+        {
+          "method": "individual metadata reconciliation with actual ministry table row",
+          "source": "https://www.gov.kz/org/edu/documents/details/892700?lang=ru",
+          "observedOn": "2026-10-20",
+          "result": "Catalogue target: grade9/ru/2026/Қазақ тілі мен әдебиеті;Н. Ілиясова,Н. Салимова,А. Бекетова,Ә. Сатмолдаева;Алматыкітап баспасы;parts[1, 2]. Targetedwebsearch2026Сатмолдаеваcombinedtitle yieldednoexactbooksource;ministrygrade9list2019otherpublishers,notthis2026edition.NoeditionconfirmationorTOC.Notclaimedexhausted."
+        }
+      ],
+      "blocker": "Targetedwebsearch2026Сатмолдаеваcombinedtitle yieldednoexactbooksource;ministrygrade9list2019otherpublishers,notthis2026edition.NoeditionconfirmationorTOC.Notclaimedexhausted. Exact TOC/objectives and runnable full-year coverage remain unverified.",
       "fallback": "request-topic-title-or-private-reviewed-toc",
-      "sourceFound": null,
+      "sourceFound": false,
       "editionConfirmed": false,
       "structureStatus": "not-obtained",
       "methodicalReview": "no-lesson-yet"
@@ -1291,10 +1340,17 @@
       "executableBookLessons": 0,
       "fullYearRoutes": 0,
       "permittedCovers": 0,
-      "searchHistory": [],
-      "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
+      "searchHistory": [
+        {
+          "method": "individual metadata reconciliation with actual ministry table row",
+          "source": "https://mektep.kz/catalog/category/55?limit=10000",
+          "observedOn": "2026-10-20",
+          "result": "Catalogue target: grade9/ru/2026/Қазақ тілі мен әдебиеті;Г. Қосымова,М. Бисенбаева,Г. Каримова,Н. Қаратаев,К. Берденова;Мектеп;parts[]. Targetedwebsearch2026Берденоваgrade9returnedactualpublisherindexsnippetwith2019grade9and2020grade11,not2026grade9fiveauthors.Do not reuseotheredition;exactTOCnotobtained."
+        }
+      ],
+      "blocker": "Targetedwebsearch2026Берденоваgrade9returnedactualpublisherindexsnippetwith2019grade9and2020grade11,not2026grade9fiveauthors.Do not reuseotheredition;exactTOCnotobtained. Exact TOC/objectives and runnable full-year coverage remain unverified.",
       "fallback": "request-topic-title-or-private-reviewed-toc",
-      "sourceFound": null,
+      "sourceFound": true,
       "editionConfirmed": false,
       "structureStatus": "not-obtained",
       "methodicalReview": "no-lesson-yet"
@@ -1319,10 +1375,17 @@
       "executableBookLessons": 0,
       "fullYearRoutes": 0,
       "permittedCovers": 0,
-      "searchHistory": [],
-      "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
+      "searchHistory": [
+        {
+          "method": "individual metadata reconciliation with actual ministry table row",
+          "source": "https://expert.study-inn.kz/uchebniki-kaz/aza-tili-men-debieti-9-synyp-o-uly-y-1-b-lim-2026",
+          "observedOn": "2026-10-20",
+          "result": "Catalogue target: grade9/ru/2026/Қазақ тілі мен әдебиеті;Ф. Оразбаева,Ж. Дәулетбекова,А. Рауандина,Р. Рахметова,Қ. Жайлаубаева,Б. Мукеева,Л. Нурмуханова;Көкжиек-Горизонт;parts[1, 2]. Actualpublishertitlegrade9combinednonKazakhmedium2026part1;all7authorsmatchinclМукеева/Нурмуханова;authororderРахметова/Рауандина differscatalogue.Part2andTOCnotconfirmed."
+        }
+      ],
+      "blocker": "Actualpublishertitlegrade9combinednonKazakhmedium2026part1;all7authorsmatchinclМукеева/Нурмуханова;authororderРахметова/Рауандина differscatalogue.Part2andTOCnotconfirmed. Exact TOC/objectives and runnable full-year coverage remain unverified.",
       "fallback": "request-topic-title-or-private-reviewed-toc",
-      "sourceFound": null,
+      "sourceFound": true,
       "editionConfirmed": false,
       "structureStatus": "not-obtained",
       "methodicalReview": "no-lesson-yet"
@@ -1344,10 +1407,17 @@
       "executableBookLessons": 0,
       "fullYearRoutes": 0,
       "permittedCovers": 0,
-      "searchHistory": [],
-      "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
+      "searchHistory": [
+        {
+          "method": "individual metadata reconciliation with actual ministry table row",
+          "source": "https://www.gov.kz/org/edu/documents/details/892700?lang=ru",
+          "observedOn": "2026-10-20",
+          "result": "Catalogue target: grade9/ru/2019/Қазақ тілі мен әдебиеті;Г. Косымова,М. Бисенбаева,Г. Каримова,Н. Каратаев;Мектеп;parts[]. Chunk4 grade9Russianmedium combinedlanguage/literature2019 Mektep fourauthors match,publisher4862.Not catalogue2026fiveauthors.TOC not processed."
+        }
+      ],
+      "blocker": "Chunk4 grade9Russianmedium combinedlanguage/literature2019 Mektep fourauthors match,publisher4862.Not catalogue2026fiveauthors.TOC not processed. Exact TOC/objectives and runnable full-year coverage remain unverified.",
       "fallback": "request-topic-title-or-private-reviewed-toc",
-      "sourceFound": null,
+      "sourceFound": true,
       "editionConfirmed": false,
       "structureStatus": "not-obtained",
       "methodicalReview": "no-lesson-yet"
@@ -1369,10 +1439,17 @@
       "executableBookLessons": 0,
       "fullYearRoutes": 0,
       "permittedCovers": 0,
-      "searchHistory": [],
-      "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
+      "searchHistory": [
+        {
+          "method": "individual metadata reconciliation with actual ministry table row",
+          "source": "https://zakon.uchet.kz/kaz/docs/V2000020708",
+          "observedOn": "2026-10-20",
+          "result": "Catalogue target: grade9/kk/2026/Қазақ әдебиеті;Б. Керімбекова,Ж. Мұқанова,Ә. Қуанышбаева;Мектеп;parts[]. Targetedwebsearch2026РыскелдиеваandКерімбекова9returnsthirdpartydecreemirrorsnippetsrows4-1Armanthreeauthorsand5-1Mektepthreeauthorsmatchingtargets.Primarypublisherindexesinspectedshow2019not2026files;nonewTOCconfirmed."
+        }
+      ],
+      "blocker": "Targetedwebsearch2026РыскелдиеваandКерімбекова9returnsthirdpartydecreemirrorsnippetsrows4-1Armanthreeauthorsand5-1Mektepthreeauthorsmatchingtargets.Primarypublisherindexesinspectedshow2019not2026files;nonewTOCconfirmed. Exact TOC/objectives and runnable full-year coverage remain unverified.",
       "fallback": "request-topic-title-or-private-reviewed-toc",
-      "sourceFound": null,
+      "sourceFound": true,
       "editionConfirmed": false,
       "structureStatus": "not-obtained",
       "methodicalReview": "no-lesson-yet"
@@ -1394,10 +1471,17 @@
       "executableBookLessons": 0,
       "fullYearRoutes": 0,
       "permittedCovers": 0,
-      "searchHistory": [],
-      "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
+      "searchHistory": [
+        {
+          "method": "individual metadata reconciliation with actual ministry table row",
+          "source": "https://adilet.zan.kz/kaz/docs/V2000020708/compare",
+          "observedOn": "2026-10-20",
+          "result": "Catalogue target: grade9/kk/2026/Қазақ тілі;Ж. Отарбекова,Г. Токтыбаева,Г. Абдолова;Арман-ПВ;parts[]. Targetedwebsearch2026Отарбекова/Абдолова returnsofficialcomparisonsnippetrow1-1threeauthors/year/publisherexactmatch,withold2019rowremovalonly2027-01-01.Publisher9-klassactualindex inspectedandlinks2019Ермекова/Бертілеуова/Абишева,not2026.No2026TOCobtained."
+        }
+      ],
+      "blocker": "Targetedwebsearch2026Отарбекова/Абдолова returnsofficialcomparisonsnippetrow1-1threeauthors/year/publisherexactmatch,withold2019rowremovalonly2027-01-01.Publisher9-klassactualindex inspectedandlinks2019Ермекова/Бертілеуова/Абишева,not2026.No2026TOCobtained. Exact TOC/objectives and runnable full-year coverage remain unverified.",
       "fallback": "request-topic-title-or-private-reviewed-toc",
-      "sourceFound": null,
+      "sourceFound": true,
       "editionConfirmed": false,
       "structureStatus": "not-obtained",
       "methodicalReview": "no-lesson-yet"
@@ -1419,10 +1503,17 @@
       "executableBookLessons": 0,
       "fullYearRoutes": 0,
       "permittedCovers": 0,
-      "searchHistory": [],
-      "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
+      "searchHistory": [
+        {
+          "method": "individual metadata reconciliation with actual ministry table row",
+          "source": "https://www.gov.kz/org/edu/documents/details/892700?lang=ru",
+          "observedOn": "2026-10-20",
+          "result": "Catalogue target: grade9/ru/2019/Қазақ тілі мен әдебиеті;А. Курманалиева,Ж. Искакова,А. Аманбаева;Атамұра;parts[]. Chunk4 grade9Russianmedium combined2019 Atamura author spelling discrepancy:sourceА.Курмангалиева,catalogueА.Курманалиева;Ж.Искакова/А.Аманбаева match.Titlepage needed before edition confirmation."
+        }
+      ],
+      "blocker": "Chunk4 grade9Russianmedium combined2019 Atamura author spelling discrepancy:sourceА.Курмангалиева,catalogueА.Курманалиева;Ж.Искакова/А.Аманбаева match.Titlepage needed before edition confirmation. Exact TOC/objectives and runnable full-year coverage remain unverified.",
       "fallback": "request-topic-title-or-private-reviewed-toc",
-      "sourceFound": null,
+      "sourceFound": true,
       "editionConfirmed": false,
       "structureStatus": "not-obtained",
       "methodicalReview": "no-lesson-yet"
@@ -1737,10 +1828,17 @@
       "executableBookLessons": 0,
       "fullYearRoutes": 0,
       "permittedCovers": 0,
-      "searchHistory": [],
-      "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
+      "searchHistory": [
+        {
+          "method": "individual metadata reconciliation with actual ministry table row",
+          "source": "https://www.gov.kz/org/edu/documents/details/892700?lang=ru",
+          "observedOn": "2026-10-20",
+          "result": "Catalogue target: grade8/ru/2018/Қазақ тілі мен әдебиеті;Г. Қосымова,А. Сатбекова,Е. Арын,К. Рахымжанов;Мектеп;parts[]. Chunk4 grade8Russianmedium combinedlanguage/literature2018 Mektep fourauthors match,exactpublisher8439.TOC not processed."
+        }
+      ],
+      "blocker": "Chunk4 grade8Russianmedium combinedlanguage/literature2018 Mektep fourauthors match,exactpublisher8439.TOC not processed. Exact TOC/objectives and runnable full-year coverage remain unverified.",
       "fallback": "request-topic-title-or-private-reviewed-toc",
-      "sourceFound": null,
+      "sourceFound": true,
       "editionConfirmed": false,
       "structureStatus": "not-obtained",
       "methodicalReview": "no-lesson-yet"
@@ -1762,10 +1860,17 @@
       "executableBookLessons": 0,
       "fullYearRoutes": 0,
       "permittedCovers": 0,
-      "searchHistory": [],
-      "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
+      "searchHistory": [
+        {
+          "method": "individual metadata reconciliation with actual ministry table row",
+          "source": "https://www.gov.kz/org/edu/documents/details/892700?lang=kk",
+          "observedOn": "2026-10-20",
+          "result": "Catalogue target: grade7/kk/2024/Қазақ тілі;Ж. Отарбекова,Г. Тоқтыбаева,А. Тоқбаева;Арман-ПВ;parts[]. Chunk3 grade7language2024 Arman Ж.Отарбекова/Г.Тоқтыбаева/А.Тоқбаева;exact publicPDF1f4196f6466546c8a13d880c6483465d;not older2017threeauthors.TOC not processed."
+        }
+      ],
+      "blocker": "Chunk3 grade7language2024 Arman Ж.Отарбекова/Г.Тоқтыбаева/А.Тоқбаева;exact publicPDF1f4196f6466546c8a13d880c6483465d;not older2017threeauthors.TOC not processed. Exact TOC/objectives and runnable full-year coverage remain unverified.",
       "fallback": "request-topic-title-or-private-reviewed-toc",
-      "sourceFound": null,
+      "sourceFound": true,
       "editionConfirmed": false,
       "structureStatus": "not-obtained",
       "methodicalReview": "no-lesson-yet"
@@ -1787,10 +1892,17 @@
       "executableBookLessons": 0,
       "fullYearRoutes": 0,
       "permittedCovers": 0,
-      "searchHistory": [],
-      "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
+      "searchHistory": [
+        {
+          "method": "individual metadata reconciliation with actual ministry table row",
+          "source": "https://www.gov.kz/org/edu/documents/details/892700?lang=kk",
+          "observedOn": "2026-10-20",
+          "result": "Catalogue target: grade7/kk/2025/Қазақ әдебиеті;А. Ақтанова,А. Жүндібаева,Ж. Нұрлыбаева;Атамұра;parts[]. Chunk3 grade7literature2025 Atamura А.Ақтанова/А.Жүндібаева/Ж.Нұрлыбаева;link әдебиеті-3 also historically2017differentauthors;publisher titlepage/year must be reconciled before reuse."
+        }
+      ],
+      "blocker": "Chunk3 grade7literature2025 Atamura А.Ақтанова/А.Жүндібаева/Ж.Нұрлыбаева;link әдебиеті-3 also historically2017differentauthors;publisher titlepage/year must be reconciled before reuse. Exact TOC/objectives and runnable full-year coverage remain unverified.",
       "fallback": "request-topic-title-or-private-reviewed-toc",
-      "sourceFound": null,
+      "sourceFound": true,
       "editionConfirmed": false,
       "structureStatus": "not-obtained",
       "methodicalReview": "no-lesson-yet"
@@ -1812,10 +1924,17 @@
       "executableBookLessons": 0,
       "fullYearRoutes": 0,
       "permittedCovers": 0,
-      "searchHistory": [],
-      "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
+      "searchHistory": [
+        {
+          "method": "individual metadata reconciliation with actual ministry table row",
+          "source": "https://www.gov.kz/org/edu/documents/details/892700?lang=kk",
+          "observedOn": "2026-10-20",
+          "result": "Catalogue target: grade7/kk/2025/Қазақ әдебиеті;Б. Керімбекова,Ә. Қуанышбаева,Ж. Мұқанова;Мектеп;parts[]. Chunk3 grade7literature2025 Mektep threeauthors match,link7745;older2017edition lacks third author,do not merge.TOC not processed."
+        }
+      ],
+      "blocker": "Chunk3 grade7literature2025 Mektep threeauthors match,link7745;older2017edition lacks third author,do not merge.TOC not processed. Exact TOC/objectives and runnable full-year coverage remain unverified.",
       "fallback": "request-topic-title-or-private-reviewed-toc",
-      "sourceFound": null,
+      "sourceFound": true,
       "editionConfirmed": false,
       "structureStatus": "not-obtained",
       "methodicalReview": "no-lesson-yet"
@@ -1837,10 +1956,17 @@
       "executableBookLessons": 0,
       "fullYearRoutes": 0,
       "permittedCovers": 0,
-      "searchHistory": [],
-      "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
+      "searchHistory": [
+        {
+          "method": "individual metadata reconciliation with actual ministry table row",
+          "source": "https://www.gov.kz/org/edu/documents/details/892700?lang=kk",
+          "observedOn": "2026-10-20",
+          "result": "Catalogue target: grade7/kk/2024/Қазақ тілі;Б. Қапалбек,С. Жантасова,Т. Мадиева,А. Омарова;Мектеп;parts[]. Chunk3 grade7language2024 Mektep four matching authors;exact publisher linka7e4;not older2017edition6a2q.TOC not processed."
+        }
+      ],
+      "blocker": "Chunk3 grade7language2024 Mektep four matching authors;exact publisher linka7e4;not older2017edition6a2q.TOC not processed. Exact TOC/objectives and runnable full-year coverage remain unverified.",
       "fallback": "request-topic-title-or-private-reviewed-toc",
-      "sourceFound": null,
+      "sourceFound": true,
       "editionConfirmed": false,
       "structureStatus": "not-obtained",
       "methodicalReview": "no-lesson-yet"
@@ -1862,10 +1988,17 @@
       "executableBookLessons": 0,
       "fullYearRoutes": 0,
       "permittedCovers": 0,
-      "searchHistory": [],
-      "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
+      "searchHistory": [
+        {
+          "method": "individual metadata reconciliation with actual ministry table row",
+          "source": "https://www.gov.kz/org/edu/documents/details/892700?lang=kk",
+          "observedOn": "2026-10-20",
+          "result": "Catalogue target: grade7/kk/2025/Қазақ әдебиеті;С. Тұрсынғалиева,Р. Зайкенова,Г. Рыскелдиева;Арман-ПВ;parts[]. Chunk3 grade7literature2025 Arman threeauthors match,linkedcloud.mail.ru/public/Rtiz/sbrMWJhCK;third-party cloud not fetched in thispass. No inferred contents."
+        }
+      ],
+      "blocker": "Chunk3 grade7literature2025 Arman threeauthors match,linkedcloud.mail.ru/public/Rtiz/sbrMWJhCK;third-party cloud not fetched in thispass. No inferred contents. Exact TOC/objectives and runnable full-year coverage remain unverified.",
       "fallback": "request-topic-title-or-private-reviewed-toc",
-      "sourceFound": null,
+      "sourceFound": true,
       "editionConfirmed": false,
       "structureStatus": "not-obtained",
       "methodicalReview": "no-lesson-yet"
@@ -1887,10 +2020,17 @@
       "executableBookLessons": 0,
       "fullYearRoutes": 0,
       "permittedCovers": 0,
-      "searchHistory": [],
-      "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
+      "searchHistory": [
+        {
+          "method": "individual metadata reconciliation with actual ministry table row",
+          "source": "https://www.gov.kz/org/edu/documents/details/892700?lang=kk",
+          "observedOn": "2026-10-20",
+          "result": "Catalogue target: grade7/kk/2024/Қазақ тілі;Г. Косымова,Р. Рахметова,Ж. Бекжанова;Атамұра;parts[]. Chunk3 grade7language2024,Г.Қосымова/Р.Рахметова/Ж.Бекжанова match;ministry link points to Қазақстан тарихы7,not language.Reject subject-mismatched source;do not reuse older2017languageTOC."
+        }
+      ],
+      "blocker": "Chunk3 grade7language2024,Г.Қосымова/Р.Рахметова/Ж.Бекжанова match;ministry link points to Қазақстан тарихы7,not language.Reject subject-mismatched source;do not reuse older2017languageTOC. Exact TOC/objectives and runnable full-year coverage remain unverified.",
       "fallback": "request-topic-title-or-private-reviewed-toc",
-      "sourceFound": null,
+      "sourceFound": true,
       "editionConfirmed": false,
       "structureStatus": "not-obtained",
       "methodicalReview": "no-lesson-yet"
@@ -1915,10 +2055,17 @@
       "executableBookLessons": 0,
       "fullYearRoutes": 0,
       "permittedCovers": 0,
-      "searchHistory": [],
-      "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
+      "searchHistory": [
+        {
+          "method": "individual metadata reconciliation with actual ministry table row",
+          "source": "https://expert.study-inn.kz/uchebniki-kaz/7-synyp-aza-tili-men-debieti-o-uly-2025",
+          "observedOn": "2026-10-20",
+          "result": "Catalogue target: grade7/ru/2025/Қазақ тілі мен әдебиеті;Ф. Оразбаева,Ж. Дәулетбекова,Р. Рахметова,А. Рауандина,Б. Мукеева;Көкжиек-Горизонт;parts[1, 2]. Publisherpagetitle2025part1butembeddedbooklabel7SB1_2024;download7--1-i.pdfpath2026/10/22after sessiondate.Authorsnotexposed;do not confirmyear/completepartsfromslug."
+        }
+      ],
+      "blocker": "Publisherpagetitle2025part1butembeddedbooklabel7SB1_2024;download7--1-i.pdfpath2026/10/22after sessiondate.Authorsnotexposed;do not confirmyear/completepartsfromslug. Exact TOC/objectives and runnable full-year coverage remain unverified.",
       "fallback": "request-topic-title-or-private-reviewed-toc",
-      "sourceFound": null,
+      "sourceFound": true,
       "editionConfirmed": false,
       "structureStatus": "not-obtained",
       "methodicalReview": "no-lesson-yet"
@@ -1940,10 +2087,17 @@
       "executableBookLessons": 0,
       "fullYearRoutes": 0,
       "permittedCovers": 0,
-      "searchHistory": [],
-      "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
+      "searchHistory": [
+        {
+          "method": "individual metadata reconciliation with actual ministry table row",
+          "source": "https://www.gov.kz/org/edu/documents/details/892700?lang=kk",
+          "observedOn": "2026-10-20",
+          "result": "Catalogue target: grade6/kk/2018/Қазақ әдебиеті;С. Қасқабасов,Р. Әлмұханова,Е. Раушанов,А. Тиынтай;Жазушы;parts[]. Chunk2 grade6title/subject2018,publisher and author set individually matched. Distinct Mektep95e9language/7975literature;Atamura language/literature-2;Arman languagePDF7a270449b20946cbafe723890f46cb60/literatureb07ddae2e53e4a88b752ddf3deef92c0;Zhazushyka6.pdf. Files/TOCs not yet processed;index is not admission proof."
+        }
+      ],
+      "blocker": "Chunk2 grade6title/subject2018,publisher and author set individually matched. Distinct Mektep95e9language/7975literature;Atamura language/literature-2;Arman languagePDF7a270449b20946cbafe723890f46cb60/literatureb07ddae2e53e4a88b752ddf3deef92c0;Zhazushyka6.pdf. Files/TOCs not yet processed;index is not admission proof. Exact TOC/objectives and runnable full-year coverage remain unverified.",
       "fallback": "request-topic-title-or-private-reviewed-toc",
-      "sourceFound": null,
+      "sourceFound": true,
       "editionConfirmed": false,
       "structureStatus": "not-obtained",
       "methodicalReview": "no-lesson-yet"
@@ -1965,10 +2119,17 @@
       "executableBookLessons": 0,
       "fullYearRoutes": 0,
       "permittedCovers": 0,
-      "searchHistory": [],
-      "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
+      "searchHistory": [
+        {
+          "method": "individual metadata reconciliation with actual ministry table row",
+          "source": "https://www.gov.kz/org/edu/documents/details/892700?lang=kk",
+          "observedOn": "2026-10-20",
+          "result": "Catalogue target: grade6/kk/2018/Қазақ тілі;Т. Ермекова,Ж. Отарбекова,Г. Тоқтыбаева;Арман-ПВ;parts[]. Chunk2 grade6title/subject2018,publisher and author set individually matched. Distinct Mektep95e9language/7975literature;Atamura language/literature-2;Arman languagePDF7a270449b20946cbafe723890f46cb60/literatureb07ddae2e53e4a88b752ddf3deef92c0;Zhazushyka6.pdf. Files/TOCs not yet processed;index is not admission proof."
+        }
+      ],
+      "blocker": "Chunk2 grade6title/subject2018,publisher and author set individually matched. Distinct Mektep95e9language/7975literature;Atamura language/literature-2;Arman languagePDF7a270449b20946cbafe723890f46cb60/literatureb07ddae2e53e4a88b752ddf3deef92c0;Zhazushyka6.pdf. Files/TOCs not yet processed;index is not admission proof. Exact TOC/objectives and runnable full-year coverage remain unverified.",
       "fallback": "request-topic-title-or-private-reviewed-toc",
-      "sourceFound": null,
+      "sourceFound": true,
       "editionConfirmed": false,
       "structureStatus": "not-obtained",
       "methodicalReview": "no-lesson-yet"
@@ -2042,10 +2203,17 @@
       "executableBookLessons": 0,
       "fullYearRoutes": 0,
       "permittedCovers": 0,
-      "searchHistory": [],
-      "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
+      "searchHistory": [
+        {
+          "method": "individual metadata reconciliation with actual ministry table row",
+          "source": "https://www.gov.kz/org/edu/documents/details/892700?lang=kk",
+          "observedOn": "2026-10-20",
+          "result": "Catalogue target: grade6/kk/2018/Қазақ әдебиеті;С. Тұрсынғалиева,Р. Зайкенова;Арман-ПВ;parts[]. Chunk2 grade6title/subject2018,publisher and author set individually matched. Distinct Mektep95e9language/7975literature;Atamura language/literature-2;Arman languagePDF7a270449b20946cbafe723890f46cb60/literatureb07ddae2e53e4a88b752ddf3deef92c0;Zhazushyka6.pdf. Files/TOCs not yet processed;index is not admission proof."
+        }
+      ],
+      "blocker": "Chunk2 grade6title/subject2018,publisher and author set individually matched. Distinct Mektep95e9language/7975literature;Atamura language/literature-2;Arman languagePDF7a270449b20946cbafe723890f46cb60/literatureb07ddae2e53e4a88b752ddf3deef92c0;Zhazushyka6.pdf. Files/TOCs not yet processed;index is not admission proof. Exact TOC/objectives and runnable full-year coverage remain unverified.",
       "fallback": "request-topic-title-or-private-reviewed-toc",
-      "sourceFound": null,
+      "sourceFound": true,
       "editionConfirmed": false,
       "structureStatus": "not-obtained",
       "methodicalReview": "no-lesson-yet"
@@ -2067,10 +2235,17 @@
       "executableBookLessons": 0,
       "fullYearRoutes": 0,
       "permittedCovers": 0,
-      "searchHistory": [],
-      "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
+      "searchHistory": [
+        {
+          "method": "individual metadata reconciliation with actual ministry table row",
+          "source": "https://www.gov.kz/org/edu/documents/details/892700?lang=kk",
+          "observedOn": "2026-10-20",
+          "result": "Catalogue target: grade6/kk/2018/Қазақ әдебиеті;Б. Керімбекова,Ж. Мұқанова;Мектеп;parts[]. Chunk2 grade6title/subject2018,publisher and author set individually matched. Distinct Mektep95e9language/7975literature;Atamura language/literature-2;Arman languagePDF7a270449b20946cbafe723890f46cb60/literatureb07ddae2e53e4a88b752ddf3deef92c0;Zhazushyka6.pdf. Files/TOCs not yet processed;index is not admission proof."
+        }
+      ],
+      "blocker": "Chunk2 grade6title/subject2018,publisher and author set individually matched. Distinct Mektep95e9language/7975literature;Atamura language/literature-2;Arman languagePDF7a270449b20946cbafe723890f46cb60/literatureb07ddae2e53e4a88b752ddf3deef92c0;Zhazushyka6.pdf. Files/TOCs not yet processed;index is not admission proof. Exact TOC/objectives and runnable full-year coverage remain unverified.",
       "fallback": "request-topic-title-or-private-reviewed-toc",
-      "sourceFound": null,
+      "sourceFound": true,
       "editionConfirmed": false,
       "structureStatus": "not-obtained",
       "methodicalReview": "no-lesson-yet"
@@ -2092,10 +2267,17 @@
       "executableBookLessons": 0,
       "fullYearRoutes": 0,
       "permittedCovers": 0,
-      "searchHistory": [],
-      "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
+      "searchHistory": [
+        {
+          "method": "individual metadata reconciliation with actual ministry table row",
+          "source": "https://www.gov.kz/org/edu/documents/details/892700?lang=kk",
+          "observedOn": "2026-10-20",
+          "result": "Catalogue target: grade6/kk/2018/Қазақ тілі;Б. Әрінова,Г. Раева,Г. Кәрімова,Л. Жұмекенова;Атамұра;parts[]. Chunk2 grade6title/subject2018,publisher and author set individually matched. Distinct Mektep95e9language/7975literature;Atamura language/literature-2;Arman languagePDF7a270449b20946cbafe723890f46cb60/literatureb07ddae2e53e4a88b752ddf3deef92c0;Zhazushyka6.pdf. Files/TOCs not yet processed;index is not admission proof."
+        }
+      ],
+      "blocker": "Chunk2 grade6title/subject2018,publisher and author set individually matched. Distinct Mektep95e9language/7975literature;Atamura language/literature-2;Arman languagePDF7a270449b20946cbafe723890f46cb60/literatureb07ddae2e53e4a88b752ddf3deef92c0;Zhazushyka6.pdf. Files/TOCs not yet processed;index is not admission proof. Exact TOC/objectives and runnable full-year coverage remain unverified.",
       "fallback": "request-topic-title-or-private-reviewed-toc",
-      "sourceFound": null,
+      "sourceFound": true,
       "editionConfirmed": false,
       "structureStatus": "not-obtained",
       "methodicalReview": "no-lesson-yet"
@@ -2117,10 +2299,17 @@
       "executableBookLessons": 0,
       "fullYearRoutes": 0,
       "permittedCovers": 0,
-      "searchHistory": [],
-      "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
+      "searchHistory": [
+        {
+          "method": "individual metadata reconciliation with actual ministry table row",
+          "source": "https://www.gov.kz/org/edu/documents/details/892700?lang=kk",
+          "observedOn": "2026-10-20",
+          "result": "Catalogue target: grade6/kk/2018/Қазақ әдебиеті;А. Ақтанова,А. Жүндібаева,Л. Жұмекенова;Атамұра;parts[]. Chunk2 grade6title/subject2018,publisher and author set individually matched. Distinct Mektep95e9language/7975literature;Atamura language/literature-2;Arman languagePDF7a270449b20946cbafe723890f46cb60/literatureb07ddae2e53e4a88b752ddf3deef92c0;Zhazushyka6.pdf. Files/TOCs not yet processed;index is not admission proof."
+        }
+      ],
+      "blocker": "Chunk2 grade6title/subject2018,publisher and author set individually matched. Distinct Mektep95e9language/7975literature;Atamura language/literature-2;Arman languagePDF7a270449b20946cbafe723890f46cb60/literatureb07ddae2e53e4a88b752ddf3deef92c0;Zhazushyka6.pdf. Files/TOCs not yet processed;index is not admission proof. Exact TOC/objectives and runnable full-year coverage remain unverified.",
       "fallback": "request-topic-title-or-private-reviewed-toc",
-      "sourceFound": null,
+      "sourceFound": true,
       "editionConfirmed": false,
       "structureStatus": "not-obtained",
       "methodicalReview": "no-lesson-yet"
@@ -2142,10 +2331,17 @@
       "executableBookLessons": 0,
       "fullYearRoutes": 0,
       "permittedCovers": 0,
-      "searchHistory": [],
-      "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
+      "searchHistory": [
+        {
+          "method": "individual metadata reconciliation with actual ministry table row",
+          "source": "https://www.gov.kz/org/edu/documents/details/892700?lang=kk",
+          "observedOn": "2026-10-20",
+          "result": "Catalogue target: grade6/kk/2018/Қазақ тілі;М. Жолшаева,Ғ. Отарбаева,Г. Нұрманова;Мектеп;parts[]. Chunk2 grade6title/subject2018,publisher and author set individually matched. Distinct Mektep95e9language/7975literature;Atamura language/literature-2;Arman languagePDF7a270449b20946cbafe723890f46cb60/literatureb07ddae2e53e4a88b752ddf3deef92c0;Zhazushyka6.pdf. Files/TOCs not yet processed;index is not admission proof."
+        }
+      ],
+      "blocker": "Chunk2 grade6title/subject2018,publisher and author set individually matched. Distinct Mektep95e9language/7975literature;Atamura language/literature-2;Arman languagePDF7a270449b20946cbafe723890f46cb60/literatureb07ddae2e53e4a88b752ddf3deef92c0;Zhazushyka6.pdf. Files/TOCs not yet processed;index is not admission proof. Exact TOC/objectives and runnable full-year coverage remain unverified.",
       "fallback": "request-topic-title-or-private-reviewed-toc",
-      "sourceFound": null,
+      "sourceFound": true,
       "editionConfirmed": false,
       "structureStatus": "not-obtained",
       "methodicalReview": "no-lesson-yet"
@@ -2167,10 +2363,17 @@
       "executableBookLessons": 0,
       "fullYearRoutes": 0,
       "permittedCovers": 0,
-      "searchHistory": [],
-      "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
+      "searchHistory": [
+        {
+          "method": "individual metadata reconciliation with actual ministry table row",
+          "source": "https://www.gov.kz/org/edu/documents/details/892700?lang=ru",
+          "observedOn": "2026-10-20",
+          "result": "Catalogue target: grade6/ru/2018/Қазақ тілі мен әдебиеті;Г. Қосымова,А. Сатбекова,К. Берденова,К. Рахымжанов;Мектеп;parts[]. Chunk2grade6combined2018Mektep4authorsmatch,exactpublisher010f.Notgrade11sameauthors.NoTOCinspected."
+        }
+      ],
+      "blocker": "Chunk2grade6combined2018Mektep4authorsmatch,exactpublisher010f.Notgrade11sameauthors.NoTOCinspected. Exact TOC/objectives and runnable full-year coverage remain unverified.",
       "fallback": "request-topic-title-or-private-reviewed-toc",
-      "sourceFound": null,
+      "sourceFound": true,
       "editionConfirmed": false,
       "structureStatus": "not-obtained",
       "methodicalReview": "no-lesson-yet"
@@ -2192,10 +2395,17 @@
       "executableBookLessons": 0,
       "fullYearRoutes": 0,
       "permittedCovers": 0,
-      "searchHistory": [],
-      "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
+      "searchHistory": [
+        {
+          "method": "individual metadata reconciliation with actual ministry table row",
+          "source": "https://www.gov.kz/org/edu/documents/details/892700?lang=kk",
+          "observedOn": "2026-10-20",
+          "result": "Catalogue target: grade5/kk/2017/Қазақ әдебиеті;С. Тұрсынғалиева,Р. Зайкенова;Арман-ПВ;parts[]. Chunks1–2 grade5title/subject2017,publisher and author set individually matched. Mektep languagef79q/literature6e1e;Arman languagePDFb2e03dad6c4148809cf0f75a814f3a15/literaturea8c8767237e542259cf353103562ee9d;Atamura language/literature distinct pages. TOC and current admission not verified."
+        }
+      ],
+      "blocker": "Chunks1–2 grade5title/subject2017,publisher and author set individually matched. Mektep languagef79q/literature6e1e;Arman languagePDFb2e03dad6c4148809cf0f75a814f3a15/literaturea8c8767237e542259cf353103562ee9d;Atamura language/literature distinct pages. TOC and current admission not verified. Exact TOC/objectives and runnable full-year coverage remain unverified.",
       "fallback": "request-topic-title-or-private-reviewed-toc",
-      "sourceFound": null,
+      "sourceFound": true,
       "editionConfirmed": false,
       "structureStatus": "not-obtained",
       "methodicalReview": "no-lesson-yet"
@@ -2217,10 +2427,17 @@
       "executableBookLessons": 0,
       "fullYearRoutes": 0,
       "permittedCovers": 0,
-      "searchHistory": [],
-      "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
+      "searchHistory": [
+        {
+          "method": "individual metadata reconciliation with actual ministry table row",
+          "source": "https://www.gov.kz/org/edu/documents/details/892700?lang=kk",
+          "observedOn": "2026-10-20",
+          "result": "Catalogue target: grade5/kk/2017/Қазақ тілі;Б. Қапалбек,М. Жолшаева,Т. Мадиева;Мектеп;parts[]. Chunks1–2 grade5title/subject2017,publisher and author set individually matched. Mektep languagef79q/literature6e1e;Arman languagePDFb2e03dad6c4148809cf0f75a814f3a15/literaturea8c8767237e542259cf353103562ee9d;Atamura language/literature distinct pages. TOC and current admission not verified."
+        }
+      ],
+      "blocker": "Chunks1–2 grade5title/subject2017,publisher and author set individually matched. Mektep languagef79q/literature6e1e;Arman languagePDFb2e03dad6c4148809cf0f75a814f3a15/literaturea8c8767237e542259cf353103562ee9d;Atamura language/literature distinct pages. TOC and current admission not verified. Exact TOC/objectives and runnable full-year coverage remain unverified.",
       "fallback": "request-topic-title-or-private-reviewed-toc",
-      "sourceFound": null,
+      "sourceFound": true,
       "editionConfirmed": false,
       "structureStatus": "not-obtained",
       "methodicalReview": "no-lesson-yet"
@@ -2242,10 +2459,17 @@
       "executableBookLessons": 0,
       "fullYearRoutes": 0,
       "permittedCovers": 0,
-      "searchHistory": [],
-      "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
+      "searchHistory": [
+        {
+          "method": "individual metadata reconciliation with actual ministry table row",
+          "source": "https://www.gov.kz/org/edu/documents/details/892700?lang=kk",
+          "observedOn": "2026-10-20",
+          "result": "Catalogue target: grade5/kk/2017/Қазақ тілі;Т. Ермекова,Ж. Отарбекова,Р. Мұнасаева;Арман-ПВ;parts[]. Chunks1–2 grade5title/subject2017,publisher and author set individually matched. Mektep languagef79q/literature6e1e;Arman languagePDFb2e03dad6c4148809cf0f75a814f3a15/literaturea8c8767237e542259cf353103562ee9d;Atamura language/literature distinct pages. TOC and current admission not verified."
+        }
+      ],
+      "blocker": "Chunks1–2 grade5title/subject2017,publisher and author set individually matched. Mektep languagef79q/literature6e1e;Arman languagePDFb2e03dad6c4148809cf0f75a814f3a15/literaturea8c8767237e542259cf353103562ee9d;Atamura language/literature distinct pages. TOC and current admission not verified. Exact TOC/objectives and runnable full-year coverage remain unverified.",
       "fallback": "request-topic-title-or-private-reviewed-toc",
-      "sourceFound": null,
+      "sourceFound": true,
       "editionConfirmed": false,
       "structureStatus": "not-obtained",
       "methodicalReview": "no-lesson-yet"
@@ -2267,10 +2491,17 @@
       "executableBookLessons": 0,
       "fullYearRoutes": 0,
       "permittedCovers": 0,
-      "searchHistory": [],
-      "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
+      "searchHistory": [
+        {
+          "method": "individual metadata reconciliation with actual ministry table row",
+          "source": "https://www.gov.kz/org/edu/documents/details/892700?lang=kk",
+          "observedOn": "2026-10-20",
+          "result": "Catalogue target: grade5/kk/2017/Қазақ әдебиеті;Б. Керімбекова,Ә. Қуанышбаева;Мектеп;parts[]. Chunks1–2 grade5title/subject2017,publisher and author set individually matched. Mektep languagef79q/literature6e1e;Arman languagePDFb2e03dad6c4148809cf0f75a814f3a15/literaturea8c8767237e542259cf353103562ee9d;Atamura language/literature distinct pages. TOC and current admission not verified."
+        }
+      ],
+      "blocker": "Chunks1–2 grade5title/subject2017,publisher and author set individually matched. Mektep languagef79q/literature6e1e;Arman languagePDFb2e03dad6c4148809cf0f75a814f3a15/literaturea8c8767237e542259cf353103562ee9d;Atamura language/literature distinct pages. TOC and current admission not verified. Exact TOC/objectives and runnable full-year coverage remain unverified.",
       "fallback": "request-topic-title-or-private-reviewed-toc",
-      "sourceFound": null,
+      "sourceFound": true,
       "editionConfirmed": false,
       "structureStatus": "not-obtained",
       "methodicalReview": "no-lesson-yet"
@@ -2292,10 +2523,17 @@
       "executableBookLessons": 0,
       "fullYearRoutes": 0,
       "permittedCovers": 0,
-      "searchHistory": [],
-      "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
+      "searchHistory": [
+        {
+          "method": "individual metadata reconciliation with actual ministry table row",
+          "source": "https://www.gov.kz/org/edu/documents/details/892700?lang=kk",
+          "observedOn": "2026-10-20",
+          "result": "Catalogue target: grade5/kk/2017/Қазақ тілі;Ж. Дәулетбекова,Г. Қосымова;Атамұра;parts[]. Chunks1–2 grade5title/subject2017,publisher and author set individually matched. Mektep languagef79q/literature6e1e;Arman languagePDFb2e03dad6c4148809cf0f75a814f3a15/literaturea8c8767237e542259cf353103562ee9d;Atamura language/literature distinct pages. TOC and current admission not verified."
+        }
+      ],
+      "blocker": "Chunks1–2 grade5title/subject2017,publisher and author set individually matched. Mektep languagef79q/literature6e1e;Arman languagePDFb2e03dad6c4148809cf0f75a814f3a15/literaturea8c8767237e542259cf353103562ee9d;Atamura language/literature distinct pages. TOC and current admission not verified. Exact TOC/objectives and runnable full-year coverage remain unverified.",
       "fallback": "request-topic-title-or-private-reviewed-toc",
-      "sourceFound": null,
+      "sourceFound": true,
       "editionConfirmed": false,
       "structureStatus": "not-obtained",
       "methodicalReview": "no-lesson-yet"
@@ -2317,10 +2555,17 @@
       "executableBookLessons": 0,
       "fullYearRoutes": 0,
       "permittedCovers": 0,
-      "searchHistory": [],
-      "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
+      "searchHistory": [
+        {
+          "method": "individual metadata reconciliation with actual ministry table row",
+          "source": "https://www.gov.kz/org/edu/documents/details/892700?lang=kk",
+          "observedOn": "2026-10-20",
+          "result": "Catalogue target: grade5/kk/2017/Қазақ әдебиеті;А. Ақтанова,А. Жундибаева;Атамұра;parts[]. Chunks1–2 grade5title/subject2017,publisher and author set individually matched. Mektep languagef79q/literature6e1e;Arman languagePDFb2e03dad6c4148809cf0f75a814f3a15/literaturea8c8767237e542259cf353103562ee9d;Atamura language/literature distinct pages. TOC and current admission not verified."
+        }
+      ],
+      "blocker": "Chunks1–2 grade5title/subject2017,publisher and author set individually matched. Mektep languagef79q/literature6e1e;Arman languagePDFb2e03dad6c4148809cf0f75a814f3a15/literaturea8c8767237e542259cf353103562ee9d;Atamura language/literature distinct pages. TOC and current admission not verified. Exact TOC/objectives and runnable full-year coverage remain unverified.",
       "fallback": "request-topic-title-or-private-reviewed-toc",
-      "sourceFound": null,
+      "sourceFound": true,
       "editionConfirmed": false,
       "structureStatus": "not-obtained",
       "methodicalReview": "no-lesson-yet"
@@ -2391,10 +2636,17 @@
       "executableBookLessons": 0,
       "fullYearRoutes": 0,
       "permittedCovers": 0,
-      "searchHistory": [],
-      "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
+      "searchHistory": [
+        {
+          "method": "individual metadata reconciliation with actual ministry table row",
+          "source": "https://www.gov.kz/org/edu/documents/details/892700?lang=ru",
+          "observedOn": "2026-10-20",
+          "result": "Catalogue target: grade4/ru/2019/Қазақ тілі;Н. Даулеткереева,Г. Мухангалиева;Алматыкітап баспасы;parts[1, 2, 3]. Chunk1grade4language2019AlmatykitapН.Даулеткереева/Г.Мухангалиева,parts1/2/3exactlinks15974/15975/15976.Not2026fourauthoredition.NoTOCinspected."
+        }
+      ],
+      "blocker": "Chunk1grade4language2019AlmatykitapН.Даулеткереева/Г.Мухангалиева,parts1/2/3exactlinks15974/15975/15976.Not2026fourauthoredition.NoTOCinspected. Exact TOC/objectives and runnable full-year coverage remain unverified.",
       "fallback": "request-topic-title-or-private-reviewed-toc",
-      "sourceFound": null,
+      "sourceFound": true,
       "editionConfirmed": false,
       "structureStatus": "not-obtained",
       "methodicalReview": "no-lesson-yet"
@@ -2419,10 +2671,17 @@
       "executableBookLessons": 0,
       "fullYearRoutes": 0,
       "permittedCovers": 0,
-      "searchHistory": [],
-      "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
+      "searchHistory": [
+        {
+          "method": "individual metadata reconciliation with actual ministry table row",
+          "source": "https://www.gov.kz/org/edu/documents/details/892700?lang=kk",
+          "observedOn": "2026-10-20",
+          "result": "Catalogue target: grade4/kk/2019/Қазақ тілі;Ә. Жұмабаева,Г. Уайсова,Г. Сәдуақас;Атамұра;parts[1, 2]. Chunk1 grade4language2019 Atamura three matching authors;two separate parts linked. No2026edition substitution;TOC unprocessed."
+        }
+      ],
+      "blocker": "Chunk1 grade4language2019 Atamura three matching authors;two separate parts linked. No2026edition substitution;TOC unprocessed. Exact TOC/objectives and runnable full-year coverage remain unverified.",
       "fallback": "request-topic-title-or-private-reviewed-toc",
-      "sourceFound": null,
+      "sourceFound": true,
       "editionConfirmed": false,
       "structureStatus": "not-obtained",
       "methodicalReview": "no-lesson-yet"
@@ -2447,10 +2706,17 @@
       "executableBookLessons": 0,
       "fullYearRoutes": 0,
       "permittedCovers": 0,
-      "searchHistory": [],
-      "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
+      "searchHistory": [
+        {
+          "method": "individual metadata reconciliation with actual ministry table row",
+          "source": "https://www.gov.kz/org/edu/documents/details/892700?lang=ru",
+          "observedOn": "2026-10-20",
+          "result": "Catalogue target: grade4/ru/2026/Қазақ тілі;Н. Дәулеткереева,Г. Мұқанғалиева,А. Сейтбекова,А. Қасенова;Алматыкітап баспасы;parts[1, 2]. Targetedwebsearch2026СейтбековаҚасенова returnednoexacteditionresult;ministry892700ru chunk1grade4only2019twoauthors/threeparts,not2026fourauthors.NoTOCobtained;notexhaustedallpublishersources."
+        }
+      ],
+      "blocker": "Targetedwebsearch2026СейтбековаҚасенова returnednoexacteditionresult;ministry892700ru chunk1grade4only2019twoauthors/threeparts,not2026fourauthors.NoTOCobtained;notexhaustedallpublishersources. Exact TOC/objectives and runnable full-year coverage remain unverified.",
       "fallback": "request-topic-title-or-private-reviewed-toc",
-      "sourceFound": null,
+      "sourceFound": false,
       "editionConfirmed": false,
       "structureStatus": "not-obtained",
       "methodicalReview": "no-lesson-yet"
@@ -2475,10 +2741,17 @@
       "executableBookLessons": 0,
       "fullYearRoutes": 0,
       "permittedCovers": 0,
-      "searchHistory": [],
-      "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
+      "searchHistory": [
+        {
+          "method": "individual metadata reconciliation with actual ministry table row",
+          "source": "https://adilet.zan.kz/kaz/docs/V2000020708/compare",
+          "observedOn": "2026-10-20",
+          "result": "Catalogue target: grade4/kk/2026/Қазақ тілі;Ә. Жұмабаева,Г. Уайсова,Г. Сәдуақас,А. Бесірова,А. Ахметқұлова;Атамұра;parts[1, 2]. Targetedwebsearch2026grade4Ахметқұлова returnsofficialcomparisonsnippetrow1-1fiveauthors/year/parts1/2match;old2019rowremovalonly2027-01-01.Publishersearchreturnedgrade3notgrade4;noexactTOC."
+        }
+      ],
+      "blocker": "Targetedwebsearch2026grade4Ахметқұлова returnsofficialcomparisonsnippetrow1-1fiveauthors/year/parts1/2match;old2019rowremovalonly2027-01-01.Publishersearchreturnedgrade3notgrade4;noexactTOC. Exact TOC/objectives and runnable full-year coverage remain unverified.",
       "fallback": "request-topic-title-or-private-reviewed-toc",
-      "sourceFound": null,
+      "sourceFound": true,
       "editionConfirmed": false,
       "structureStatus": "not-obtained",
       "methodicalReview": "no-lesson-yet"
@@ -2503,10 +2776,17 @@
       "executableBookLessons": 0,
       "fullYearRoutes": 0,
       "permittedCovers": 0,
-      "searchHistory": [],
-      "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
+      "searchHistory": [
+        {
+          "method": "individual metadata reconciliation with actual ministry table row",
+          "source": "https://www.gov.kz/org/edu/documents/details/892700?lang=ru",
+          "observedOn": "2026-10-20",
+          "result": "Catalogue target: grade4/ru/2026/Қазақ тілі;А. Қайырбекова,Б. Нүкебаева,Қ. Баракова;Атамұра;parts[1, 2]. Targetedwebsearch2026grade4Баракова returnednoexactbookresult;ministry892700ru grade4doesnotexposethiseditionlink.No primarytitlepage/TOCconfirmed;continuepublishersearchorprivatereviewedTOC."
+        }
+      ],
+      "blocker": "Targetedwebsearch2026grade4Баракова returnednoexactbookresult;ministry892700ru grade4doesnotexposethiseditionlink.No primarytitlepage/TOCconfirmed;continuepublishersearchorprivatereviewedTOC. Exact TOC/objectives and runnable full-year coverage remain unverified.",
       "fallback": "request-topic-title-or-private-reviewed-toc",
-      "sourceFound": null,
+      "sourceFound": false,
       "editionConfirmed": false,
       "structureStatus": "not-obtained",
       "methodicalReview": "no-lesson-yet"
@@ -2531,10 +2811,17 @@
       "executableBookLessons": 0,
       "fullYearRoutes": 0,
       "permittedCovers": 0,
-      "searchHistory": [],
-      "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
+      "searchHistory": [
+        {
+          "method": "individual metadata reconciliation with actual ministry table row",
+          "source": "https://www.gov.kz/org/edu/documents/details/892700?lang=kk",
+          "observedOn": "2026-10-20",
+          "result": "Catalogue target: grade3/kk/2026/Қазақ тілі;Ә. Жұмабаева,Г. Уайсова,Г. Сәдуақас,А. Бесірова,А. Ахметқұлова;Атамұра;parts[1, 2]. Chunk0 grade3language2026 Atamura:five authors;first initial А.Жұмабаева differs catalogue Ә.Жұмабаева. Separate parts1/2 linked. Edition identity requires publisher titlepage, not silently normalized."
+        }
+      ],
+      "blocker": "Chunk0 grade3language2026 Atamura:five authors;first initial А.Жұмабаева differs catalogue Ә.Жұмабаева. Separate parts1/2 linked. Edition identity requires publisher titlepage, not silently normalized. Exact TOC/objectives and runnable full-year coverage remain unverified.",
       "fallback": "request-topic-title-or-private-reviewed-toc",
-      "sourceFound": null,
+      "sourceFound": true,
       "editionConfirmed": false,
       "structureStatus": "not-obtained",
       "methodicalReview": "no-lesson-yet"
@@ -2559,10 +2846,17 @@
       "executableBookLessons": 0,
       "fullYearRoutes": 0,
       "permittedCovers": 0,
-      "searchHistory": [],
-      "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
+      "searchHistory": [
+        {
+          "method": "individual metadata reconciliation with actual ministry table row",
+          "source": "https://www.gov.kz/org/edu/documents/details/892700?lang=ru",
+          "observedOn": "2026-10-20",
+          "result": "Catalogue target: grade3/ru/2026/Қазақ тілі;А. Қайырбекова,Б. Нүкебаева,Г. Абуова;Атамұра;parts[1, 2]. Chunks0–1grade3nonKazakhmedium2026AtamuraА.Қайырбекова/Б.Нүкебаева/Г.Абуова,parts1/2;part1linkslugтiлi-2-1-частьmay reuseoldgrade2identity;part2slug3-2-часть.Inspectpublisherfilesbeforematch."
+        }
+      ],
+      "blocker": "Chunks0–1grade3nonKazakhmedium2026AtamuraА.Қайырбекова/Б.Нүкебаева/Г.Абуова,parts1/2;part1linkslugтiлi-2-1-частьmay reuseoldgrade2identity;part2slug3-2-часть.Inspectpublisherfilesbeforematch. Exact TOC/objectives and runnable full-year coverage remain unverified.",
       "fallback": "request-topic-title-or-private-reviewed-toc",
-      "sourceFound": null,
+      "sourceFound": true,
       "editionConfirmed": false,
       "structureStatus": "not-obtained",
       "methodicalReview": "no-lesson-yet"
@@ -2587,10 +2881,17 @@
       "executableBookLessons": 0,
       "fullYearRoutes": 0,
       "permittedCovers": 0,
-      "searchHistory": [],
-      "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
+      "searchHistory": [
+        {
+          "method": "individual metadata reconciliation with actual ministry table row",
+          "source": "https://www.gov.kz/org/edu/documents/details/892700?lang=kk",
+          "observedOn": "2026-10-20",
+          "result": "Catalogue target: grade3/kk/2026/Қазақ тілі;С. Нурбекова,Г. Тенгебаева,А. Адилова,М. Шокубасова,Г. Султанова;Арман-ПВ;parts[1, 2]. Chunk0 grade3language2026 Arman:Н.Мурбекова differs catalogueС.Нурбекова;remainingfour authors match. Both links point to Atamura grade3literaryreading, wrong publisher/subject. Reject links as exact book evidence."
+        }
+      ],
+      "blocker": "Chunk0 grade3language2026 Arman:Н.Мурбекова differs catalogueС.Нурбекова;remainingfour authors match. Both links point to Atamura grade3literaryreading, wrong publisher/subject. Reject links as exact book evidence. Exact TOC/objectives and runnable full-year coverage remain unverified.",
       "fallback": "request-topic-title-or-private-reviewed-toc",
-      "sourceFound": null,
+      "sourceFound": true,
       "editionConfirmed": false,
       "structureStatus": "not-obtained",
       "methodicalReview": "no-lesson-yet"
@@ -2615,10 +2916,17 @@
       "executableBookLessons": 0,
       "fullYearRoutes": 0,
       "permittedCovers": 0,
-      "searchHistory": [],
-      "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
+      "searchHistory": [
+        {
+          "method": "individual metadata reconciliation with actual ministry table row",
+          "source": "https://expert.study-inn.kz/uchebniki-kaz/balapan31",
+          "observedOn": "2026-10-20",
+          "result": "Catalogue target: grade3/ru/2026/Қазақ тілі;Ф. Оразбаева,Ж. Дәулетбекова,Р. Рахметова,А. Рауандина,Л. Нурмуханова,Б. Мукеева;Көкжиек-Горизонт;parts[1, 2]. Publisheractualpagegrade3languagepart1;flipbookandpublicPDF3--1-i.pdfunder2026/10/22(dateafter2026-10-20session).Ministry892700ru chunk1lists2026sixauthorsmatchingcatalogue,parts1/2.Noeffectivity/TOCclaimfromfuturepath."
+        }
+      ],
+      "blocker": "Publisheractualpagegrade3languagepart1;flipbookandpublicPDF3--1-i.pdfunder2026/10/22(dateafter2026-10-20session).Ministry892700ru chunk1lists2026sixauthorsmatchingcatalogue,parts1/2.Noeffectivity/TOCclaimfromfuturepath. Exact TOC/objectives and runnable full-year coverage remain unverified.",
       "fallback": "request-topic-title-or-private-reviewed-toc",
-      "sourceFound": null,
+      "sourceFound": true,
       "editionConfirmed": false,
       "structureStatus": "not-obtained",
       "methodicalReview": "no-lesson-yet"
@@ -2643,10 +2951,17 @@
       "executableBookLessons": 0,
       "fullYearRoutes": 0,
       "permittedCovers": 0,
-      "searchHistory": [],
-      "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
+      "searchHistory": [
+        {
+          "method": "individual metadata reconciliation with actual ministry table row",
+          "source": "https://www.armanpv.com/3-klass",
+          "observedOn": "2026-10-20",
+          "result": "Catalogue target: grade3/ru/2026/Қазақ тілі;Б. Капасова,Б. Шукоева,М. Кабасова,А. Омарова;Арман-ПВ;parts[1, 2]. Publisherchunk0hasgrade3nonKazakhmediumlanguageparts1/2,publiccombinedPDF803-008-001к-26andEPUBonitslinkedKazteleporthost.Ministry892700ru chunk1fourauthorsmatchbutwrongAlmatykitapliteraryreadinglink.Rejectwronglink;titlepageunprocessed."
+        }
+      ],
+      "blocker": "Publisherchunk0hasgrade3nonKazakhmediumlanguageparts1/2,publiccombinedPDF803-008-001к-26andEPUBonitslinkedKazteleporthost.Ministry892700ru chunk1fourauthorsmatchbutwrongAlmatykitapliteraryreadinglink.Rejectwronglink;titlepageunprocessed. Exact TOC/objectives and runnable full-year coverage remain unverified.",
       "fallback": "request-topic-title-or-private-reviewed-toc",
-      "sourceFound": null,
+      "sourceFound": true,
       "editionConfirmed": false,
       "structureStatus": "not-obtained",
       "methodicalReview": "no-lesson-yet"
@@ -2671,10 +2986,17 @@
       "executableBookLessons": 0,
       "fullYearRoutes": 0,
       "permittedCovers": 0,
-      "searchHistory": [],
-      "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
+      "searchHistory": [
+        {
+          "method": "individual metadata reconciliation with actual ministry table row",
+          "source": "https://almatykitap.kz/catalog/aza-tili-3-synyp-1-blem-27019/",
+          "observedOn": "2026-10-20",
+          "result": "Catalogue target: grade3/ru/2026/Қазақ тілі;Ә. Хазимова,Б. Салыхова,М. Бейсебекова;Алматыкітап баспасы;parts[1, 2]. Publisherconfirmsgrade3part1nonKazakhmedium2026;authorsnotinpageextract.Ministry892700ru chunk1threeauthorsmatchandpart2link27018.NoTOCextracted."
+        }
+      ],
+      "blocker": "Publisherconfirmsgrade3part1nonKazakhmedium2026;authorsnotinpageextract.Ministry892700ru chunk1threeauthorsmatchandpart2link27018.NoTOCextracted. Exact TOC/objectives and runnable full-year coverage remain unverified.",
       "fallback": "request-topic-title-or-private-reviewed-toc",
-      "sourceFound": null,
+      "sourceFound": true,
       "editionConfirmed": false,
       "structureStatus": "not-obtained",
       "methodicalReview": "no-lesson-yet"
@@ -2699,10 +3021,17 @@
       "executableBookLessons": 0,
       "fullYearRoutes": 0,
       "permittedCovers": 0,
-      "searchHistory": [],
-      "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
+      "searchHistory": [
+        {
+          "method": "individual metadata reconciliation with actual ministry table row",
+          "source": "https://www.gov.kz/org/edu/documents/details/892700?lang=kk",
+          "observedOn": "2026-10-20",
+          "result": "Catalogue target: grade2/kk/2022/Қазақ тілі;Ә. Жұмабаева,Г. Уайсова,Г. Сәдуақас;Атамұра;parts[1, 2]. Chunk0 grade2 language2022 Atamura matches three authors; separately links parts1/2 via қазақ-тілі-2-alt-1-бөлім and қазақ-тілі-2-alt-2-бөлім. No files/TOC processed."
+        }
+      ],
+      "blocker": "Chunk0 grade2 language2022 Atamura matches three authors; separately links parts1/2 via қазақ-тілі-2-alt-1-бөлім and қазақ-тілі-2-alt-2-бөлім. No files/TOC processed. Exact TOC/objectives and runnable full-year coverage remain unverified.",
       "fallback": "request-topic-title-or-private-reviewed-toc",
-      "sourceFound": null,
+      "sourceFound": true,
       "editionConfirmed": false,
       "structureStatus": "not-obtained",
       "methodicalReview": "no-lesson-yet"
@@ -2727,10 +3056,17 @@
       "executableBookLessons": 0,
       "fullYearRoutes": 0,
       "permittedCovers": 0,
-      "searchHistory": [],
-      "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
+      "searchHistory": [
+        {
+          "method": "individual metadata reconciliation with actual ministry table row",
+          "source": "https://www.gov.kz/org/edu/documents/details/892700?lang=ru",
+          "observedOn": "2026-10-20",
+          "result": "Catalogue target: grade2/ru/2022/Қазақ тілі;А. Кайырбекова,Б. Нукебаева,А. Мухамеджанова;Атамұра;parts[1, 2]. Chunk0grade2nonKazakhmedium2022Atamura3authorsmatch,parts1/2namedbutonlypart2linked.No completeTOC."
+        }
+      ],
+      "blocker": "Chunk0grade2nonKazakhmedium2022Atamura3authorsmatch,parts1/2namedbutonlypart2linked.No completeTOC. Exact TOC/objectives and runnable full-year coverage remain unverified.",
       "fallback": "request-topic-title-or-private-reviewed-toc",
-      "sourceFound": null,
+      "sourceFound": true,
       "editionConfirmed": false,
       "structureStatus": "not-obtained",
       "methodicalReview": "no-lesson-yet"
@@ -2752,10 +3088,17 @@
       "executableBookLessons": 0,
       "fullYearRoutes": 0,
       "permittedCovers": 0,
-      "searchHistory": [],
-      "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
+      "searchHistory": [
+        {
+          "method": "individual metadata reconciliation with actual ministry table row",
+          "source": "https://almatykitap.kz/catalog/aza-tl-21800/",
+          "observedOn": "2026-10-20",
+          "result": "Catalogue target: grade1/ru/2021/Қазақ тілі;А. Хазимова,Б. Салыхова,М. Бейсебекова;Алматыкітап баспасы;parts[]. Ministry892700ru chunk0grade1threeauthors/2021matches;actualpublisherpage nowstates2023,grade1nonKazakhmedium,not2021;authorsnotexposed.Do not merge editions or infer TOC."
+        }
+      ],
+      "blocker": "Ministry892700ru chunk0grade1threeauthors/2021matches;actualpublisherpage nowstates2023,grade1nonKazakhmedium,not2021;authorsnotexposed.Do not merge editions or infer TOC. Exact TOC/objectives and runnable full-year coverage remain unverified.",
       "fallback": "request-topic-title-or-private-reviewed-toc",
-      "sourceFound": null,
+      "sourceFound": true,
       "editionConfirmed": false,
       "structureStatus": "not-obtained",
       "methodicalReview": "no-lesson-yet"
@@ -2798,7 +3141,7 @@
       "comprehension",
       "dialogue"
     ],
-    "catalogueRecordsWithIndividualSourceObservations": 42,
+    "catalogueRecordsWithIndividualSourceObservations": 91,
     "fullYearRoutes": 0,
     "humanApproved": 0,
     "aiRequests": 0,

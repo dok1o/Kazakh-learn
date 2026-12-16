@@ -1,5 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
+import { useStore } from "@/lib/store";
+import { editorialText } from "@/lib/editorial-i18n";
 import SchoolLearning from "./SchoolLearning";
 import SourceContents from "./SourceContents";
 import EngineWorkspace from "@/modules/curriculum-engine/EngineWorkspace";
@@ -16,6 +18,8 @@ import {
 } from "./trajectory";
 
 export default function TextbookWorkspace() {
+  const { state: appState } = useStore();
+  const locale = appState.locale;
   const [state, setState] = useState<Trajectory>(emptyTrajectory),
     [ready, setReady] = useState(false),
     [error, setError] = useState("");
@@ -47,11 +51,10 @@ export default function TextbookWorkspace() {
           setState(parsed.data);
           if (!chosen && parsed.data.current)
             setSelected(parsed.data.current.bookId);
-        } else
-          setError("Сохранённая история не распознана; она не перезаписана.");
+        } else setError(editorialText(locale, "catalogue.0"));
       }
     } catch {
-      setError("История недоступна в этом браузере.");
+      setError(editorialText(locale, "catalogue.1"));
     }
     setReady(true);
   }, []);
@@ -60,9 +63,7 @@ export default function TextbookWorkspace() {
       try {
         localStorage.setItem("til-trajectory-v1", JSON.stringify(state));
       } catch {
-        setError(
-          "Не удалось сохранить историю. Не закрывайте страницу до копирования заметок.",
-        );
+        setError(editorialText(locale, "catalogue.2"));
       }
   }, [state, ready, error]);
   useEffect(() => {
@@ -70,7 +71,7 @@ export default function TextbookWorkspace() {
       try {
         localStorage.setItem("til-catalogue-selected-v1", selected);
       } catch {
-        setError("Не удалось сохранить выбранный учебник.");
+        setError(editorialText(locale, "catalogue.3"));
       }
   }, [selected, ready, error]);
   const book = books.find((b) => b.id === selected) ?? books[0];
@@ -87,7 +88,11 @@ export default function TextbookWorkspace() {
   const start = () => {
     const name =
       topic.trim() ||
-      (number ? `Тема ${number}` : page ? `Страница ${page}` : "");
+      (number
+        ? `${locale === "kk" ? "Тақырып" : locale === "en" ? "Topic" : "Тема"} ${number}`
+        : page
+          ? `${locale === "kk" ? "Бет" : locale === "en" ? "Page" : "Страница"} ${page}`
+          : "");
     if (!name) return;
     const p: Position = {
       bookId: selected,
@@ -102,30 +107,24 @@ export default function TextbookWorkspace() {
     setChecked(false);
   };
   const labels = {
-    unknown: "Нет данных о знаниях",
-    "previously-studied": "Ранее изучал(а) — со слов ученика",
-    "review-needed": "Хочу повторить",
-    "task-confirmed": "Подтверждено заданием",
+    unknown: editorialText(locale, "catalogue.4"),
+    "previously-studied": editorialText(locale, "catalogue.5"),
+    "review-needed": editorialText(locale, "catalogue.6"),
+    "task-confirmed": editorialText(locale, "catalogue.7"),
   };
   return (
     <section
       className="mt-10 border-b border-line pb-10"
-      aria-label="Учебники и школьная тема"
+      aria-label={editorialText(locale, "catalogue.8")}
     >
-      <p className="eyebrow">КАТАЛОГ / ЛИЧНАЯ ТРАЕКТОРИЯ</p>
+      <p className="eyebrow">{editorialText(locale, "catalogue.9")}</p>
       <h2 className="text-3xl font-semibold mt-3">
-        Ваш учебник. Ваша точка старта.
+        {editorialText(locale, "catalogue.10")}
       </h2>
-      <p className="notice mt-5">
-        91 запись из редакции перечня №216 от 14.07.2026. Каталог частичный:
-        другие языки обучения ещё не сверены. Для «Тіл-Байрақ», 11 класс,
-        доступны подтверждённые темы обеих частей и авторские уроки; полное
-        оглавление ещё не получено. Обложки не воспроизводятся без разрешения
-        правообладателя. Карточка книги не означает наличие курса.
-      </p>
+      <p className="notice mt-5">{editorialText(locale, "catalogue.11")}</p>
       <div className="grid sm:grid-cols-2 gap-4 mt-5">
         <label className="field">
-          Поиск по автору, названию, издательству
+          {editorialText(locale, "catalogue.12")}
           <input
             type="search"
             value={query}
@@ -133,22 +132,22 @@ export default function TextbookWorkspace() {
           />
         </label>
         <label className="field">
-          Класс каталога
+          {editorialText(locale, "catalogue.13")}
           <select
-            aria-label="Класс каталога"
+            aria-label={editorialText(locale, "catalogue.13")}
             value={grade}
             onChange={(e) => setGrade(e.target.value)}
           >
-            <option value="">Все классы</option>
+            <option value="">{editorialText(locale, "catalogue.14")}</option>
             {Array.from({ length: 11 }, (_, i) => (
               <option key={i + 1}>{i + 1}</option>
             ))}
           </select>
         </label>
         <label className="field">
-          Предмет каталога
+          {editorialText(locale, "catalogue.15")}
           <select value={subject} onChange={(e) => setSubject(e.target.value)}>
-            <option value="">Все предметы</option>
+            <option value="">{editorialText(locale, "catalogue.16")}</option>
             {["Қазақ тілі", "Қазақ әдебиеті", "Қазақ тілі мен әдебиеті"].map(
               (s) => (
                 <option key={s}>{s}</option>
@@ -157,41 +156,60 @@ export default function TextbookWorkspace() {
           </select>
         </label>
         <label className="field">
-          Язык обучения каталога
+          {editorialText(locale, "catalogue.17")}
           <select value={medium} onChange={(e) => setMedium(e.target.value)}>
-            <option value="">Все проверенные</option>
+            <option value="">{editorialText(locale, "catalogue.18")}</option>
             <option value="kk">Қазақша</option>
             <option value="ru">Русский</option>
           </select>
         </label>
         <label className="field">
-          Направление
+          {editorialText(locale, "catalogue.19")}
           <select value={track} onChange={(e) => setTrack(e.target.value)}>
-            <option value="">Все направления</option>
-            <option value="general">Общее</option>
-            <option value="humanities">Общественно-гуманитарное</option>
-            <option value="stem">Естественно-математическое</option>
+            <option value="">{editorialText(locale, "catalogue.20")}</option>
+            <option value="general">
+              {editorialText(locale, "catalogue.21")}
+            </option>
+            <option value="humanities">
+              {editorialText(locale, "catalogue.22")}
+            </option>
+            <option value="stem">
+              {editorialText(locale, "catalogue.23")}
+            </option>
           </select>
         </label>
       </div>
       <p className="mt-4" role="status">
-        Найдено: {filtered.length}
+        {editorialText(locale, "catalogue.24")}
+        {filtered.length}
       </p>
       <div
         className="textbook-results mt-3"
         tabIndex={0}
-        aria-label="Результаты поиска учебников"
+        aria-label={editorialText(locale, "catalogue.25")}
       >
         {filtered.map((b) => (
           <article key={b.id} className="border-b border-line py-5">
             <p className="eyebrow">
-              {b.grade} КЛАСС · {b.year} · {b.medium.toUpperCase()}
+              {b.grade} {editorialText(locale, "catalogue.26")}
+              {b.year} · {b.medium.toUpperCase()}
             </p>
             <h3 className="text-xl font-semibold mt-2">{b.title}</h3>
             <p>{b.authors.join(", ")}</p>
             <p className="text-ink2">
-              {b.publisher} · {b.track}{" "}
-              {b.parts.length ? `· части ${b.parts.join(", ")}` : ""}
+              {b.publisher} ·{" "}
+              {b.track === "humanities"
+                ? editorialText(locale, "catalogue.22")
+                : b.track === "stem"
+                  ? editorialText(locale, "catalogue.23")
+                  : locale === "kk"
+                    ? "Жалпы"
+                    : locale === "en"
+                      ? "General"
+                      : "Общее"}{" "}
+              {b.parts.length
+                ? `· ${locale === "kk" ? "бөлімдер" : locale === "en" ? "parts" : "части"} ${b.parts.join(", ")}`
+                : ""}
             </p>
             <div className="flex flex-wrap gap-4 mt-3">
               <button
@@ -200,7 +218,9 @@ export default function TextbookWorkspace() {
                 aria-pressed={selected === b.id}
                 onClick={() => setSelected(b.id)}
               >
-                {selected === b.id ? "Выбран" : "Выбрать учебник"}
+                {selected === b.id
+                  ? editorialText(locale, "catalogue.27")
+                  : editorialText(locale, "catalogue.28")}
               </button>
               <a
                 className="underline"
@@ -208,7 +228,7 @@ export default function TextbookWorkspace() {
                 target="_blank"
                 rel="noreferrer"
               >
-                Официальный перечень
+                {editorialText(locale, "catalogue.29")}
               </a>
               {b.electronicUrl && (
                 <a
@@ -217,7 +237,7 @@ export default function TextbookWorkspace() {
                   target="_blank"
                   rel="noreferrer"
                 >
-                  Страница издательства
+                  {editorialText(locale, "catalogue.30")}
                 </a>
               )}
             </div>
@@ -234,19 +254,17 @@ export default function TextbookWorkspace() {
         }}
       >
         <h3 className="text-2xl font-semibold">
-          Какую тему вы сейчас проходите в школе?
+          {editorialText(locale, "catalogue.31")}
         </h3>
         <p className="mt-3">
-          Выбран: {book.grade} класс · {book.title} · {book.authors.join(", ")}{" "}
-          · {book.year}
+          {editorialText(locale, "catalogue.32")}
+          {book.grade} {editorialText(locale, "catalogue.33")}
+          {book.title} · {book.authors.join(", ")} · {book.year}
         </p>
-        <p className="content-note">
-          Пока оглавление этой редакции не проверено, укажите школьную тему
-          самостоятельно. Мы не подменяем её общей последовательностью.
-        </p>
+        <p className="content-note">{editorialText(locale, "catalogue.34")}</p>
         <div className="grid sm:grid-cols-2 gap-4 mt-5">
           <label className="field">
-            Четверть текущей темы
+            {editorialText(locale, "catalogue.35")}
             <select
               value={quarter}
               onChange={(e) => setQuarter(Number(e.target.value))}
@@ -257,7 +275,7 @@ export default function TextbookWorkspace() {
             </select>
           </label>
           <label className="field">
-            Раздел
+            {editorialText(locale, "catalogue.36")}
             <input
               maxLength={300}
               value={section}
@@ -265,7 +283,7 @@ export default function TextbookWorkspace() {
             />
           </label>
           <label className="field">
-            Номер темы
+            {editorialText(locale, "catalogue.37")}
             <input
               type="number"
               min={1}
@@ -275,7 +293,7 @@ export default function TextbookWorkspace() {
             />
           </label>
           <label className="field">
-            Страница
+            {editorialText(locale, "catalogue.38")}
             <input
               type="number"
               min={1}
@@ -285,7 +303,7 @@ export default function TextbookWorkspace() {
             />
           </label>
           <label className="field sm:col-span-2">
-            Название или описание темы
+            {editorialText(locale, "catalogue.39")}
             <input
               maxLength={500}
               value={topic}
@@ -298,50 +316,43 @@ export default function TextbookWorkspace() {
             disabled={!ready || (!topic.trim() && !number && !page)}
             className="btn-3d btn-Forest px-5 py-3"
           >
-            Начать с этой темы
+            {editorialText(locale, "catalogue.40")}
           </button>
           <button
             type="button"
             className="underline"
             onClick={() => setHelp(!help)}
           >
-            Не знаю, помогите определить
+            {editorialText(locale, "catalogue.41")}
           </button>
         </div>
         {help && (
-          <p className="notice mt-4">
-            Откройте последнюю запись в тетради или страницу учебника, с которой
-            работает класс. Впишите номер, страницу или несколько слов. Можно
-            начать самостоятельную тему сейчас и уточнить школьную позицию
-            позже. Автоматическое определение по описанию пока недоступно.
-          </p>
+          <p className="notice mt-4">{editorialText(locale, "catalogue.42")}</p>
         )}
       </form>
       {state.current && (
         <section
           className="mt-8 border-t border-line pt-6"
-          aria-label="Текущая школьная позиция"
+          aria-label={editorialText(locale, "catalogue.43")}
         >
-          <p className="eyebrow">ШКОЛЬНАЯ ПОЗИЦИЯ — НЕ ОЦЕНКА ЗНАНИЙ</p>
+          <p className="eyebrow">{editorialText(locale, "catalogue.44")}</p>
           <h3 className="text-2xl mt-3">{state.current.topic}</h3>
           <p>
             {books
               .find((b) => b.id === state.current!.bookId)
               ?.authors.join(", ")}{" "}
-            · четверть {state.current.quarter} · {state.current.section}
+            {editorialText(locale, "catalogue.45")}
+            {state.current.quarter} · {state.current.section}
           </p>
           <p className="mt-3">
-            Знания:{" "}
+            {editorialText(locale, "catalogue.46")}{" "}
             {labels[mastery(state, state.current.bookId, state.current.topic)]}
           </p>
           <p className="content-note">
-            Темы до и после текущей доступны. Предыдущие темы не засчитаны
-            автоматически. Авторские уроки по подтверждённым темам доступны в
-            блоке «Начать учебный урок» выше. Эта запись сама по себе фиксирует
-            позицию, а не запускает урок.
+            {editorialText(locale, "catalogue.47")}
           </p>
           <label className="field mt-4">
-            Режим работы
+            {editorialText(locale, "catalogue.48")}
             <select
               value={state.mode}
               onChange={(e) =>
@@ -351,9 +362,15 @@ export default function TextbookWorkspace() {
                 }))
               }
             >
-              <option value="independent">Самостоятельно</option>
-              <option value="school-sync">Вместе со школой</option>
-              <option value="assignments">Задания учителя</option>
+              <option value="independent">
+                {editorialText(locale, "catalogue.49")}
+              </option>
+              <option value="school-sync">
+                {editorialText(locale, "catalogue.50")}
+              </option>
+              <option value="assignments">
+                {editorialText(locale, "catalogue.51")}
+              </option>
             </select>
           </label>
           <div className="flex flex-wrap gap-4 mt-4">
@@ -363,13 +380,13 @@ export default function TextbookWorkspace() {
                 setState((s) => selfReport(s, "previously-studied"))
               }
             >
-              Ранее изучал(а)
+              {editorialText(locale, "catalogue.52")}
             </button>
             <button
               className="underline"
               onClick={() => setState((s) => selfReport(s, "review-needed"))}
             >
-              Хочу повторить
+              {editorialText(locale, "catalogue.6")}
             </button>
             <button
               className="underline"
@@ -378,30 +395,29 @@ export default function TextbookWorkspace() {
                 setChecked(false);
               }}
             >
-              Необязательная мини-диагностика
+              {editorialText(locale, "catalogue.53")}
             </button>
           </div>
         </section>
       )}
       {diagnostic && (
-        <section className="mt-6" aria-label="Мини-диагностика">
+        <section
+          className="mt-6"
+          aria-label={editorialText(locale, "catalogue.54")}
+        >
           <h3 className="text-xl font-semibold">
-            Две опоры: место и принадлежность
+            {editorialText(locale, "catalogue.55")}
           </h3>
-          <p>
-            Авторская общая практика, не диагностика конкретного учебника.
-            Пропуск означает «нет данных», а не пробел. Результат не
-            подтверждает освоение школьной темы.
-          </p>
+          <p>{editorialText(locale, "catalogue.56")}</p>
           {[
             {
               id: "locative",
-              prompt: "Мен … кітап оқимын. (в библиотеке)",
+              prompt: editorialText(locale, "catalogue.57"),
               options: ["кітапхана", "кітапханада", "кітапханадан"],
             },
             {
               id: "possessive",
-              prompt: "Бұл — менің … . (моя книга)",
+              prompt: editorialText(locale, "catalogue.58"),
               options: ["кітап", "кітабым", "кітабың"],
             },
           ].map((q) => (
@@ -415,11 +431,15 @@ export default function TextbookWorkspace() {
                   setChecked(false);
                 }}
               >
-                <option value="">Выберите ответ</option>
+                <option value="">
+                  {editorialText(locale, "catalogue.59")}
+                </option>
                 {q.options.map((o) => (
                   <option key={o}>{o}</option>
                 ))}
-                <option value="skip">Пропустить — нет данных</option>
+                <option value="skip">
+                  {editorialText(locale, "catalogue.60")}
+                </option>
               </select>
             </label>
           ))}
@@ -427,7 +447,7 @@ export default function TextbookWorkspace() {
             className="btn-3d px-4 py-3 mt-4"
             onClick={() => setChecked(true)}
           >
-            Показать рекомендации
+            {editorialText(locale, "catalogue.61")}
           </button>
           {checked && (
             <ul className="mt-4">
@@ -436,16 +456,15 @@ export default function TextbookWorkspace() {
                   <strong>
                     {r.label}:{" "}
                     {r.result === "unknown"
-                      ? "нет данных"
+                      ? editorialText(locale, "catalogue.62")
                       : r.result === "confirmed"
-                        ? "этот ответ верный"
-                        : "в этом задании есть ошибка"}
+                        ? editorialText(locale, "catalogue.63")
+                        : editorialText(locale, "catalogue.64")}
                   </strong>
                   {r.result === "gap" && (
                     <p>
-                      Можно повторить: {r.practice} Связь с более ранней темой
-                      учебника пока не сверена. Продолжать текущую тему можно
-                      сразу.
+                      {editorialText(locale, "catalogue.65")}
+                      {r.practice} {editorialText(locale, "catalogue.66")}
                     </p>
                   )}
                 </li>
@@ -460,7 +479,9 @@ export default function TextbookWorkspace() {
       />
       <details className="mt-6">
         <summary>
-          История позиций ({state.history.length}) — смена книги не удаляет её
+          {editorialText(locale, "catalogue.67")}
+          {state.history.length}
+          {editorialText(locale, "catalogue.68")}
         </summary>
         <ol>
           {state.history.map((p, i) => (
@@ -469,19 +490,17 @@ export default function TextbookWorkspace() {
                 className="underline text-left"
                 onClick={() => setState((s) => moveTo(s, p))}
               >
-                {books.find((b) => b.id === p.bookId)?.grade} класс · {p.topic}{" "}
-                · четверть {p.quarter}
+                {books.find((b) => b.id === p.bookId)?.grade}{" "}
+                {editorialText(locale, "catalogue.33")}
+                {p.topic} {editorialText(locale, "catalogue.45")}
+                {p.quarter}
               </button>
               <p>{labels[mastery(state, p.bookId, p.topic)]}</p>
             </li>
           ))}
         </ol>
       </details>
-      <p className="content-note">
-        История хранится только в этом браузере, без облачной синхронизации.
-        Позиция класса от учителя пока не подключена; задания класса находятся
-        ниже.
-      </p>
+      <p className="content-note">{editorialText(locale, "catalogue.69")}</p>
       {error && <p role="alert">{error}</p>}
     </section>
   );

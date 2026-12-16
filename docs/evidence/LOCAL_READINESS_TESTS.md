@@ -1,3 +1,16 @@
+# Latest release regression — 2026-10-20
+
+- TypeScript: passed. Unit/integration: **145/145 across21files**, including24embedded PostgreSQL teacher/editorial checks. Full browser suite: **75/75,3.4minutes** after localization assertion updates; no tests skipped or removed. Focused first run found one remaining grade-label selector; fixed, then reran full suite.
+- Root and Pages production builds passed; each actual static export smoke checked31resources, zero resource/page failures at375px and selected-book reload. Root export restored after Pages check. Vercel configuration added locally, not cloud-verified.
+- Deno2.9.9: all3 actual Edge entrypoints checked;2HTTP/CORS tests passed. An initial invocation named two nonexistent entrypoints and failed; corrected to actual directories, not suppressed.
+- Curriculum, engine, Python imports and104case benchmark validators passed; zero paid/model calls. `npm audit` including development dependencies: **0 vulnerabilities**.
+- Dictionary AST audit covers409entries; whole-platform UI and linguistic acceptance still unfinished. Auth identity/epoch guards strengthened for Account/Classroom/CloudReview, including stale create-material selection; real multi-context auth/cloud races remain unverified.
+- Existing110requirement registry converted to the six requested statuses, without adding a second registry. Gate checker intentionally exits2. External dependencies and legal review are reported separately from unfinished local software. No independent tester, physical device, Docker scratch Supabase, real OAuth/WS acceptance, connector request or deployment claimed.
+
+Logs are ignored `.cache/release-*`; the statements above preserve outcomes without making disposable logs release deliverables. Earlier results below are historical.
+
+---
+
 # Current workflow/source increment — 2026-10-20
 
 | Executed check | Result / actual scope |

@@ -143,14 +143,14 @@ for (const [grade, title] of [
     await page.goto("/");
     await page.locator(".direction").nth(1).getByRole("button").click();
     await page
-      .getByLabel("Класс каталога", { exact: true })
+      .getByLabel("Catalogue grade", { exact: true })
       .selectOption(String(grade));
     const card = page
       .locator("article")
       .filter({ hasText: "Ф. Оразбаева" })
       .filter({ hasText: "Көкжиек-Горизонт" });
     await card
-      .getByRole("button", { name: "Выбрать учебник", exact: true })
+      .getByRole("button", { name: "Select textbook", exact: true })
       .click();
     const r = page.getByRole("region", {
       name: "Школьные уроки TIL",

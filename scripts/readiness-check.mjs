@@ -26,15 +26,19 @@ const counts = Object.fromEntries(
   ]),
 );
 const local = registry.requirements.filter(
-  (r) =>
-    r.phase !== "C" &&
-    ["Not Started", "In Progress", "Implemented"].includes(r.status),
+  (r) => r.phase !== "C" && r.status === "Unfinished",
 );
-const external = registry.requirements.filter(
-  (r) => r.status === "External Verification Required",
+const external = registry.requirements.filter((r) =>
+  [
+    "External Dependency Required",
+    "Implemented—Cloud Verification Required",
+  ].includes(r.status),
 );
 const human = registry.requirements.filter(
   (r) => r.status === "Human Review Required",
+);
+const legal = registry.requirements.filter(
+  (r) => r.status === "Legal Review Required",
 );
 // This is a conservative report, NOT the final 14-condition contractual gate,
 // a cloud authorization token, or a replacement for independently reviewed QA.
@@ -52,6 +56,7 @@ console.log(
       unfinishedLocal: local.map((r) => r.id),
       externalVerification: external.map((r) => r.id),
       humanReview: human.map((r) => r.id),
+      legalReview: legal.map((r) => r.id),
       networkUsed: false,
       scope: "Local inventory; not independent production acceptance",
     },

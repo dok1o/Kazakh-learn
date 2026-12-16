@@ -167,10 +167,10 @@ test("newly sourced STEM language edition opens its own scientific-style materia
   const card = page
     .locator("article")
     .filter({ hasText: "Т. Ермекова" })
-    .filter({ hasText: "11 КЛАСС" })
-    .filter({ hasText: "stem" });
+    .filter({ hasText: "11 GRADE" })
+    .filter({ hasText: "STEM" });
   await card
-    .getByRole("button", { name: "Выбрать учебник", exact: true })
+    .getByRole("button", { name: "Select textbook", exact: true })
     .click();
   const r = page.getByRole("region", {
     name: "Школьные уроки TIL",
@@ -192,7 +192,7 @@ test("newly sourced STEM language edition opens its own scientific-style materia
 test("Kazakh school planner, teacher studio, room notices and OCR controls use Kazakh copy", async ({
   page,
 }) => {
-  await page.setViewportSize({width:375,height:812});
+  await page.setViewportSize({ width: 375, height: 812 });
   await page.addInitScript(() =>
     localStorage.setItem("til-state-v2", JSON.stringify({ locale: "kk" })),
   );
@@ -204,6 +204,18 @@ test("Kazakh school planner, teacher studio, room notices and OCR controls use K
   await expect(
     page.getByRole("button", {
       name: "Өзіндік жұмыс жоспарын құру",
+      exact: true,
+    }),
+  ).toBeVisible();
+  await expect(
+    page.getByLabel("Каталог сыныбы", { exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByLabel("Жаттығудың тірек дағдысы", { exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", {
+      name: "Өз оқулығыңыз. Өз бастау нүктеңіз.",
       exact: true,
     }),
   ).toBeVisible();

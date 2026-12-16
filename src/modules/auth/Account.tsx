@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import type { Session } from "@supabase/supabase-js";
 import { supabase, redirectUrl } from "./client";
 import { useStore, DEFAULT_STATE } from "@/lib/store";
@@ -19,9 +19,14 @@ export default function Account() {
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
   const [cloudExists, setCloudExists] = useState<boolean | null>(null);
+  const identity = useRef<string | null>(null);
   useEffect(() => {
     if (!supabase) return;
+    let active = true,
+      authObserved = false;
     supabase.auth.getSession().then(({ data, error }) => {
+      if (!active || authObserved) return;
+      identity.current = data.session?.user.id ?? null;
       if (error)
         setMessage(
           t(
@@ -33,11 +38,18 @@ export default function Account() {
       setSession(data.session);
     });
     const { data } = supabase.auth.onAuthStateChange((event, s) => {
+      authObserved = true;
+      identity.current = s?.user.id ?? null;
+      setPassword("");
       setSession(s);
       setCloudExists(null);
       if (event === "PASSWORD_RECOVERY") setMode("update");
     });
-    return () => data.subscription.unsubscribe();
+    return () => {
+      active = false;
+      identity.current = null;
+      data.subscription.unsubscribe();
+    };
   }, []);
   const action = async (fn: () => Promise<void>) => {
     setBusy(true);
@@ -204,6 +216,7 @@ export default function Account() {
                   .select("payload")
                   .eq("user_id", session.user.id)
                   .maybeSingle();
+                if (identity.current !== session.user.id) return;
                 if (error) throw error;
                 setCloudExists(!!data);
                 setMessage(
@@ -237,6 +250,7 @@ export default function Account() {
                   const { error } = await client
                     .from("learner_snapshots")
                     .insert({ user_id: session.user.id, payload: state });
+                  if (identity.current !== session.user.id) return;
                   if (error) throw error;
                   setCloudExists(true);
                   setMessage(
@@ -277,6 +291,7 @@ export default function Account() {
                     .select("payload")
                     .eq("user_id", session.user.id)
                     .single();
+                  if (identity.current !== session.user.id) return;
                   if (error) throw error;
                   localStorage.setItem(
                     "til-before-cloud-restore",

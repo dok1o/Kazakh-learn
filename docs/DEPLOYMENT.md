@@ -1,3 +1,7 @@
+## Release configuration checkpoint — 2026-10-20
+
+`vercel.json` now explicitly installs with `npm ci`, builds with `npm run build`, and serves static `out/`; security headers permit only same-origin camera/microphone and deny geolocation. Root directory is this repository root. Keep `BASE_PATH` and `NEXT_PUBLIC_BASE_PATH` unset for Vercel; the independent Pages workflow still sets `/Kazakh-learn`. This is locally prepared configuration, **not a deployment**. No connector authorization, remote project, push or cloud migration has occurred. The local gate remains closed; synthetic test cloud is distinct from public production approval.
+
 > Актуализация продолжения: см. [QUICK_SETUP.md](QUICK_SETUP.md). Миграции 002/003 добавляют private Realtime и задания; AI переменные теперь KAZAKH_AI_*. Старые результаты приёмки не доказывают работу новых функций на облаке.
 
 # Setup and deployment
@@ -19,9 +23,9 @@ The frontend works without environment variables. Account/live features explicit
 
 1. Create a separate test project with an appropriate hosting/legal assessment. Do not reuse a school production database for experiments.
 2. Back up an existing database first. For a new project, apply migrations in timestamp order using Supabase CLI (`supabase link`, inspect `supabase db diff`, then owner-approved `supabase db push`). The baseline migration contains the existing `schema.sql`; the second migration is additive. On a database where the old schema was applied manually, inspect migration history and baseline it using `supabase migration repair` before pushing; do not blindly run duplicate migrations.
-3. Alternatively, review and run `supabase/schema.sql` once in SQL Editor followed by `supabase/migrations/202610200001_til2.sql` once. Do not then apply the same upgrade again via CLI without reconciling migration history.
+3. Apply **all** timestamped migrations through the latest file in `supabase/migrations/`; do not stop at migration001. `schema.sql` alone is not the complete application schema. Prefer a scratch reset and ordered migration history; do not combine an ad-hoc SQL bootstrap with CLI migration replay.
 4. Enable email auth and email confirmation; configure a real SMTP sender and recovery templates. Enable Google in Authentication → Providers with your own Google Cloud OAuth credentials. Set Google's authorized callback to the Supabase Auth callback shown in the dashboard.
-5. Authentication URL configuration: Site URL `https://dok1o.github.io/Kazakh-learn/`; allow that exact redirect plus approved staging/local URLs. Avoid broad wildcard production redirects. OAuth and password-reset handling return to the root static page; no server callback route is necessary.
+5. For the separate synthetic test project, set Site URL to the approved test Preview URL and allow only its exact redirect plus explicitly approved local URLs. Do not replace any production project settings. The existing Pages production URL is `https://dok1o.github.io/Kazakh-learn/`; configure it only in its separately authorized environment. Avoid broad wildcard production redirects. OAuth and password-reset handling return to the root static page; no server callback route is necessary.
 6. Copy `.env.example` to `.env.local`. Supply **only** `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` (publishable/anon client key). Never supply a service role key to frontend variables. Rebuild; these public values are baked into the static export.
 7. Verify RLS is enabled and inspect grants/policies in the dashboard. Migrations expose room actions through authenticated RPCs; private answer keys and raw room tables have no direct client policies.
 8. Create test accounts through real signup. Verify a test teacher manually, then assign a role **only using trusted operator SQL**. Select the actual Auth user ID in the dashboard; do not accept a client-provided role:

@@ -1,4 +1,6 @@
 "use client";
+import { useStore } from "@/lib/store";
+import { editorialText } from "@/lib/editorial-i18n";
 import { useEffect, useMemo, useState } from "react";
 import publications from "../../../data/curriculum/publications.json";
 import { BrowserContentCache } from "./browser-cache";
@@ -20,13 +22,6 @@ import {
   type Lesson,
 } from "./index";
 import { referenceGraph, practiceBank } from "./reference";
-const display: Record<string, string> = {
-  Unknown: "Нет данных",
-  "Previously Studied": "Изучал(а) ранее",
-  Developing: "Формируется",
-  "Needs Review": "Рекомендуется повторить",
-  "Demonstrated Mastery": "Устойчиво продемонстрировано",
-};
 export default function EngineWorkspace({
   bookId,
   topicNumber,
@@ -34,6 +29,15 @@ export default function EngineWorkspace({
   bookId: string;
   topicNumber: number | null;
 }) {
+  const { state: appState } = useStore();
+  const locale = appState.locale;
+  const display: Record<string, string> = {
+    Unknown: editorialText(locale, "engine-ui.0"),
+    "Previously Studied": editorialText(locale, "engine-ui.1"),
+    Developing: editorialText(locale, "engine-ui.2"),
+    "Needs Review": editorialText(locale, "engine-ui.3"),
+    "Demonstrated Mastery": editorialText(locale, "engine-ui.4"),
+  };
   const [saved, setSaved] = useState<CacheEntry[]>([]);
   const [k, setK] = useState<Knowledge>(emptyKnowledge),
     [ready, setReady] = useState(false),
@@ -59,10 +63,10 @@ export default function EngineWorkspace({
       if (raw) {
         const p = knowledgeSchema.safeParse(JSON.parse(raw));
         if (p.success) setK(p.data);
-        else setError("Данные знаний не распознаны и не перезаписаны.");
+        else setError(editorialText(locale, "engine-ui.5"));
       }
     } catch {
-      setError("Хранилище знаний недоступно.");
+      setError(editorialText(locale, "engine-ui.6"));
     }
     setReady(true);
   }, []);
@@ -71,7 +75,7 @@ export default function EngineWorkspace({
       try {
         localStorage.setItem("til-engine-knowledge-v1", JSON.stringify(k));
       } catch {
-        setError("Не удалось сохранить результаты.");
+        setError(editorialText(locale, "engine-ui.7"));
       }
   }, [k, ready, error]);
   useEffect(() => {
@@ -80,7 +84,7 @@ export default function EngineWorkspace({
     new BrowserContentCache(localStorage)
       .list(bookId)
       .then(setSaved)
-      .catch(() => setError("Локальный кеш недоступен."));
+      .catch(() => setError(editorialText(locale, "engine-ui.8")));
   }, [bookId, topicNumber]);
   const now = new Date().toISOString(),
     path =
@@ -103,7 +107,7 @@ export default function EngineWorkspace({
             curriculumId: c.id,
             version: c.version,
             topicId: path.current.id,
-            language: "ru",
+            language: locale,
           },
         },
       );
@@ -115,7 +119,7 @@ export default function EngineWorkspace({
           returned.curriculumVersion !== c.version ||
           returned.topicId !== path.current.id
         )
-          throw Error("Несовпадение контекста");
+          throw Error(editorialText(locale, "engine-ui.9"));
         const parsed = validateContent(data.lesson, returned);
         if (data.review_status === "human-approved") {
           const cache = new BrowserContentCache(localStorage);
@@ -133,19 +137,16 @@ export default function EngineWorkspace({
           parsed.topicId !== path.current.id ||
           parsed.curriculumVersion !== c.version
         )
-          throw Error("Несовпадение контекста");
+          throw Error(editorialText(locale, "engine-ui.9"));
         setLesson(parsed);
         setMessage(
           data.review_status === "human-approved"
-            ? "Материал принят преподавателем."
-            : "Черновик. Автоматическая проверка не заменяет методическую.",
+            ? editorialText(locale, "engine-ui.10")
+            : editorialText(locale, "engine-ui.11"),
         );
-      } else
-        setMessage("Материал поставлен в очередь. Повторите запрос позже.");
+      } else setMessage(editorialText(locale, "engine-ui.12"));
     } catch {
-      setMessage(
-        "Материал не получен: проверьте подключение, доступ, подтверждённую программу и настройки серверного ИИ.",
-      );
+      setMessage(editorialText(locale, "engine-ui.13"));
     } finally {
       setBusy(false);
     }
@@ -157,26 +158,28 @@ export default function EngineWorkspace({
     >
       <p className="eyebrow">TIL ADAPTIVE CURRICULUM ENGINE</p>
       <h3 className="text-2xl font-semibold mt-3">
-        Маршрут по данным. Практика по знаниям.
+        {editorialText(locale, "engine-ui.14")}
       </h3>
       <p className="notice mt-4">
         {c
-          ? "Загружена проверенная структура выбранного издания."
-          : "Для выбранного издания нет опубликованного проверенного оглавления. Годовая структура и соответствие теме не выдумываются. Ручная школьная позиция выше сохраняется независимо от знаний."}
+          ? editorialText(locale, "engine-ui.15")
+          : editorialText(locale, "engine-ui.16")}
       </p>
       {c && (
         <details className="mt-4">
           <summary>
-            Структура программы (
-            {c.coverage === "full-year" ? "полный год" : "частичная"}) · версия{" "}
-            {c.version}
+            {editorialText(locale, "engine-ui.17")}
+            {c.coverage === "full-year"
+              ? editorialText(locale, "engine-ui.18")
+              : editorialText(locale, "engine-ui.19")}
+            {editorialText(locale, "engine-ui.20")} {c.version}
           </summary>
           {annualStructure(c).map((q) => (
             <section key={String(q.quarter)}>
               <h4>
                 {q.quarter
-                  ? `Четверть ${q.quarter}`
-                  : "Четверть не подтверждена"}
+                  ? `${appState.locale === "kk" ? "Тоқсан" : appState.locale === "en" ? "Quarter" : "Четверть"} ${q.quarter}`
+                  : editorialText(locale, "engine-ui.21")}
               </h4>
               {q.sections.map((s) => (
                 <div key={s.section}>
@@ -197,8 +200,12 @@ export default function EngineWorkspace({
       {path && (
         <p className="mt-4">
           {path.status === "ready"
-            ? `Текущая тема: ${path.current.title}. Рекомендуется диагностика опор: ${path.diagnostic.length}. Следующих тем: ${path.upcoming.length}. Доступ не блокируется.`
-            : "Тема в проверенной программе не найдена или ожидает проверки."}
+            ? locale === "kk"
+              ? `Қазіргі тақырып: ${path.current.title}. Ұсынылатын тірек диагностикасы: ${path.diagnostic.length}. Кейінгі тақырыптар: ${path.upcoming.length}. Қолжетімділік шектелмейді.`
+              : locale === "en"
+                ? `Current topic: ${path.current.title}. Optional prerequisite checks: ${path.diagnostic.length}. Upcoming topics: ${path.upcoming.length}. Access is not blocked.`
+                : `Текущая тема: ${path.current.title}. Рекомендуется диагностика опор: ${path.diagnostic.length}. Следующих тем: ${path.upcoming.length}. Доступ не блокируется.`
+            : editorialText(locale, "engine-ui.22")}
         </p>
       )}
       <button
@@ -206,18 +213,22 @@ export default function EngineWorkspace({
         disabled={busy || !supabase || path?.status !== "ready"}
         onClick={requestLesson}
       >
-        {busy ? "Подготовка…" : "Запросить материал через сервер"}
+        {busy
+          ? editorialText(locale, "engine-ui.23")
+          : editorialText(locale, "engine-ui.24")}
       </button>
       <p className="content-note">
         {supabase
-          ? "Генерация требует проверенной программы и серверного разрешения; черновики доступны преподавателю."
-          : "Облачный адаптер не подключён. ИИ-генерация недоступна. Детерминированная практика работает без него."}
+          ? editorialText(locale, "engine-ui.25")
+          : editorialText(locale, "engine-ui.26")}
       </p>
       <p role="status">{message}</p>
       {saved.length > 0 && (
         <details className="mt-4">
           <summary>
-            Ранее сохранённые материалы ({saved.length}) · доступны без ИИ
+            {editorialText(locale, "engine-ui.27")}
+            {saved.length}
+            {editorialText(locale, "engine-ui.28")}
           </summary>
           {saved.map((e) => (
             <button
@@ -226,9 +237,9 @@ export default function EngineWorkspace({
               onClick={() => {
                 setLesson(e.lesson);
                 setMessage(
-                  "Локальная копия; версия " +
+                  editorialText(locale, "engine-ui.29") +
                     e.context.curriculumVersion +
-                    ". Актуальный статус проверки уточняйте у преподавателя.",
+                    editorialText(locale, "engine-ui.30"),
                 );
               }}
             >
@@ -239,21 +250,27 @@ export default function EngineWorkspace({
       )}
       {lesson && (
         <details className="mt-5">
-          <summary>{lesson.title} · материал</summary>
+          <summary>
+            {lesson.title} {editorialText(locale, "engine-ui.31")}
+          </summary>
           <p>{lesson.introduction}</p>
           <p>{lesson.theory}</p>
           <p>{lesson.grammar}</p>
-          <h4 className="font-semibold mt-4">Цели</h4>
+          <h4 className="font-semibold mt-4">
+            {editorialText(locale, "engine-ui.32")}
+          </h4>
           <ul>
             {lesson.objectiveIds.map((id) => (
               <li key={id}>
                 {id} ·{" "}
                 {c?.objectives.find((o) => o.id === id)?.text ??
-                  "Формулировка доступна в версии программы материала."}
+                  editorialText(locale, "engine-ui.33")}
               </li>
             ))}
           </ul>
-          <h4 className="font-semibold mt-4">Сөздік / Словарь</h4>
+          <h4 className="font-semibold mt-4">
+            {editorialText(locale, "engine-ui.34")}
+          </h4>
           <dl>
             {lesson.vocabulary.map((v, i) => (
               <div key={i}>
@@ -262,15 +279,16 @@ export default function EngineWorkspace({
               </div>
             ))}
           </dl>
-          <h4 className="font-semibold mt-4">Примеры</h4>
+          <h4 className="font-semibold mt-4">
+            {editorialText(locale, "engine-ui.35")}
+          </h4>
           <ul>
             {lesson.examples.map((e, i) => (
               <li key={i}>{e}</li>
             ))}
           </ul>
           <p>
-            Сценарий для чтения преподавателем, не аудиозапись:{" "}
-            {lesson.listening.script}
+            {editorialText(locale, "engine-ui.36")} {lesson.listening.script}
           </p>
           {[...lesson.tasks, ...lesson.extraPractice].map((t) => (
             <article key={t.id} className="py-3 border-b border-line">
@@ -281,9 +299,12 @@ export default function EngineWorkspace({
                   <li key={choice}>{choice}</li>
                 ))}
               </ul>
-              <p className="content-note">Критерии: {t.criteria}</p>
+              <p className="content-note">
+                {editorialText(locale, "engine-ui.37")}
+                {t.criteria}
+              </p>
               <details>
-                <summary>Ответ и объяснение</summary>
+                <summary>{editorialText(locale, "engine-ui.38")}</summary>
                 {t.answers.join("; ")} — {t.explanation}
               </details>
             </article>
@@ -291,18 +312,17 @@ export default function EngineWorkspace({
         </details>
       )}
       <h4 className="text-xl font-semibold mt-6">
-        Граф опор и короткая практика
+        {editorialText(locale, "engine-ui.39")}
       </h4>
       <p className="content-note">
-        Авторская методическая модель TIL, ожидает экспертной проверки. Это не
-        оглавление учебника {books.find((b) => b.id === bookId)?.grade} класса и
-        не доказанное соответствие выбранной школьной теме. Выберите опору
-        самостоятельно.
+        {editorialText(locale, "engine-ui.40")}
+        {books.find((b) => b.id === bookId)?.grade}{" "}
+        {editorialText(locale, "engine-ui.41")}
       </p>
       <label className="field mt-4">
-        Опора для практики
+        {editorialText(locale, "engine-ui.42")}
         <select
-          aria-label="Опора для практики"
+          aria-label={editorialText(locale, "engine-ui.42")}
           value={skill}
           onChange={(e) => setSkill(e.target.value)}
         >
@@ -321,11 +341,7 @@ export default function EngineWorkspace({
           </li>
         ))}
       </ol>
-      <p className="content-note">
-        Один верный ответ не означает освоения. Повтор того же задания не
-        создаёт независимого подтверждения; смена учебника сохраняет общие
-        навыки.
-      </p>
+      <p className="content-note">{editorialText(locale, "engine-ui.43")}</p>
       {recommendations.map((r) => (
         <details key={r.skillId} className="mt-4" open={r.skillId === skill}>
           <summary>
@@ -352,7 +368,7 @@ export default function EngineWorkspace({
                   }),
                 );
                 setFeedback(
-                  `${correct ? "Верно." : "Есть ошибка."} ${item.explanation}`,
+                  `${correct ? editorialText(locale, "engine-ui.44") : editorialText(locale, "engine-ui.45")} ${item.explanation}`,
                 );
               }}
             >
@@ -368,7 +384,9 @@ export default function EngineWorkspace({
                     }))
                   }
                 >
-                  <option value="">Не отвечено — нет данных</option>
+                  <option value="">
+                    {editorialText(locale, "engine-ui.46")}
+                  </option>
                   {item.choices.map((choice) => (
                     <option key={choice}>{choice}</option>
                   ))}
@@ -378,7 +396,7 @@ export default function EngineWorkspace({
                 disabled={!ready || !responses[item.id]}
                 className="underline mt-3"
               >
-                Проверить короткое задание
+                {editorialText(locale, "engine-ui.47")}
               </button>
             </form>
           ))}
@@ -387,11 +405,7 @@ export default function EngineWorkspace({
       <p role="status" className="mt-4">
         {feedback}
       </p>
-      <p className="content-note">
-        Знания сохраняются в этом браузере отдельно от школьной позиции. Имена и
-        контакты не требуются. Автоматическая генерация и предварительная
-        загрузка сейчас не запускаются.
-      </p>
+      <p className="content-note">{editorialText(locale, "engine-ui.48")}</p>
       {error && <p role="alert">{error}</p>}
     </section>
   );

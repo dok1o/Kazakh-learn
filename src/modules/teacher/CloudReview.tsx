@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { z } from "zod";
 import { supabase } from "@/modules/auth/client";
 import { useStore } from "@/lib/store";
@@ -104,28 +104,35 @@ export default function CloudReview({
     Approved: t("Мақұлданды", "Одобрено", "Approved"),
     Published: t("Жарияланды", "Опубликовано", "Published"),
   };
+  const authEpoch = useRef(0);
   async function refresh() {
     if (!supabase) return;
+    const epoch = authEpoch.current;
     const [a, b] = await Promise.all([
       supabase.rpc("read_editorial_materials"),
       supabase.rpc("read_published_editorial"),
     ]);
+    if (epoch !== authEpoch.current) return;
     if (a.error || b.error) throw Error();
     setData(schema.parse(a.data));
     setPublished(publishedSchema.parse(b.data));
   }
   async function act(fn: () => Promise<void>) {
+    const epoch = authEpoch.current;
     setBusy(true);
     setMessage("");
     try {
       await fn();
+      if (epoch !== authEpoch.current) return;
       await refresh();
+      if (epoch !== authEpoch.current) return;
       setChecks({});
       setNote("");
       setMessage(
         t("Серверде сақталды.", "Сохранено на сервере.", "Saved on server."),
       );
     } catch {
+      if (epoch !== authEpoch.current) return;
       setMessage(
         t(
           "Орындалмады. Кіруді, рөлді, нұсқаны және миграцияларды тексеріп, жаңартыңыз. Өзгерістер жіберілді деп есептемеңіз.",
@@ -134,7 +141,7 @@ export default function CloudReview({
         ),
       );
     } finally {
-      setBusy(false);
+      if (epoch === authEpoch.current) setBusy(false);
     }
   }
   useEffect(() => {
@@ -142,6 +149,11 @@ export default function CloudReview({
     let mounted = true;
     const auth = supabase.auth.onAuthStateChange(() => {
       if (mounted) {
+        authEpoch.current++;
+        setNote("");
+        setChecks({});
+        setBusy(false);
+        setMessage("");
         setData(null);
         setPublished([]);
         setSelected("");
@@ -149,6 +161,7 @@ export default function CloudReview({
     });
     return () => {
       mounted = false;
+      authEpoch.current++;
       auth.data.subscription.unsubscribe();
     };
   }, []);
@@ -213,6 +226,7 @@ export default function CloudReview({
                   disabled={busy}
                   onClick={() =>
                     void act(async () => {
+                      const epoch = authEpoch.current;
                       const same =
                         current?.owner && current.draft.id === draft.id;
                       const { data: id, error } = await supabase!.rpc(
@@ -224,6 +238,7 @@ export default function CloudReview({
                         },
                       );
                       if (error) throw error;
+                      if (epoch !== authEpoch.current) return;
                       setSelected(z.string().uuid().parse(id));
                     })
                   }

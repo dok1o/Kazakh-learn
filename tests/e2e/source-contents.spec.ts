@@ -5,18 +5,16 @@ test("exact2019 publisher contents exposes36metadata headings and reuses a label
   await page.setViewportSize({ width: 375, height: 900 });
   await page.goto("/");
   await page.locator(".direction").nth(1).getByRole("button").click();
-  await page.getByLabel("Класс каталога", { exact: true }).selectOption("9");
-  await page
-    .getByLabel("Поиск по автору, названию, издательству")
-    .fill("Мамаева");
+  await page.getByLabel("Catalogue grade", { exact: true }).selectOption("9");
+  await page.getByLabel("Search author, title or publisher").fill("Мамаева");
   const card = page
-    .getByLabel("Результаты поиска учебников")
+    .getByLabel("Textbook search results")
     .getByRole("article")
     .filter({
       has: page.getByText("М. Мамаева, Ж. Мукашова", { exact: true }),
     });
   await card
-    .getByRole("button", { name: "Выбрать учебник", exact: true })
+    .getByRole("button", { name: "Select textbook", exact: true })
     .click();
   const contents = page.getByLabel("Publisher contents metadata", {
     exact: true,

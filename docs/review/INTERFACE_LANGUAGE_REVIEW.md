@@ -79,64 +79,88 @@ Machine inventory; NOT independent linguistic approval. Inline UI, accessibility
 | src/modules/assessment/integration.test.tsx:121 | Finished | pending |
 | src/modules/assessment/integration.test.tsx:143 | graded | pending |
 | src/modules/assessment/integration.test.tsx:147 | Finished | pending |
-| src/modules/auth/Account.tsx:27 | Сессия оқылмады. Қайта кіріңіз. \| Не удалось прочитать сессию. Войдите заново. \| Could not read session. Sign in again. | pending |
-| src/modules/auth/Account.tsx:49 | Әрекет орындалмады. Қосылымды, кіру деректерін және аккаунт рұқсатын тексеріп, қайталаңыз. \| Действие не выполнено. Проверьте соединение, данные входа и права аккаунта; повторите попытку. \| Action failed. Check connection, sign-in details and account permissions, then retry. | pending |
-| src/modules/auth/Account.tsx:62 | TIL / ACCOUNT | pending |
-| src/modules/auth/Account.tsx:63 | account | pending |
-| src/modules/auth/Account.tsx:65 | Бұлттық қосылым бапталмаған. Google және электрондық пошта арқылы кіру платформа иесі Supabase-ті қосқаннан кейін қолжетімді болады. Сабақтар мен сөздік осы құрылғыда сақтала береді. Бұл режим бұлтта аккаунт ашпайды. \| Облачное подключение не настроено. Вход через Google и email станет доступен после подключения Supabase владельцем платформы. Ваши уроки и словарь продолжают сохраняться локально. Это не регистрация в облаке. \| Cloud access is not configured. Google and email sign-in require the operator to connect Supabase. Lessons and your notebook continue to work locally. No cloud account is created in this mode. | pending |
-| src/modules/auth/Account.tsx:76 | TIL / ACCOUNT | pending |
-| src/modules/auth/Account.tsx:77 | account | pending |
-| src/modules/auth/Account.tsx:104 | Электрондық поштаңызды тексеріңіз. \| Проверьте вашу почту. \| Check your email. | pending |
-| src/modules/auth/Account.tsx:109 | Дайын. \| Готово. \| Done. | pending |
-| src/modules/auth/Account.tsx:123 | Кіру \| Вход \| Sign in | pending |
-| src/modules/auth/Account.tsx:125 | Тіркелу \| Регистрация \| Sign up | pending |
-| src/modules/auth/Account.tsx:126 | Құпиясөзді қалпына келтіру \| Восстановить пароль \| Reset password | pending |
-| src/modules/auth/Account.tsx:136 | Электрондық пошта \| Электронная почта \| Email | pending |
-| src/modules/auth/Account.tsx:149 | Құпиясөз (кемінде 12 таңба) \| Пароль (не менее 12 символов) \| Password (at least 12 characters) | pending |
-| src/modules/auth/Account.tsx:168 | Жалғастыру \| Продолжить \| Continue | pending |
-| src/modules/auth/Account.tsx:184 | Google | pending |
-| src/modules/auth/Account.tsx:191 | Қонақ тарихы тек сіздің сұрауыңызбен көшіріледі. Бастапқы til-state-v1 жойылмайды. Көшірме расталған мектеп бағалауы емес. \| Перенос гостевой истории — только по вашему запросу. Оригинал til-state-v1 не удаляется. Снимок не является подтверждённой школьной успеваемостью. \| Guest history transfer is opt-in. The original til-state-v1 backup is retained. A personal snapshot is not verified school assessment data. | pending |
-| src/modules/auth/Account.tsx:211 | Бұлтта тарих бар. Оны қалпына келтіруге болады; деректерді қорғау үшін үстінен жазу өшірілген. \| В облаке уже есть история. Можно восстановить её; перезапись отключена для защиты данных. \| A cloud snapshot exists. Restore it below; overwriting is disabled to protect existing data. | pending |
-| src/modules/auth/Account.tsx:216 | Бұлттық көшірме жоқ. Құрылғыдағы тарихты көшіруге болады. \| Облачного снимка нет. Можно перенести локальную историю. \| No cloud snapshot yet. You can transfer local history. | pending |
-| src/modules/auth/Account.tsx:225 | Бұлттағы тарихты тексеру \| Проверить облачную историю \| Check cloud history | pending |
-| src/modules/auth/Account.tsx:243 | Тарих бір рет көшірілді. Қайталанған жазбалар жасалмады. \| История перенесена один раз. Дубликаты не созданы. \| History transferred once. No duplicate records created. | pending |
-| src/modules/auth/Account.tsx:252 | Қонақ тарихын көшіру \| Перенести гостевую историю \| Transfer guest history | pending |
-| src/modules/auth/Account.tsx:267 | Құрылғыдағы тарихты бұлттық көшірмемен алмастыру керек пе? \| Заменить локальную историю облачным снимком? \| Replace local history with the cloud snapshot? | pending |
-| src/modules/auth/Account.tsx:287 | Қалпына келтірілді. Құрылғыдағы сақтық көшірме сақталды. \| Восстановлено. Локальная резервная копия сохранена. \| Restored. A local backup was retained. | pending |
-| src/modules/auth/Account.tsx:296 | Көшірмені осы құрылғыда қалпына келтіру \| Восстановить снимок на устройстве \| Restore snapshot to this device | pending |
-| src/modules/auth/Account.tsx:314 | Шығу \| Выйти \| Sign out | pending |
-| src/modules/auth/Account.tsx:323 | Бұлттағы аккаунт пен оған байланысты барлық деректерді жою керек пе? \| Удалить облачный аккаунт и все связанные данные? \| Delete your cloud account and all associated data? | pending |
-| src/modules/auth/Account.tsx:338 | Бұлттағы аккаунтты жою \| Удалить облачный аккаунт \| Delete cloud account | pending |
-| src/modules/auth/Account.tsx:347 | Күте тұрыңыз… \| Подождите… \| Please wait… | pending |
-| src/modules/curriculum-engine/EngineWorkspace.tsx:62 | Данные знаний не распознаны и не перезаписаны. | pending |
-| src/modules/curriculum-engine/EngineWorkspace.tsx:65 | Хранилище знаний недоступно. | pending |
-| src/modules/curriculum-engine/EngineWorkspace.tsx:74 | Не удалось сохранить результаты. | pending |
-| src/modules/curriculum-engine/EngineWorkspace.tsx:83 | Локальный кеш недоступен. | pending |
-| src/modules/curriculum-engine/EngineWorkspace.tsx:144 | Материал поставлен в очередь. Повторите запрос позже. | pending |
-| src/modules/curriculum-engine/EngineWorkspace.tsx:146 | Материал не получен: проверьте подключение, доступ, подтверждённую программу и настройки серверного ИИ. | pending |
-| src/modules/curriculum-engine/EngineWorkspace.tsx:156 | TIL Adaptive Curriculum Engine | pending |
-| src/modules/curriculum-engine/EngineWorkspace.tsx:158 | TIL ADAPTIVE CURRICULUM ENGINE | pending |
-| src/modules/curriculum-engine/EngineWorkspace.tsx:160 | Маршрут по данным. Практика по знаниям. | pending |
-| src/modules/curriculum-engine/EngineWorkspace.tsx:170 | Структура программы ( | pending |
-| src/modules/curriculum-engine/EngineWorkspace.tsx:171 | ) · версия | pending |
-| src/modules/curriculum-engine/EngineWorkspace.tsx:220 | Ранее сохранённые материалы ( | pending |
-| src/modules/curriculum-engine/EngineWorkspace.tsx:220 | ) · доступны без ИИ | pending |
-| src/modules/curriculum-engine/EngineWorkspace.tsx:242 | · материал | pending |
-| src/modules/curriculum-engine/EngineWorkspace.tsx:246 | Цели | pending |
-| src/modules/curriculum-engine/EngineWorkspace.tsx:256 | Сөздік / Словарь | pending |
-| src/modules/curriculum-engine/EngineWorkspace.tsx:265 | Примеры | pending |
-| src/modules/curriculum-engine/EngineWorkspace.tsx:272 | Сценарий для чтения преподавателем, не аудиозапись: | pending |
-| src/modules/curriculum-engine/EngineWorkspace.tsx:284 | Критерии: | pending |
-| src/modules/curriculum-engine/EngineWorkspace.tsx:286 | Ответ и объяснение | pending |
-| src/modules/curriculum-engine/EngineWorkspace.tsx:294 | Граф опор и короткая практика | pending |
-| src/modules/curriculum-engine/EngineWorkspace.tsx:297 | Авторская методическая модель TIL, ожидает экспертной проверки. Это не оглавление учебника | pending |
-| src/modules/curriculum-engine/EngineWorkspace.tsx:298 | класса и не доказанное соответствие выбранной школьной теме. Выберите опору самостоятельно. | pending |
-| src/modules/curriculum-engine/EngineWorkspace.tsx:303 | Опора для практики | pending |
-| src/modules/curriculum-engine/EngineWorkspace.tsx:305 | Опора для практики | pending |
-| src/modules/curriculum-engine/EngineWorkspace.tsx:325 | Один верный ответ не означает освоения. Повтор того же задания не создаёт независимого подтверждения; смена учебника сохраняет общие навыки. | pending |
-| src/modules/curriculum-engine/EngineWorkspace.tsx:371 | Не отвечено — нет данных | pending |
-| src/modules/curriculum-engine/EngineWorkspace.tsx:381 | Проверить короткое задание | pending |
-| src/modules/curriculum-engine/EngineWorkspace.tsx:391 | Знания сохраняются в этом браузере отдельно от школьной позиции. Имена и контакты не требуются. Автоматическая генерация и предварительная загрузка сейчас не запускаются. | pending |
+| src/modules/auth/Account.tsx:32 | Сессия оқылмады. Қайта кіріңіз. \| Не удалось прочитать сессию. Войдите заново. \| Could not read session. Sign in again. | pending |
+| src/modules/auth/Account.tsx:61 | Әрекет орындалмады. Қосылымды, кіру деректерін және аккаунт рұқсатын тексеріп, қайталаңыз. \| Действие не выполнено. Проверьте соединение, данные входа и права аккаунта; повторите попытку. \| Action failed. Check connection, sign-in details and account permissions, then retry. | pending |
+| src/modules/auth/Account.tsx:74 | TIL / ACCOUNT | pending |
+| src/modules/auth/Account.tsx:75 | account | pending |
+| src/modules/auth/Account.tsx:77 | Бұлттық қосылым бапталмаған. Google және электрондық пошта арқылы кіру платформа иесі Supabase-ті қосқаннан кейін қолжетімді болады. Сабақтар мен сөздік осы құрылғыда сақтала береді. Бұл режим бұлтта аккаунт ашпайды. \| Облачное подключение не настроено. Вход через Google и email станет доступен после подключения Supabase владельцем платформы. Ваши уроки и словарь продолжают сохраняться локально. Это не регистрация в облаке. \| Cloud access is not configured. Google and email sign-in require the operator to connect Supabase. Lessons and your notebook continue to work locally. No cloud account is created in this mode. | pending |
+| src/modules/auth/Account.tsx:88 | TIL / ACCOUNT | pending |
+| src/modules/auth/Account.tsx:89 | account | pending |
+| src/modules/auth/Account.tsx:116 | Электрондық поштаңызды тексеріңіз. \| Проверьте вашу почту. \| Check your email. | pending |
+| src/modules/auth/Account.tsx:121 | Дайын. \| Готово. \| Done. | pending |
+| src/modules/auth/Account.tsx:135 | Кіру \| Вход \| Sign in | pending |
+| src/modules/auth/Account.tsx:137 | Тіркелу \| Регистрация \| Sign up | pending |
+| src/modules/auth/Account.tsx:138 | Құпиясөзді қалпына келтіру \| Восстановить пароль \| Reset password | pending |
+| src/modules/auth/Account.tsx:148 | Электрондық пошта \| Электронная почта \| Email | pending |
+| src/modules/auth/Account.tsx:161 | Құпиясөз (кемінде 12 таңба) \| Пароль (не менее 12 символов) \| Password (at least 12 characters) | pending |
+| src/modules/auth/Account.tsx:180 | Жалғастыру \| Продолжить \| Continue | pending |
+| src/modules/auth/Account.tsx:196 | Google | pending |
+| src/modules/auth/Account.tsx:203 | Қонақ тарихы тек сіздің сұрауыңызбен көшіріледі. Бастапқы til-state-v1 жойылмайды. Көшірме расталған мектеп бағалауы емес. \| Перенос гостевой истории — только по вашему запросу. Оригинал til-state-v1 не удаляется. Снимок не является подтверждённой школьной успеваемостью. \| Guest history transfer is opt-in. The original til-state-v1 backup is retained. A personal snapshot is not verified school assessment data. | pending |
+| src/modules/auth/Account.tsx:224 | Бұлтта тарих бар. Оны қалпына келтіруге болады; деректерді қорғау үшін үстінен жазу өшірілген. \| В облаке уже есть история. Можно восстановить её; перезапись отключена для защиты данных. \| A cloud snapshot exists. Restore it below; overwriting is disabled to protect existing data. | pending |
+| src/modules/auth/Account.tsx:229 | Бұлттық көшірме жоқ. Құрылғыдағы тарихты көшіруге болады. \| Облачного снимка нет. Можно перенести локальную историю. \| No cloud snapshot yet. You can transfer local history. | pending |
+| src/modules/auth/Account.tsx:238 | Бұлттағы тарихты тексеру \| Проверить облачную историю \| Check cloud history | pending |
+| src/modules/auth/Account.tsx:257 | Тарих бір рет көшірілді. Қайталанған жазбалар жасалмады. \| История перенесена один раз. Дубликаты не созданы. \| History transferred once. No duplicate records created. | pending |
+| src/modules/auth/Account.tsx:266 | Қонақ тарихын көшіру \| Перенести гостевую историю \| Transfer guest history | pending |
+| src/modules/auth/Account.tsx:281 | Құрылғыдағы тарихты бұлттық көшірмемен алмастыру керек пе? \| Заменить локальную историю облачным снимком? \| Replace local history with the cloud snapshot? | pending |
+| src/modules/auth/Account.tsx:302 | Қалпына келтірілді. Құрылғыдағы сақтық көшірме сақталды. \| Восстановлено. Локальная резервная копия сохранена. \| Restored. A local backup was retained. | pending |
+| src/modules/auth/Account.tsx:311 | Көшірмені осы құрылғыда қалпына келтіру \| Восстановить снимок на устройстве \| Restore snapshot to this device | pending |
+| src/modules/auth/Account.tsx:329 | Шығу \| Выйти \| Sign out | pending |
+| src/modules/auth/Account.tsx:338 | Бұлттағы аккаунт пен оған байланысты барлық деректерді жою керек пе? \| Удалить облачный аккаунт и все связанные данные? \| Delete your cloud account and all associated data? | pending |
+| src/modules/auth/Account.tsx:353 | Бұлттағы аккаунтты жою \| Удалить облачный аккаунт \| Delete cloud account | pending |
+| src/modules/auth/Account.tsx:362 | Күте тұрыңыз… \| Подождите… \| Please wait… | pending |
+| src/modules/curriculum-engine/EngineWorkspace.tsx:35 | engine-ui.0 | pending |
+| src/modules/curriculum-engine/EngineWorkspace.tsx:36 | engine-ui.1 | pending |
+| src/modules/curriculum-engine/EngineWorkspace.tsx:37 | engine-ui.2 | pending |
+| src/modules/curriculum-engine/EngineWorkspace.tsx:38 | engine-ui.3 | pending |
+| src/modules/curriculum-engine/EngineWorkspace.tsx:39 | engine-ui.4 | pending |
+| src/modules/curriculum-engine/EngineWorkspace.tsx:66 | engine-ui.5 | pending |
+| src/modules/curriculum-engine/EngineWorkspace.tsx:69 | engine-ui.6 | pending |
+| src/modules/curriculum-engine/EngineWorkspace.tsx:78 | engine-ui.7 | pending |
+| src/modules/curriculum-engine/EngineWorkspace.tsx:87 | engine-ui.8 | pending |
+| src/modules/curriculum-engine/EngineWorkspace.tsx:122 | engine-ui.9 | pending |
+| src/modules/curriculum-engine/EngineWorkspace.tsx:140 | engine-ui.9 | pending |
+| src/modules/curriculum-engine/EngineWorkspace.tsx:144 | engine-ui.10 | pending |
+| src/modules/curriculum-engine/EngineWorkspace.tsx:145 | engine-ui.11 | pending |
+| src/modules/curriculum-engine/EngineWorkspace.tsx:147 | engine-ui.12 | pending |
+| src/modules/curriculum-engine/EngineWorkspace.tsx:149 | engine-ui.13 | pending |
+| src/modules/curriculum-engine/EngineWorkspace.tsx:157 | TIL Adaptive Curriculum Engine | pending |
+| src/modules/curriculum-engine/EngineWorkspace.tsx:159 | TIL ADAPTIVE CURRICULUM ENGINE | pending |
+| src/modules/curriculum-engine/EngineWorkspace.tsx:161 | engine-ui.14 | pending |
+| src/modules/curriculum-engine/EngineWorkspace.tsx:165 | engine-ui.15 | pending |
+| src/modules/curriculum-engine/EngineWorkspace.tsx:166 | engine-ui.16 | pending |
+| src/modules/curriculum-engine/EngineWorkspace.tsx:171 | engine-ui.17 | pending |
+| src/modules/curriculum-engine/EngineWorkspace.tsx:173 | engine-ui.18 | pending |
+| src/modules/curriculum-engine/EngineWorkspace.tsx:174 | engine-ui.19 | pending |
+| src/modules/curriculum-engine/EngineWorkspace.tsx:175 | engine-ui.20 | pending |
+| src/modules/curriculum-engine/EngineWorkspace.tsx:182 | engine-ui.21 | pending |
+| src/modules/curriculum-engine/EngineWorkspace.tsx:208 | engine-ui.22 | pending |
+| src/modules/curriculum-engine/EngineWorkspace.tsx:217 | engine-ui.23 | pending |
+| src/modules/curriculum-engine/EngineWorkspace.tsx:218 | engine-ui.24 | pending |
+| src/modules/curriculum-engine/EngineWorkspace.tsx:222 | engine-ui.25 | pending |
+| src/modules/curriculum-engine/EngineWorkspace.tsx:223 | engine-ui.26 | pending |
+| src/modules/curriculum-engine/EngineWorkspace.tsx:229 | engine-ui.27 | pending |
+| src/modules/curriculum-engine/EngineWorkspace.tsx:231 | engine-ui.28 | pending |
+| src/modules/curriculum-engine/EngineWorkspace.tsx:240 | engine-ui.29 | pending |
+| src/modules/curriculum-engine/EngineWorkspace.tsx:242 | engine-ui.30 | pending |
+| src/modules/curriculum-engine/EngineWorkspace.tsx:254 | engine-ui.31 | pending |
+| src/modules/curriculum-engine/EngineWorkspace.tsx:260 | engine-ui.32 | pending |
+| src/modules/curriculum-engine/EngineWorkspace.tsx:267 | engine-ui.33 | pending |
+| src/modules/curriculum-engine/EngineWorkspace.tsx:272 | engine-ui.34 | pending |
+| src/modules/curriculum-engine/EngineWorkspace.tsx:283 | engine-ui.35 | pending |
+| src/modules/curriculum-engine/EngineWorkspace.tsx:291 | engine-ui.36 | pending |
+| src/modules/curriculum-engine/EngineWorkspace.tsx:303 | engine-ui.37 | pending |
+| src/modules/curriculum-engine/EngineWorkspace.tsx:307 | engine-ui.38 | pending |
+| src/modules/curriculum-engine/EngineWorkspace.tsx:315 | engine-ui.39 | pending |
+| src/modules/curriculum-engine/EngineWorkspace.tsx:318 | engine-ui.40 | pending |
+| src/modules/curriculum-engine/EngineWorkspace.tsx:320 | engine-ui.41 | pending |
+| src/modules/curriculum-engine/EngineWorkspace.tsx:323 | engine-ui.42 | pending |
+| src/modules/curriculum-engine/EngineWorkspace.tsx:325 | engine-ui.42 | pending |
+| src/modules/curriculum-engine/EngineWorkspace.tsx:344 | engine-ui.43 | pending |
+| src/modules/curriculum-engine/EngineWorkspace.tsx:371 | engine-ui.44 | pending |
+| src/modules/curriculum-engine/EngineWorkspace.tsx:371 | engine-ui.45 | pending |
+| src/modules/curriculum-engine/EngineWorkspace.tsx:388 | engine-ui.46 | pending |
+| src/modules/curriculum-engine/EngineWorkspace.tsx:399 | engine-ui.47 | pending |
+| src/modules/curriculum-engine/EngineWorkspace.tsx:408 | engine-ui.48 | pending |
 | src/modules/curriculum-engine/FoundationLibrary.tsx:31 | Сақталған дерек танылмады; ол қайта жазылмайды. / Сохранение не распознано и не перезаписано. | pending |
 | src/modules/curriculum-engine/FoundationLibrary.tsx:42 | Сақтау мүмкін болмады. Жазбаңызды көшіріп алыңыз. / Не удалось сохранить; скопируйте работу. | pending |
 | src/modules/curriculum-engine/FoundationLibrary.tsx:55 | TIL тілдік негіздер | pending |
@@ -185,66 +209,66 @@ Machine inventory; NOT independent linguistic approval. Inline UI, accessibility
 | src/modules/curriculum-engine/SchoolAudio.tsx:159 | cacheSave | pending |
 | src/modules/curriculum-engine/SchoolAudio.tsx:175 | cacheError | pending |
 | src/modules/curriculum-engine/SchoolAudio.tsx:179 | cacheRemove | pending |
-| src/modules/education/Classroom.tsx:90 | Әрекет орындалмады. Кіруді, рұқсатты және деректердің жаңа нұсқасын тексеріңіз. \| Действие не выполнено. Проверьте вход, права и актуальность данных. \| Action failed. Check sign-in, permissions and current data. | pending |
-| src/modules/education/Classroom.tsx:124 | Сыныптар үшін мектептің бекітілген сервері қажет. Жергілікті режим қосылуды еліктемейді. \| Для классов нужен согласованный сервер школы. Локальный режим не имитирует подключения. \| Classes require an approved school backend. Local mode does not simulate connections. | pending |
-| src/modules/education/Classroom.tsx:134 | Сыныптармен жұмыс істеу үшін аккаунтқа кіріңіз. \| Войдите в аккаунт для работы с классами. \| Sign in through Account to use classes. | pending |
-| src/modules/education/Classroom.tsx:161 | Сыныптар және тапсырмалар \| Классы и задания \| Classes and assignments | pending |
-| src/modules/education/Classroom.tsx:168 | AI ұсынысы ресми баға емес. Бұл нұсқада жауаптар мәтін түрінде; аудио және файл жүктеу жоқ. \| AI-предложение не является официальной оценкой. Ответы в этой версии — текстовые; загрузки аудио и файлов нет. \| AI suggestions are not official grades. This version accepts text responses; no audio or file uploads. | pending |
-| src/modules/education/Classroom.tsx:180 | Жаңарту \| Обновить \| Refresh | pending |
-| src/modules/education/Classroom.tsx:196 | Сынып коды \| Код класса \| Class code | pending |
-| src/modules/education/Classroom.tsx:206 | Қосылу \| Вступить \| Join | pending |
-| src/modules/education/Classroom.tsx:211 | Сынып құру \| Создать класс \| Create class | pending |
-| src/modules/education/Classroom.tsx:231 | Атауы \| Название \| Title | pending |
-| src/modules/education/Classroom.tsx:235 | Сынып \| Класс \| Grade | pending |
-| src/modules/education/Classroom.tsx:246 | Бағдарлама \| Программа \| Program | pending |
-| src/modules/education/Classroom.tsx:249 | 11 · №399 / 84 · Қазақ тілі мен әдебиеті | pending |
-| src/modules/education/Classroom.tsx:252 | Мұғалімнің жеке жоспары \| План учителя \| Teacher-defined plan | pending |
-| src/modules/education/Classroom.tsx:264 | Құру \| Создать \| Create | pending |
-| src/modules/education/Classroom.tsx:276 | Мұрағатта \| В архиве \| Archived | pending |
-| src/modules/education/Classroom.tsx:277 | Белсенді \| Активен \| Active | pending |
-| src/modules/education/Classroom.tsx:280 | Ағымдағы тақырып \| Текущая тема \| Current topic | pending |
-| src/modules/education/Classroom.tsx:282 | Әлі берілмеген \| Пока не назначена \| Not assigned yet | pending |
-| src/modules/education/Classroom.tsx:288 | Сыныпты басқару \| Управление классом \| Manage class | pending |
-| src/modules/education/Classroom.tsx:294 | Ағымдағы тақырып \| Текущая тема \| Current topic | pending |
-| src/modules/education/Classroom.tsx:300 | Сынып атауын өзгерту \| Переименовать класс \| Rename class | pending |
-| src/modules/education/Classroom.tsx:343 | Сақтау \| Сохранить \| Save | pending |
-| src/modules/education/Classroom.tsx:366 | Шақыру кодын жаңарту (ескі код тоқтайды) \| Обновить код приглашения (старый перестанет работать) \| Rotate invitation (old code stops working) | pending |
-| src/modules/education/Classroom.tsx:375 | Қатысушы \| Участник \| Member | pending |
-| src/modules/education/Classroom.tsx:383 | Қатысушыны сыныптан шығару керек пе? Жұмыс тарихы сақталады. \| Исключить участника из класса? История работ сохранится. \| Remove member from class? Work history is retained. | pending |
-| src/modules/education/Classroom.tsx:405 | Сыныптан шығару \| Исключить из класса \| Remove from class | pending |
-| src/modules/education/Classroom.tsx:417 | Сынып жұмыстарының қорытындысы \| Сводка работ класса \| Class work summary | pending |
-| src/modules/education/Classroom.tsx:424 | Орындалу барысы (баға емес) \| Ход выполнения (не оценки) \| Completion progress (not grades) | pending |
-| src/modules/education/Classroom.tsx:442 | Мерзімі өткен, әлі жіберілмеген \| Просрочено и ещё не сдано \| Past due and not yet submitted | pending |
-| src/modules/education/Classroom.tsx:513 | Барысын CSV түрінде экспорттау \| Экспорт хода выполнения CSV \| Export progress CSV | pending |
-| src/modules/education/Classroom.tsx:520 | Экспортта қатысушы идентификаторлары бар. Тек рұқсатты жерде сақтаңыз. Мәтін жауаптары қосылмайды; үлгерім бағасы есептелмейді. \| Экспорт содержит идентификаторы участников. Храните только в разрешённом месте. Текстовые ответы не включаются; оценки успеваемости не вычисляются. \| Export includes member identifiers. Store only in an approved location. Responses are excluded; no achievement grades are inferred. | pending |
-| src/modules/education/Classroom.tsx:528 | Қатысушылар саны \| Участников \| Members | pending |
-| src/modules/education/Classroom.tsx:532 | Шақыру коды \| Код приглашения \| Invite code | pending |
-| src/modules/education/Classroom.tsx:550 | Қалпына келтіру \| Восстановить \| Restore | pending |
-| src/modules/education/Classroom.tsx:551 | Мұрағаттау \| Архивировать \| Archive | pending |
-| src/modules/education/Classroom.tsx:561 | Кодтың QR бейнесі \| QR кода \| QR of code | pending |
-| src/modules/education/Classroom.tsx:567 | Тапсырма тағайындау \| Назначить задание \| Assign work | pending |
-| src/modules/education/Classroom.tsx:599 | Атауы \| Название \| Title | pending |
-| src/modules/education/Classroom.tsx:603 | Түрі \| Тип \| Type | pending |
-| src/modules/education/Classroom.tsx:613 | Нұсқаулық пен материал \| Инструкция и материал \| Instructions and material | pending |
-| src/modules/education/Classroom.tsx:625 | Бағалау өлшемдері \| Критерии \| Rubric | pending |
-| src/modules/education/Classroom.tsx:629 | Мерзімі (осы құрылғы уақыты) \| Срок (часовой пояс устройства) \| Due (device timezone) | pending |
-| src/modules/education/Classroom.tsx:638 | Барлығына: ешкімді белгілемеңіз. Таңдауға: қатысушыларды белгілеңіз. \| Всему классу: не отмечайте никого. Для подгруппы отметьте участников. \| Leave unchecked for everyone; select members for a subset. | pending |
-| src/modules/education/Classroom.tsx:647 | Қатысушы \| Участник \| Member | pending |
-| src/modules/education/Classroom.tsx:656 | Тағайындау \| Назначить \| Assign | pending |
-| src/modules/education/Classroom.tsx:671 | Сынып кодының QR бейнесі \| QR с кодом класса \| Class code QR | pending |
-| src/modules/education/Classroom.tsx:678 | Жабу \| Закрыть \| Close | pending |
-| src/modules/education/Classroom.tsx:696 | Жұмыс басталғанға дейін тапсырманы өзгерту \| Изменить задание до начала работы \| Edit assignment before work starts | pending |
-| src/modules/education/Classroom.tsx:721 | Атауы \| Название \| Title | pending |
-| src/modules/education/Classroom.tsx:730 | Нұсқаулық \| Инструкция \| Instructions | pending |
-| src/modules/education/Classroom.tsx:739 | Бағалау өлшемдері \| Критерии \| Rubric | pending |
-| src/modules/education/Classroom.tsx:748 | Мерзім (құрылғы уақыты) \| Срок (время устройства) \| Due (device time) | pending |
-| src/modules/education/Classroom.tsx:769 | Өзгерістерді сақтау \| Сохранить изменения \| Save changes | pending |
-| src/modules/education/Classroom.tsx:785 | Қатысушы \| Участник \| Member | pending |
-| src/modules/education/Classroom.tsx:795 | Мұғалім пікірі \| Комментарий учителя \| Teacher feedback | pending |
-| src/modules/education/Classroom.tsx:800 | Жауап нұсқасы \| Черновик ответа \| Response draft | pending |
-| src/modules/education/Classroom.tsx:845 | Нұсқалар тарихы \| История версий \| Version history | pending |
-| src/modules/education/Classroom.tsx:861 | Техникалық нұсқалар экспорты (JSON) \| Технический экспорт версий (JSON) \| Technical version export (JSON) | pending |
-| src/modules/education/Classroom.tsx:869 | Жабу \| Закрыть \| Close | pending |
+| src/modules/education/Classroom.tsx:96 | Әрекет орындалмады. Кіруді, рұқсатты және деректердің жаңа нұсқасын тексеріңіз. \| Действие не выполнено. Проверьте вход, права и актуальность данных. \| Action failed. Check sign-in, permissions and current data. | pending |
+| src/modules/education/Classroom.tsx:130 | Сыныптар үшін мектептің бекітілген сервері қажет. Жергілікті режим қосылуды еліктемейді. \| Для классов нужен согласованный сервер школы. Локальный режим не имитирует подключения. \| Classes require an approved school backend. Local mode does not simulate connections. | pending |
+| src/modules/education/Classroom.tsx:140 | Сыныптармен жұмыс істеу үшін аккаунтқа кіріңіз. \| Войдите в аккаунт для работы с классами. \| Sign in through Account to use classes. | pending |
+| src/modules/education/Classroom.tsx:167 | Сыныптар және тапсырмалар \| Классы и задания \| Classes and assignments | pending |
+| src/modules/education/Classroom.tsx:174 | AI ұсынысы ресми баға емес. Бұл нұсқада жауаптар мәтін түрінде; аудио және файл жүктеу жоқ. \| AI-предложение не является официальной оценкой. Ответы в этой версии — текстовые; загрузки аудио и файлов нет. \| AI suggestions are not official grades. This version accepts text responses; no audio or file uploads. | pending |
+| src/modules/education/Classroom.tsx:186 | Жаңарту \| Обновить \| Refresh | pending |
+| src/modules/education/Classroom.tsx:202 | Сынып коды \| Код класса \| Class code | pending |
+| src/modules/education/Classroom.tsx:212 | Қосылу \| Вступить \| Join | pending |
+| src/modules/education/Classroom.tsx:217 | Сынып құру \| Создать класс \| Create class | pending |
+| src/modules/education/Classroom.tsx:237 | Атауы \| Название \| Title | pending |
+| src/modules/education/Classroom.tsx:241 | Сынып \| Класс \| Grade | pending |
+| src/modules/education/Classroom.tsx:252 | Бағдарлама \| Программа \| Program | pending |
+| src/modules/education/Classroom.tsx:255 | 11 · №399 / 84 · Қазақ тілі мен әдебиеті | pending |
+| src/modules/education/Classroom.tsx:258 | Мұғалімнің жеке жоспары \| План учителя \| Teacher-defined plan | pending |
+| src/modules/education/Classroom.tsx:270 | Құру \| Создать \| Create | pending |
+| src/modules/education/Classroom.tsx:282 | Мұрағатта \| В архиве \| Archived | pending |
+| src/modules/education/Classroom.tsx:283 | Белсенді \| Активен \| Active | pending |
+| src/modules/education/Classroom.tsx:286 | Ағымдағы тақырып \| Текущая тема \| Current topic | pending |
+| src/modules/education/Classroom.tsx:288 | Әлі берілмеген \| Пока не назначена \| Not assigned yet | pending |
+| src/modules/education/Classroom.tsx:294 | Сыныпты басқару \| Управление классом \| Manage class | pending |
+| src/modules/education/Classroom.tsx:300 | Ағымдағы тақырып \| Текущая тема \| Current topic | pending |
+| src/modules/education/Classroom.tsx:306 | Сынып атауын өзгерту \| Переименовать класс \| Rename class | pending |
+| src/modules/education/Classroom.tsx:349 | Сақтау \| Сохранить \| Save | pending |
+| src/modules/education/Classroom.tsx:372 | Шақыру кодын жаңарту (ескі код тоқтайды) \| Обновить код приглашения (старый перестанет работать) \| Rotate invitation (old code stops working) | pending |
+| src/modules/education/Classroom.tsx:381 | Қатысушы \| Участник \| Member | pending |
+| src/modules/education/Classroom.tsx:389 | Қатысушыны сыныптан шығару керек пе? Жұмыс тарихы сақталады. \| Исключить участника из класса? История работ сохранится. \| Remove member from class? Work history is retained. | pending |
+| src/modules/education/Classroom.tsx:411 | Сыныптан шығару \| Исключить из класса \| Remove from class | pending |
+| src/modules/education/Classroom.tsx:423 | Сынып жұмыстарының қорытындысы \| Сводка работ класса \| Class work summary | pending |
+| src/modules/education/Classroom.tsx:430 | Орындалу барысы (баға емес) \| Ход выполнения (не оценки) \| Completion progress (not grades) | pending |
+| src/modules/education/Classroom.tsx:448 | Мерзімі өткен, әлі жіберілмеген \| Просрочено и ещё не сдано \| Past due and not yet submitted | pending |
+| src/modules/education/Classroom.tsx:519 | Барысын CSV түрінде экспорттау \| Экспорт хода выполнения CSV \| Export progress CSV | pending |
+| src/modules/education/Classroom.tsx:526 | Экспортта қатысушы идентификаторлары бар. Тек рұқсатты жерде сақтаңыз. Мәтін жауаптары қосылмайды; үлгерім бағасы есептелмейді. \| Экспорт содержит идентификаторы участников. Храните только в разрешённом месте. Текстовые ответы не включаются; оценки успеваемости не вычисляются. \| Export includes member identifiers. Store only in an approved location. Responses are excluded; no achievement grades are inferred. | pending |
+| src/modules/education/Classroom.tsx:534 | Қатысушылар саны \| Участников \| Members | pending |
+| src/modules/education/Classroom.tsx:538 | Шақыру коды \| Код приглашения \| Invite code | pending |
+| src/modules/education/Classroom.tsx:556 | Қалпына келтіру \| Восстановить \| Restore | pending |
+| src/modules/education/Classroom.tsx:557 | Мұрағаттау \| Архивировать \| Archive | pending |
+| src/modules/education/Classroom.tsx:570 | Кодтың QR бейнесі \| QR кода \| QR of code | pending |
+| src/modules/education/Classroom.tsx:576 | Тапсырма тағайындау \| Назначить задание \| Assign work | pending |
+| src/modules/education/Classroom.tsx:608 | Атауы \| Название \| Title | pending |
+| src/modules/education/Classroom.tsx:612 | Түрі \| Тип \| Type | pending |
+| src/modules/education/Classroom.tsx:622 | Нұсқаулық пен материал \| Инструкция и материал \| Instructions and material | pending |
+| src/modules/education/Classroom.tsx:634 | Бағалау өлшемдері \| Критерии \| Rubric | pending |
+| src/modules/education/Classroom.tsx:638 | Мерзімі (осы құрылғы уақыты) \| Срок (часовой пояс устройства) \| Due (device timezone) | pending |
+| src/modules/education/Classroom.tsx:647 | Барлығына: ешкімді белгілемеңіз. Таңдауға: қатысушыларды белгілеңіз. \| Всему классу: не отмечайте никого. Для подгруппы отметьте участников. \| Leave unchecked for everyone; select members for a subset. | pending |
+| src/modules/education/Classroom.tsx:656 | Қатысушы \| Участник \| Member | pending |
+| src/modules/education/Classroom.tsx:665 | Тағайындау \| Назначить \| Assign | pending |
+| src/modules/education/Classroom.tsx:680 | Сынып кодының QR бейнесі \| QR с кодом класса \| Class code QR | pending |
+| src/modules/education/Classroom.tsx:687 | Жабу \| Закрыть \| Close | pending |
+| src/modules/education/Classroom.tsx:705 | Жұмыс басталғанға дейін тапсырманы өзгерту \| Изменить задание до начала работы \| Edit assignment before work starts | pending |
+| src/modules/education/Classroom.tsx:730 | Атауы \| Название \| Title | pending |
+| src/modules/education/Classroom.tsx:739 | Нұсқаулық \| Инструкция \| Instructions | pending |
+| src/modules/education/Classroom.tsx:748 | Бағалау өлшемдері \| Критерии \| Rubric | pending |
+| src/modules/education/Classroom.tsx:757 | Мерзім (құрылғы уақыты) \| Срок (время устройства) \| Due (device time) | pending |
+| src/modules/education/Classroom.tsx:778 | Өзгерістерді сақтау \| Сохранить изменения \| Save changes | pending |
+| src/modules/education/Classroom.tsx:794 | Қатысушы \| Участник \| Member | pending |
+| src/modules/education/Classroom.tsx:804 | Мұғалім пікірі \| Комментарий учителя \| Teacher feedback | pending |
+| src/modules/education/Classroom.tsx:809 | Жауап нұсқасы \| Черновик ответа \| Response draft | pending |
+| src/modules/education/Classroom.tsx:856 | Нұсқалар тарихы \| История версий \| Version history | pending |
+| src/modules/education/Classroom.tsx:872 | Техникалық нұсқалар экспорты (JSON) \| Технический экспорт версий (JSON) \| Technical version export (JSON) | pending |
+| src/modules/education/Classroom.tsx:880 | Жабу \| Закрыть \| Close | pending |
 | src/modules/education/Culture.tsx:30 | Сақталған жазба танылмады / Сохранение не распознано / Saved notes could not be read | pending |
 | src/modules/education/Culture.tsx:41 | Жазба сақталмады; көшіріп алыңыз / Не удалось сохранить; скопируйте работу / Could not save; copy your notes | pending |
 | src/modules/education/Culture.tsx:69 | TIL cultural journeys | pending |
@@ -400,95 +424,108 @@ Machine inventory; NOT independent linguistic approval. Inline UI, accessibility
 | src/modules/education/SourceContents.tsx:65 | Қосымша дағды жаттығуы (тақырыпты алмастырмайды) \| Дополнительная тренировка навыка (не замена темы) \| Supplemental skill practice (not a topic replacement) | pending |
 | src/modules/education/SourceContents.tsx:86 | Reused supplemental material | pending |
 | src/modules/education/SourceContents.tsx:88 | Бұрынғы авторлық сабақ қайта қолданылды. Бұл оқулық мәтіні де, дәл осы тақырыптың толық баламасы да емес. \| Повторно используется существующий авторский урок. Это не текст учебника и не полный эквивалент выбранной темы. \| Reuses an existing original lesson. It is neither textbook text nor a complete equivalent of this topic. | pending |
-| src/modules/education/TextbookWorkspace.tsx:51 | Сохранённая история не распознана; она не перезаписана. | pending |
-| src/modules/education/TextbookWorkspace.tsx:54 | История недоступна в этом браузере. | pending |
-| src/modules/education/TextbookWorkspace.tsx:63 | Не удалось сохранить историю. Не закрывайте страницу до копирования заметок. | pending |
-| src/modules/education/TextbookWorkspace.tsx:73 | Не удалось сохранить выбранный учебник. | pending |
-| src/modules/education/TextbookWorkspace.tsx:113 | Учебники и школьная тема | pending |
-| src/modules/education/TextbookWorkspace.tsx:115 | КАТАЛОГ / ЛИЧНАЯ ТРАЕКТОРИЯ | pending |
-| src/modules/education/TextbookWorkspace.tsx:117 | Ваш учебник. Ваша точка старта. | pending |
-| src/modules/education/TextbookWorkspace.tsx:120 | 91 запись из редакции перечня №216 от 14.07.2026. Каталог частичный: другие языки обучения ещё не сверены. Для «Тіл-Байрақ», 11 класс, доступны подтверждённые темы обеих частей и авторские уроки; полное оглавление ещё не получено. Обложки не воспроизводятся без разрешения правообладателя. Карточка книги не означает наличие курса. | pending |
-| src/modules/education/TextbookWorkspace.tsx:128 | Поиск по автору, названию, издательству | pending |
-| src/modules/education/TextbookWorkspace.tsx:136 | Класс каталога | pending |
-| src/modules/education/TextbookWorkspace.tsx:138 | Класс каталога | pending |
-| src/modules/education/TextbookWorkspace.tsx:142 | Все классы | pending |
-| src/modules/education/TextbookWorkspace.tsx:149 | Предмет каталога | pending |
-| src/modules/education/TextbookWorkspace.tsx:151 | Все предметы | pending |
-| src/modules/education/TextbookWorkspace.tsx:160 | Язык обучения каталога | pending |
-| src/modules/education/TextbookWorkspace.tsx:162 | Все проверенные | pending |
-| src/modules/education/TextbookWorkspace.tsx:163 | Қазақша | pending |
-| src/modules/education/TextbookWorkspace.tsx:164 | Русский | pending |
-| src/modules/education/TextbookWorkspace.tsx:168 | Направление | pending |
-| src/modules/education/TextbookWorkspace.tsx:170 | Все направления | pending |
-| src/modules/education/TextbookWorkspace.tsx:171 | Общее | pending |
-| src/modules/education/TextbookWorkspace.tsx:172 | Общественно-гуманитарное | pending |
-| src/modules/education/TextbookWorkspace.tsx:173 | Естественно-математическое | pending |
-| src/modules/education/TextbookWorkspace.tsx:178 | Найдено: | pending |
-| src/modules/education/TextbookWorkspace.tsx:183 | Результаты поиска учебников | pending |
-| src/modules/education/TextbookWorkspace.tsx:188 | КЛАСС · | pending |
-| src/modules/education/TextbookWorkspace.tsx:211 | Официальный перечень | pending |
-| src/modules/education/TextbookWorkspace.tsx:220 | Страница издательства | pending |
-| src/modules/education/TextbookWorkspace.tsx:237 | Какую тему вы сейчас проходите в школе? | pending |
-| src/modules/education/TextbookWorkspace.tsx:240 | Выбран: | pending |
-| src/modules/education/TextbookWorkspace.tsx:240 | класс · | pending |
-| src/modules/education/TextbookWorkspace.tsx:244 | Пока оглавление этой редакции не проверено, укажите школьную тему самостоятельно. Мы не подменяем её общей последовательностью. | pending |
-| src/modules/education/TextbookWorkspace.tsx:249 | Четверть текущей темы | pending |
-| src/modules/education/TextbookWorkspace.tsx:260 | Раздел | pending |
-| src/modules/education/TextbookWorkspace.tsx:268 | Номер темы | pending |
-| src/modules/education/TextbookWorkspace.tsx:278 | Страница | pending |
-| src/modules/education/TextbookWorkspace.tsx:288 | Название или описание темы | pending |
-| src/modules/education/TextbookWorkspace.tsx:301 | Начать с этой темы | pending |
-| src/modules/education/TextbookWorkspace.tsx:308 | Не знаю, помогите определить | pending |
-| src/modules/education/TextbookWorkspace.tsx:313 | Откройте последнюю запись в тетради или страницу учебника, с которой работает класс. Впишите номер, страницу или несколько слов. Можно начать самостоятельную тему сейчас и уточнить школьную позицию позже. Автоматическое определение по описанию пока недоступно. | pending |
-| src/modules/education/TextbookWorkspace.tsx:323 | Текущая школьная позиция | pending |
-| src/modules/education/TextbookWorkspace.tsx:325 | ШКОЛЬНАЯ ПОЗИЦИЯ — НЕ ОЦЕНКА ЗНАНИЙ | pending |
-| src/modules/education/TextbookWorkspace.tsx:331 | · четверть | pending |
-| src/modules/education/TextbookWorkspace.tsx:334 | Знания: | pending |
-| src/modules/education/TextbookWorkspace.tsx:338 | Темы до и после текущей доступны. Предыдущие темы не засчитаны автоматически. Авторские уроки по подтверждённым темам доступны в блоке «Начать учебный урок» выше. Эта запись сама по себе фиксирует позицию, а не запускает урок. | pending |
-| src/modules/education/TextbookWorkspace.tsx:344 | Режим работы | pending |
-| src/modules/education/TextbookWorkspace.tsx:354 | Самостоятельно | pending |
-| src/modules/education/TextbookWorkspace.tsx:355 | Вместе со школой | pending |
-| src/modules/education/TextbookWorkspace.tsx:356 | Задания учителя | pending |
-| src/modules/education/TextbookWorkspace.tsx:366 | Ранее изучал(а) | pending |
-| src/modules/education/TextbookWorkspace.tsx:372 | Хочу повторить | pending |
-| src/modules/education/TextbookWorkspace.tsx:381 | Необязательная мини-диагностика | pending |
-| src/modules/education/TextbookWorkspace.tsx:387 | Мини-диагностика | pending |
-| src/modules/education/TextbookWorkspace.tsx:389 | Две опоры: место и принадлежность | pending |
-| src/modules/education/TextbookWorkspace.tsx:392 | Авторская общая практика, не диагностика конкретного учебника. Пропуск означает «нет данных», а не пробел. Результат не подтверждает освоение школьной темы. | pending |
-| src/modules/education/TextbookWorkspace.tsx:418 | Выберите ответ | pending |
-| src/modules/education/TextbookWorkspace.tsx:422 | Пропустить — нет данных | pending |
-| src/modules/education/TextbookWorkspace.tsx:430 | Показать рекомендации | pending |
-| src/modules/education/TextbookWorkspace.tsx:446 | Можно повторить: | pending |
-| src/modules/education/TextbookWorkspace.tsx:446 | Связь с более ранней темой учебника пока не сверена. Продолжать текущую тему можно сразу. | pending |
-| src/modules/education/TextbookWorkspace.tsx:463 | История позиций ( | pending |
-| src/modules/education/TextbookWorkspace.tsx:463 | ) — смена книги не удаляет её | pending |
-| src/modules/education/TextbookWorkspace.tsx:472 | класс · | pending |
-| src/modules/education/TextbookWorkspace.tsx:473 | · четверть | pending |
-| src/modules/education/TextbookWorkspace.tsx:481 | История хранится только в этом браузере, без облачной синхронизации. Позиция класса от учителя пока не подключена; задания класса находятся ниже. | pending |
+| src/modules/education/TextbookWorkspace.tsx:54 | catalogue.0 | pending |
+| src/modules/education/TextbookWorkspace.tsx:57 | catalogue.1 | pending |
+| src/modules/education/TextbookWorkspace.tsx:66 | catalogue.2 | pending |
+| src/modules/education/TextbookWorkspace.tsx:74 | catalogue.3 | pending |
+| src/modules/education/TextbookWorkspace.tsx:110 | catalogue.4 | pending |
+| src/modules/education/TextbookWorkspace.tsx:111 | catalogue.5 | pending |
+| src/modules/education/TextbookWorkspace.tsx:112 | catalogue.6 | pending |
+| src/modules/education/TextbookWorkspace.tsx:113 | catalogue.7 | pending |
+| src/modules/education/TextbookWorkspace.tsx:118 | catalogue.8 | pending |
+| src/modules/education/TextbookWorkspace.tsx:120 | catalogue.9 | pending |
+| src/modules/education/TextbookWorkspace.tsx:122 | catalogue.10 | pending |
+| src/modules/education/TextbookWorkspace.tsx:124 | catalogue.11 | pending |
+| src/modules/education/TextbookWorkspace.tsx:127 | catalogue.12 | pending |
+| src/modules/education/TextbookWorkspace.tsx:135 | catalogue.13 | pending |
+| src/modules/education/TextbookWorkspace.tsx:137 | catalogue.13 | pending |
+| src/modules/education/TextbookWorkspace.tsx:141 | catalogue.14 | pending |
+| src/modules/education/TextbookWorkspace.tsx:148 | catalogue.15 | pending |
+| src/modules/education/TextbookWorkspace.tsx:150 | catalogue.16 | pending |
+| src/modules/education/TextbookWorkspace.tsx:159 | catalogue.17 | pending |
+| src/modules/education/TextbookWorkspace.tsx:161 | catalogue.18 | pending |
+| src/modules/education/TextbookWorkspace.tsx:162 | Қазақша | pending |
+| src/modules/education/TextbookWorkspace.tsx:163 | Русский | pending |
+| src/modules/education/TextbookWorkspace.tsx:167 | catalogue.19 | pending |
+| src/modules/education/TextbookWorkspace.tsx:169 | catalogue.20 | pending |
+| src/modules/education/TextbookWorkspace.tsx:171 | catalogue.21 | pending |
+| src/modules/education/TextbookWorkspace.tsx:174 | catalogue.22 | pending |
+| src/modules/education/TextbookWorkspace.tsx:177 | catalogue.23 | pending |
+| src/modules/education/TextbookWorkspace.tsx:183 | catalogue.24 | pending |
+| src/modules/education/TextbookWorkspace.tsx:189 | catalogue.25 | pending |
+| src/modules/education/TextbookWorkspace.tsx:194 | catalogue.26 | pending |
+| src/modules/education/TextbookWorkspace.tsx:202 | catalogue.22 | pending |
+| src/modules/education/TextbookWorkspace.tsx:204 | catalogue.23 | pending |
+| src/modules/education/TextbookWorkspace.tsx:222 | catalogue.27 | pending |
+| src/modules/education/TextbookWorkspace.tsx:223 | catalogue.28 | pending |
+| src/modules/education/TextbookWorkspace.tsx:231 | catalogue.29 | pending |
+| src/modules/education/TextbookWorkspace.tsx:240 | catalogue.30 | pending |
+| src/modules/education/TextbookWorkspace.tsx:257 | catalogue.31 | pending |
+| src/modules/education/TextbookWorkspace.tsx:260 | catalogue.32 | pending |
+| src/modules/education/TextbookWorkspace.tsx:261 | catalogue.33 | pending |
+| src/modules/education/TextbookWorkspace.tsx:264 | catalogue.34 | pending |
+| src/modules/education/TextbookWorkspace.tsx:267 | catalogue.35 | pending |
+| src/modules/education/TextbookWorkspace.tsx:278 | catalogue.36 | pending |
+| src/modules/education/TextbookWorkspace.tsx:286 | catalogue.37 | pending |
+| src/modules/education/TextbookWorkspace.tsx:296 | catalogue.38 | pending |
+| src/modules/education/TextbookWorkspace.tsx:306 | catalogue.39 | pending |
+| src/modules/education/TextbookWorkspace.tsx:319 | catalogue.40 | pending |
+| src/modules/education/TextbookWorkspace.tsx:326 | catalogue.41 | pending |
+| src/modules/education/TextbookWorkspace.tsx:330 | catalogue.42 | pending |
+| src/modules/education/TextbookWorkspace.tsx:336 | catalogue.43 | pending |
+| src/modules/education/TextbookWorkspace.tsx:338 | catalogue.44 | pending |
+| src/modules/education/TextbookWorkspace.tsx:344 | catalogue.45 | pending |
+| src/modules/education/TextbookWorkspace.tsx:348 | catalogue.46 | pending |
+| src/modules/education/TextbookWorkspace.tsx:352 | catalogue.47 | pending |
+| src/modules/education/TextbookWorkspace.tsx:355 | catalogue.48 | pending |
+| src/modules/education/TextbookWorkspace.tsx:366 | catalogue.49 | pending |
+| src/modules/education/TextbookWorkspace.tsx:369 | catalogue.50 | pending |
+| src/modules/education/TextbookWorkspace.tsx:372 | catalogue.51 | pending |
+| src/modules/education/TextbookWorkspace.tsx:383 | catalogue.52 | pending |
+| src/modules/education/TextbookWorkspace.tsx:389 | catalogue.6 | pending |
+| src/modules/education/TextbookWorkspace.tsx:398 | catalogue.53 | pending |
+| src/modules/education/TextbookWorkspace.tsx:406 | catalogue.54 | pending |
+| src/modules/education/TextbookWorkspace.tsx:409 | catalogue.55 | pending |
+| src/modules/education/TextbookWorkspace.tsx:411 | catalogue.56 | pending |
+| src/modules/education/TextbookWorkspace.tsx:415 | catalogue.57 | pending |
+| src/modules/education/TextbookWorkspace.tsx:420 | catalogue.58 | pending |
+| src/modules/education/TextbookWorkspace.tsx:435 | catalogue.59 | pending |
+| src/modules/education/TextbookWorkspace.tsx:441 | catalogue.60 | pending |
+| src/modules/education/TextbookWorkspace.tsx:450 | catalogue.61 | pending |
+| src/modules/education/TextbookWorkspace.tsx:459 | catalogue.62 | pending |
+| src/modules/education/TextbookWorkspace.tsx:461 | catalogue.63 | pending |
+| src/modules/education/TextbookWorkspace.tsx:462 | catalogue.64 | pending |
+| src/modules/education/TextbookWorkspace.tsx:466 | catalogue.65 | pending |
+| src/modules/education/TextbookWorkspace.tsx:467 | catalogue.66 | pending |
+| src/modules/education/TextbookWorkspace.tsx:482 | catalogue.67 | pending |
+| src/modules/education/TextbookWorkspace.tsx:484 | catalogue.68 | pending |
+| src/modules/education/TextbookWorkspace.tsx:494 | catalogue.33 | pending |
+| src/modules/education/TextbookWorkspace.tsx:495 | catalogue.45 | pending |
+| src/modules/education/TextbookWorkspace.tsx:503 | catalogue.69 | pending |
 | src/modules/teacher/CloudReview.tsx:101 | Жоба \| Черновик \| Draft | pending |
 | src/modules/teacher/CloudReview.tsx:102 | Тексеруді күтуде \| Ожидает проверки \| Pending review | pending |
 | src/modules/teacher/CloudReview.tsx:103 | Түзету қажет \| Нужны изменения \| Changes requested | pending |
 | src/modules/teacher/CloudReview.tsx:104 | Мақұлданды \| Одобрено \| Approved | pending |
 | src/modules/teacher/CloudReview.tsx:105 | Жарияланды \| Опубликовано \| Published | pending |
-| src/modules/teacher/CloudReview.tsx:126 | Серверде сақталды. \| Сохранено на сервере. \| Saved on server. | pending |
-| src/modules/teacher/CloudReview.tsx:130 | Орындалмады. Кіруді, рөлді, нұсқаны және миграцияларды тексеріп, жаңартыңыз. Өзгерістер жіберілді деп есептемеңіз. \| Не выполнено. Проверьте вход, роль, версию и миграции; обновите данные. Не считайте изменения отправленными. \| Not completed. Check sign-in, role, revision and migrations; refresh. Do not assume changes were submitted. | pending |
-| src/modules/teacher/CloudReview.tsx:171 | Server editorial workflow | pending |
-| src/modules/teacher/CloudReview.tsx:174 | Серверлік тексеру және жариялау \| Серверная проверка и публикация \| Server review and publication | pending |
-| src/modules/teacher/CloudReview.tsx:181 | Жергілікті тексеруден бөлек. Мақұлдау үшін автордан басқа расталған әдіскер; жариялау үшін әкімші қажет. Бұлттық тексеру әлі жүргізілмеді. \| Отдельно от локальной проверки. Для одобрения нужен подтверждённый методист, не автор; для публикации — администратор. Облачная проверка ещё не проведена. \| Separate from local review. Approval requires a verified reviewer other than the author; publication requires an administrator. Cloud acceptance is still pending. | pending |
-| src/modules/teacher/CloudReview.tsx:189 | Сервер бапталмаған. \| Сервер не настроен. \| Backend is not configured. | pending |
-| src/modules/teacher/CloudReview.tsx:202 | Серверден жаңарту \| Обновить с сервера \| Refresh from server | pending |
-| src/modules/teacher/CloudReview.tsx:231 | Ағымдағы жобаны серверге сақтау \| Сохранить текущий черновик на сервер \| Save current draft to server | pending |
-| src/modules/teacher/CloudReview.tsx:259 | Қолжетімді материал жоқ. \| Нет доступных материалов. \| No accessible materials. | pending |
-| src/modules/teacher/CloudReview.tsx:273 | Әрекет серверде сақталған осы нұсқаға қолданылады. Жергілікті түзетулерді алдымен серверге сақтаңыз. \| Действие относится к этой сохранённой серверной версии. Сначала сохраните локальные правки на сервер. \| Actions apply to this saved server revision. Save local edits to the server first. | pending |
-| src/modules/teacher/CloudReview.tsx:280 | Тексеру пікірі \| Комментарий проверки \| Review comment | pending |
-| src/modules/teacher/CloudReview.tsx:296 | Нұсқаны тексеру \| Проверка версии \| Revision checks | pending |
-| src/modules/teacher/CloudReview.tsx:329 | Тексеруге жіберу \| Передать на серверную проверку \| Submit for server review | pending |
-| src/modules/teacher/CloudReview.tsx:345 | Түзетуге қайтару \| Вернуть на доработку \| Request changes | pending |
-| src/modules/teacher/CloudReview.tsx:360 | Нұсқаны мақұлдау \| Одобрить версию \| Approve revision | pending |
-| src/modules/teacher/CloudReview.tsx:374 | Мақұлданған нұсқаны жариялау \| Опубликовать одобренную версию \| Publish approved revision | pending |
-| src/modules/teacher/CloudReview.tsx:394 | Жарияланған өзгермейтін нұсқалар \| Опубликованные неизменяемые версии \| Published immutable versions | pending |
-| src/modules/teacher/CloudReview.tsx:415 | Жаңа жоба ретінде көшіру \| Копировать как новый черновик \| Copy as a new draft | pending |
-| src/modules/teacher/CloudReview.tsx:424 | Жарияланған материал жоқ. \| Нет опубликованных материалов. \| No published materials. | pending |
+| src/modules/teacher/CloudReview.tsx:132 | Серверде сақталды. \| Сохранено на сервере. \| Saved on server. | pending |
+| src/modules/teacher/CloudReview.tsx:137 | Орындалмады. Кіруді, рөлді, нұсқаны және миграцияларды тексеріп, жаңартыңыз. Өзгерістер жіберілді деп есептемеңіз. \| Не выполнено. Проверьте вход, роль, версию и миграции; обновите данные. Не считайте изменения отправленными. \| Not completed. Check sign-in, role, revision and migrations; refresh. Do not assume changes were submitted. | pending |
+| src/modules/teacher/CloudReview.tsx:184 | Server editorial workflow | pending |
+| src/modules/teacher/CloudReview.tsx:187 | Серверлік тексеру және жариялау \| Серверная проверка и публикация \| Server review and publication | pending |
+| src/modules/teacher/CloudReview.tsx:194 | Жергілікті тексеруден бөлек. Мақұлдау үшін автордан басқа расталған әдіскер; жариялау үшін әкімші қажет. Бұлттық тексеру әлі жүргізілмеді. \| Отдельно от локальной проверки. Для одобрения нужен подтверждённый методист, не автор; для публикации — администратор. Облачная проверка ещё не проведена. \| Separate from local review. Approval requires a verified reviewer other than the author; publication requires an administrator. Cloud acceptance is still pending. | pending |
+| src/modules/teacher/CloudReview.tsx:202 | Сервер бапталмаған. \| Сервер не настроен. \| Backend is not configured. | pending |
+| src/modules/teacher/CloudReview.tsx:215 | Серверден жаңарту \| Обновить с сервера \| Refresh from server | pending |
+| src/modules/teacher/CloudReview.tsx:244 | Ағымдағы жобаны серверге сақтау \| Сохранить текущий черновик на сервер \| Save current draft to server | pending |
+| src/modules/teacher/CloudReview.tsx:272 | Қолжетімді материал жоқ. \| Нет доступных материалов. \| No accessible materials. | pending |
+| src/modules/teacher/CloudReview.tsx:286 | Әрекет серверде сақталған осы нұсқаға қолданылады. Жергілікті түзетулерді алдымен серверге сақтаңыз. \| Действие относится к этой сохранённой серверной версии. Сначала сохраните локальные правки на сервер. \| Actions apply to this saved server revision. Save local edits to the server first. | pending |
+| src/modules/teacher/CloudReview.tsx:293 | Тексеру пікірі \| Комментарий проверки \| Review comment | pending |
+| src/modules/teacher/CloudReview.tsx:309 | Нұсқаны тексеру \| Проверка версии \| Revision checks | pending |
+| src/modules/teacher/CloudReview.tsx:342 | Тексеруге жіберу \| Передать на серверную проверку \| Submit for server review | pending |
+| src/modules/teacher/CloudReview.tsx:358 | Түзетуге қайтару \| Вернуть на доработку \| Request changes | pending |
+| src/modules/teacher/CloudReview.tsx:373 | Нұсқаны мақұлдау \| Одобрить версию \| Approve revision | pending |
+| src/modules/teacher/CloudReview.tsx:387 | Мақұлданған нұсқаны жариялау \| Опубликовать одобренную версию \| Publish approved revision | pending |
+| src/modules/teacher/CloudReview.tsx:407 | Жарияланған өзгермейтін нұсқалар \| Опубликованные неизменяемые версии \| Published immutable versions | pending |
+| src/modules/teacher/CloudReview.tsx:428 | Жаңа жоба ретінде көшіру \| Копировать как новый черновик \| Copy as a new draft | pending |
+| src/modules/teacher/CloudReview.tsx:437 | Жарияланған материал жоқ. \| Нет опубликованных материалов. \| No published materials. | pending |
 | src/modules/teacher/Live.tsx:110 | live.23 | pending |
 | src/modules/teacher/Live.tsx:115 | live.23 | pending |
 | src/modules/teacher/Live.tsx:235 | TIL · | pending |
@@ -927,6 +964,429 @@ export const editorialStrings = {
     "Черновики хранятся на устройстве. Экспортируйте JSON для резервного копирования.",
     "Жобалар құрылғыда сақталады. Сақтық көшірме үшін JSON экспорттаңыз.",
   ],
+  "catalogue.0": [
+    "Saved history was not recognized; it has not been overwritten.",
+    "Сохранённая история не распознана; она не перезаписана.",
+    "Сақталған тарих танылмады; ол қайта жазылмады.",
+  ],
+  "catalogue.1": [
+    "History is unavailable in this browser.",
+    "История недоступна в этом браузере.",
+    "Бұл браузерде тарих қолжетімсіз.",
+  ],
+  "catalogue.2": [
+    "Could not save history. Copy your notes before closing this page.",
+    "Не удалось сохранить историю. Не закрывайте страницу до копирования заметок.",
+    "Тарих сақталмады. Жазбаларды көшіріп алмайынша бетті жаппаңыз.",
+  ],
+  "catalogue.3": [
+    "Could not save the selected textbook.",
+    "Не удалось сохранить выбранный учебник.",
+    "Таңдалған оқулық сақталмады.",
+  ],
+  "catalogue.4": [
+    "No knowledge evidence yet",
+    "Нет данных о знаниях",
+    "Білім туралы дерек жоқ",
+  ],
+  "catalogue.5": [
+    "Previously studied — learner-reported",
+    "Ранее изучал(а) — со слов ученика",
+    "Бұрын оқыған — оқушының айтуы бойынша",
+  ],
+  "catalogue.6": ["I want to revise", "Хочу повторить", "Қайталағым келеді"],
+  "catalogue.7": [
+    "Confirmed by an exercise",
+    "Подтверждено заданием",
+    "Тапсырмамен расталған",
+  ],
+  "catalogue.8": [
+    "Textbooks and school topic",
+    "Учебники и школьная тема",
+    "Оқулықтар және мектеп тақырыбы",
+  ],
+  "catalogue.9": [
+    "CATALOGUE / PERSONAL PATH",
+    "КАТАЛОГ / ЛИЧНАЯ ТРАЕКТОРИЯ",
+    "КАТАЛОГ / ЖЕКЕ ОҚУ ЖОЛЫ",
+  ],
+  "catalogue.10": [
+    "Your textbook. Your starting point.",
+    "Ваш учебник. Ваша точка старта.",
+    "Өз оқулығыңыз. Өз бастау нүктеңіз.",
+  ],
+  "catalogue.11": [
+    "91 records from the 14 July 2026 edition of list No.216. This catalogue is partial; other teaching languages remain unreconciled. Confirmed topics from both parts of grade 11 Til-Bairaq and original lessons are available, but not its complete contents. Covers are not reproduced without permission. A book card does not imply an available course.",
+    "91 запись из редакции перечня №216 от 14.07.2026. Каталог частичный: другие языки обучения ещё не сверены. Для «Тіл-Байрақ», 11 класс, доступны подтверждённые темы обеих частей и авторские уроки; полное оглавление ещё не получено. Обложки не воспроизводятся без разрешения правообладателя. Карточка книги не означает наличие курса.",
+    "№216 тізбесінің 14.07.2026 редакциясынан 91 жазба. Каталог толық емес: өзге оқыту тілдері әлі салыстырылмады. 11-сыныптың «Тіл-Байрақ» оқулығының екі бөлімі бойынша расталған тақырыптар мен авторлық сабақтар бар; толық мазмұны алынбаған. Мұқабалар құқық иесінің рұқсатынсыз көшірілмейді. Кітап карточкасы толық курс бар дегенді білдірмейді.",
+  ],
+  "catalogue.12": [
+    "Search author, title or publisher",
+    "Поиск по автору, названию, издательству",
+    "Автор, атау, баспа бойынша іздеу",
+  ],
+  "catalogue.13": ["Catalogue grade", "Класс каталога", "Каталог сыныбы"],
+  "catalogue.14": ["All grades", "Все классы", "Барлық сыныптар"],
+  "catalogue.15": ["Catalogue subject", "Предмет каталога", "Каталог пәні"],
+  "catalogue.16": ["All subjects", "Все предметы", "Барлық пәндер"],
+  "catalogue.17": [
+    "Catalogue teaching language",
+    "Язык обучения каталога",
+    "Каталогтағы оқыту тілі",
+  ],
+  "catalogue.18": [
+    "All checked languages",
+    "Все проверенные",
+    "Барлық тексерілгені",
+  ],
+  "catalogue.19": ["Track", "Направление", "Бағыт"],
+  "catalogue.20": ["All tracks", "Все направления", "Барлық бағыттар"],
+  "catalogue.21": ["General", "Общее", "Жалпы"],
+  "catalogue.22": [
+    "Humanities",
+    "Общественно-гуманитарное",
+    "Қоғамдық-гуманитарлық",
+  ],
+  "catalogue.23": [
+    "STEM",
+    "Естественно-математическое",
+    "Жаратылыстану-математикалық",
+  ],
+  "catalogue.24": ["Found:", "Найдено:", "Табылды:"],
+  "catalogue.25": [
+    "Textbook search results",
+    "Результаты поиска учебников",
+    "Оқулықтарды іздеу нәтижелері",
+  ],
+  "catalogue.26": ["GRADE ·", "КЛАСС ·", "СЫНЫП ·"],
+  "catalogue.27": ["Selected", "Выбран", "Таңдалды"],
+  "catalogue.28": ["Select textbook", "Выбрать учебник", "Оқулықты таңдау"],
+  "catalogue.29": ["Official list", "Официальный перечень", "Ресми тізбе"],
+  "catalogue.30": ["Publisher page", "Страница издательства", "Баспаның беті"],
+  "catalogue.31": [
+    "Which topic are you studying at school now?",
+    "Какую тему вы сейчас проходите в школе?",
+    "Мектепте қазір қай тақырыпты оқып жүрсіз?",
+  ],
+  "catalogue.32": ["Selected:", "Выбран:", "Таңдалған:"],
+  "catalogue.33": ["grade ·", "класс ·", "сынып ·"],
+  "catalogue.34": [
+    "Until this edition's contents are verified, enter your school topic yourself. We will not replace it with a generic sequence.",
+    "Пока оглавление этой редакции не проверено, укажите школьную тему самостоятельно. Мы не подменяем её общей последовательностью.",
+    "Осы басылымның мазмұны тексерілгенше мектеп тақырыбын өзіңіз көрсетіңіз. Біз оны жалпы реттілікпен алмастырмаймыз.",
+  ],
+  "catalogue.35": [
+    "Current topic quarter",
+    "Четверть текущей темы",
+    "Қазіргі тақырыптың тоқсаны",
+  ],
+  "catalogue.36": ["Section", "Раздел", "Бөлім"],
+  "catalogue.37": ["Topic number", "Номер темы", "Тақырып нөмірі"],
+  "catalogue.38": ["Page", "Страница", "Бет"],
+  "catalogue.39": [
+    "Topic title or description",
+    "Название или описание темы",
+    "Тақырып атауы немесе сипаттамасы",
+  ],
+  "catalogue.40": [
+    "Start from this topic",
+    "Начать с этой темы",
+    "Осы тақырыптан бастау",
+  ],
+  "catalogue.41": [
+    "Help me identify the topic",
+    "Не знаю, помогите определить",
+    "Білмеймін, анықтауға көмектесіңіз",
+  ],
+  "catalogue.42": [
+    "Open your latest notebook entry or the textbook page your class is using. Enter its number, page or a few words. You may start an independent topic now and clarify your school position later. Automatic identification from a description is not yet available.",
+    "Откройте последнюю запись в тетради или страницу учебника, с которой работает класс. Впишите номер, страницу или несколько слов. Можно начать самостоятельную тему сейчас и уточнить школьную позицию позже. Автоматическое определение по описанию пока недоступно.",
+    "Дәптердегі соңғы жазбаны немесе сынып оқып жатқан оқулық бетін ашыңыз. Нөмірін, бетін не бірнеше сөзді енгізіңіз. Қазір өз бетіңізше тақырып бастап, мектептегі орныңызды кейін нақтылауға болады. Сипаттама бойынша автоматты анықтау әзірге қолжетімсіз.",
+  ],
+  "catalogue.43": [
+    "Current school position",
+    "Текущая школьная позиция",
+    "Мектептегі қазіргі оқу орны",
+  ],
+  "catalogue.44": [
+    "SCHOOL POSITION — NOT A KNOWLEDGE GRADE",
+    "ШКОЛЬНАЯ ПОЗИЦИЯ — НЕ ОЦЕНКА ЗНАНИЙ",
+    "МЕКТЕПТЕГІ ОҚУ ОРНЫ — БІЛІМ БАҒАСЫ ЕМЕС",
+  ],
+  "catalogue.45": ["· quarter", "· четверть", "· тоқсан"],
+  "catalogue.46": ["Knowledge:", "Знания:", "Білім:"],
+  "catalogue.47": [
+    "Earlier and later topics remain accessible. Earlier topics receive no automatic credit. Original lessons for confirmed topics are available in the learning section above. This entry records a position; it does not launch a lesson.",
+    "Темы до и после текущей доступны. Предыдущие темы не засчитаны автоматически. Авторские уроки по подтверждённым темам доступны в блоке «Начать учебный урок» выше. Эта запись сама по себе фиксирует позицию, а не запускает урок.",
+    "Алдыңғы және кейінгі тақырыптар қолжетімді. Алдыңғы тақырыптар автоматты түрде есептелмейді. Расталған тақырыптарға арналған авторлық сабақтар жоғарыдағы оқу бөлімінде бар. Бұл жазба оқу орнын ғана тіркейді, сабақты іске қоспайды.",
+  ],
+  "catalogue.48": ["Study mode", "Режим работы", "Оқу режимі"],
+  "catalogue.49": ["Independent", "Самостоятельно", "Өз бетімен"],
+  "catalogue.50": ["Alongside school", "Вместе со школой", "Мектеппен бірге"],
+  "catalogue.51": [
+    "Teacher assignments",
+    "Задания учителя",
+    "Мұғалім тапсырмалары",
+  ],
+  "catalogue.52": ["Previously studied", "Ранее изучал(а)", "Бұрын оқыдым"],
+  "catalogue.53": [
+    "Optional mini-diagnostic",
+    "Необязательная мини-диагностика",
+    "Міндетті емес шағын диагностика",
+  ],
+  "catalogue.54": ["Mini-diagnostic", "Мини-диагностика", "Шағын диагностика"],
+  "catalogue.55": [
+    "Two foundations: location and possession",
+    "Две опоры: место и принадлежность",
+    "Екі тірек: мекен және тәуелдік",
+  ],
+  "catalogue.56": [
+    "Original general practice, not a diagnostic for this textbook. Skipping means no evidence, not a knowledge gap. Results do not establish mastery of the school topic.",
+    "Авторская общая практика, не диагностика конкретного учебника. Пропуск означает «нет данных», а не пробел. Результат не подтверждает освоение школьной темы.",
+    "Бұл — авторлық жалпы жаттығу, нақты оқулық диагностикасы емес. Өткізіп жіберу білімдегі олқылық емес, «дерек жоқ» дегенді білдіреді. Нәтиже мектеп тақырыбын меңгеруді растамайды.",
+  ],
+  "catalogue.57": [
+    "Мен … кітап оқимын. (in the library)",
+    "Мен … кітап оқимын. (в библиотеке)",
+    "Мен … кітап оқимын. (қайда?)",
+  ],
+  "catalogue.58": [
+    "Бұл — менің … . (my book)",
+    "Бұл — менің … . (моя книга)",
+    "Бұл — менің … . (тәуелдік)",
+  ],
+  "catalogue.59": ["Choose an answer", "Выберите ответ", "Жауапты таңдаңыз"],
+  "catalogue.60": [
+    "Skip — no evidence",
+    "Пропустить — нет данных",
+    "Өткізіп жіберу — дерек жоқ",
+  ],
+  "catalogue.61": [
+    "Show recommendations",
+    "Показать рекомендации",
+    "Ұсыныстарды көрсету",
+  ],
+  "catalogue.62": ["no evidence", "нет данных", "дерек жоқ"],
+  "catalogue.63": [
+    "this answer is correct",
+    "этот ответ верный",
+    "бұл жауап дұрыс",
+  ],
+  "catalogue.64": [
+    "this answer contains an error",
+    "в этом задании есть ошибка",
+    "бұл тапсырмада қате бар",
+  ],
+  "catalogue.65": ["You can revise:", "Можно повторить:", "Қайталауға болады:"],
+  "catalogue.66": [
+    "The link to an earlier textbook topic is not verified. You can continue your current topic immediately.",
+    "Связь с более ранней темой учебника пока не сверена. Продолжать текущую тему можно сразу.",
+    "Оқулықтың алдыңғы тақырыбымен байланысы әлі тексерілмеген. Қазіргі тақырыпты бірден жалғастыруға болады.",
+  ],
+  "catalogue.67": [
+    "Position history (",
+    "История позиций (",
+    "Оқу орындарының тарихы (",
+  ],
+  "catalogue.68": [
+    ") — changing books does not delete it",
+    ") — смена книги не удаляет её",
+    ") — кітапты ауыстыру оны жоймайды",
+  ],
+  "catalogue.69": [
+    "History is stored only in this browser, without cloud synchronization. The teacher's class position is not connected here yet; class assignments are below.",
+    "История хранится только в этом браузере, без облачной синхронизации. Позиция класса от учителя пока не подключена; задания класса находятся ниже.",
+    "Тарих тек осы браузерде сақталады, бұлтпен синхрондалмайды. Мұғалімнің сыныптағы оқу орны әзірге қосылмаған; сынып тапсырмалары төменде орналасқан.",
+  ],
+  "engine-ui.0": ["No evidence", "Нет данных", "Дерек жоқ"],
+  "engine-ui.1": ["Previously studied", "Изучал(а) ранее", "Бұрын оқыған"],
+  "engine-ui.2": ["Developing", "Формируется", "Қалыптасуда"],
+  "engine-ui.3": [
+    "Revision recommended",
+    "Рекомендуется повторить",
+    "Қайталау ұсынылады",
+  ],
+  "engine-ui.4": [
+    "Consistently demonstrated",
+    "Устойчиво продемонстрировано",
+    "Тұрақты түрде көрсетілген",
+  ],
+  "engine-ui.5": [
+    "Knowledge data was not recognized and has not been overwritten.",
+    "Данные знаний не распознаны и не перезаписаны.",
+    "Білім деректері танылмады және қайта жазылмады.",
+  ],
+  "engine-ui.6": [
+    "Knowledge storage is unavailable.",
+    "Хранилище знаний недоступно.",
+    "Білім қоймасы қолжетімсіз.",
+  ],
+  "engine-ui.7": [
+    "Could not save results.",
+    "Не удалось сохранить результаты.",
+    "Нәтижелер сақталмады.",
+  ],
+  "engine-ui.8": [
+    "Local cache is unavailable.",
+    "Локальный кеш недоступен.",
+    "Жергілікті кеш қолжетімсіз.",
+  ],
+  "engine-ui.9": [
+    "Context mismatch",
+    "Несовпадение контекста",
+    "Контекст сәйкес емес",
+  ],
+  "engine-ui.10": [
+    "An independent reviewer checked this material. This is not publication of an official curriculum.",
+    "Материал принят преподавателем.",
+    "Материалды тәуелсіз әдіскер тексерген. Бұл ресми оқу бағдарламасының жариялануы емес.",
+  ],
+  "engine-ui.11": [
+    "Draft. Automated validation does not replace methodological review.",
+    "Черновик. Автоматическая проверка не заменяет методическую.",
+    "Жоба. Автоматты тексеру әдістемелік тексеруді алмастырмайды.",
+  ],
+  "engine-ui.12": [
+    "Material queued. Try again later.",
+    "Материал поставлен в очередь. Повторите запрос позже.",
+    "Материал кезекке қойылды. Сұрауды кейін қайталаңыз.",
+  ],
+  "engine-ui.13": [
+    "Material unavailable: check connection, permissions, the verified curriculum and server AI configuration.",
+    "Материал не получен: проверьте подключение, доступ, подтверждённую программу и настройки серверного ИИ.",
+    "Материал алынбады: байланысты, рұқсатты, расталған бағдарламаны және сервердегі ЖИ баптауын тексеріңіз.",
+  ],
+  "engine-ui.14": [
+    "A path based on evidence. Practice based on knowledge.",
+    "Маршрут по данным. Практика по знаниям.",
+    "Дерекке негізделген оқу жолы. Білімге сай жаттығу.",
+  ],
+  "engine-ui.15": [
+    "The verified structure of the selected edition is loaded.",
+    "Загружена проверенная структура выбранного издания.",
+    "Таңдалған басылымның тексерілген құрылымы жүктелді.",
+  ],
+  "engine-ui.16": [
+    "No verified contents have been published for this edition. Annual structure and topic alignment are not invented. Your manually entered school position is saved independently of knowledge evidence.",
+    "Для выбранного издания нет опубликованного проверенного оглавления. Годовая структура и соответствие теме не выдумываются. Ручная школьная позиция выше сохраняется независимо от знаний.",
+    "Таңдалған басылымның тексерілген мазмұны жарияланбаған. Жылдық құрылым мен тақырып сәйкестігі ойдан шығарылмайды. Жоғарыда енгізілген мектептегі оқу орны білім деректерінен бөлек сақталады.",
+  ],
+  "engine-ui.17": [
+    "Curriculum structure (",
+    "Структура программы (",
+    "Бағдарлама құрылымы (",
+  ],
+  "engine-ui.18": ["full year", "полный год", "толық жыл"],
+  "engine-ui.19": ["partial", "частичная", "ішінара"],
+  "engine-ui.20": [") · version", ") · версия", ") · нұсқа"],
+  "engine-ui.21": [
+    "Quarter unverified",
+    "Четверть не подтверждена",
+    "Тоқсан расталмаған",
+  ],
+  "engine-ui.22": [
+    "Topic not found in the verified curriculum or awaiting review.",
+    "Тема в проверенной программе не найдена или ожидает проверки.",
+    "Тақырып тексерілген бағдарламадан табылмады немесе тексеруді күтуде.",
+  ],
+  "engine-ui.23": ["Preparing…", "Подготовка…", "Дайындалуда…"],
+  "engine-ui.24": [
+    "Request material from server",
+    "Запросить материал через сервер",
+    "Материалды серверден сұрату",
+  ],
+  "engine-ui.25": [
+    "Generation requires a verified curriculum and server permission; drafts are available to the teacher.",
+    "Генерация требует проверенной программы и серверного разрешения; черновики доступны преподавателю.",
+    "Генерация үшін тексерілген бағдарлама мен сервер рұқсаты қажет; жобалар мұғалімге қолжетімді.",
+  ],
+  "engine-ui.26": [
+    "Cloud adapter not connected. AI generation is unavailable. Deterministic practice works without it.",
+    "Облачный адаптер не подключён. ИИ-генерация недоступна. Детерминированная практика работает без него.",
+    "Бұлттық адаптер қосылмаған. ЖИ генерациясы қолжетімсіз. Алгоритмдік жаттығулар онсыз да жұмыс істейді.",
+  ],
+  "engine-ui.27": [
+    "Previously saved materials (",
+    "Ранее сохранённые материалы (",
+    "Бұрын сақталған материалдар (",
+  ],
+  "engine-ui.28": [
+    ") · available without AI",
+    ") · доступны без ИИ",
+    ") · ЖИ-сіз қолжетімді",
+  ],
+  "engine-ui.29": [
+    "Local copy; version ",
+    "Локальная копия; версия ",
+    "Жергілікті көшірме; нұсқа ",
+  ],
+  "engine-ui.30": [
+    ". Confirm the current review status with your teacher.",
+    ". Актуальный статус проверки уточняйте у преподавателя.",
+    ". Қазіргі тексеру мәртебесін мұғалімнен нақтылаңыз.",
+  ],
+  "engine-ui.31": ["· material", "· материал", "· материал"],
+  "engine-ui.32": ["Objectives", "Цели", "Мақсаттар"],
+  "engine-ui.33": [
+    "Wording is available in this material's curriculum version.",
+    "Формулировка доступна в версии программы материала.",
+    "Тұжырым материалдың бағдарлама нұсқасында қолжетімді.",
+  ],
+  "engine-ui.34": ["Vocabulary", "Сөздік / Словарь", "Сөздік"],
+  "engine-ui.35": ["Examples", "Примеры", "Мысалдар"],
+  "engine-ui.36": [
+    "Script for teacher reading, not an audio recording:",
+    "Сценарий для чтения преподавателем, не аудиозапись:",
+    "Мұғалімнің оқуына арналған мәтін, аудиожазба емес:",
+  ],
+  "engine-ui.37": ["Criteria:", "Критерии:", "Өлшемдер:"],
+  "engine-ui.38": [
+    "Answer and explanation",
+    "Ответ и объяснение",
+    "Жауап пен түсіндірме",
+  ],
+  "engine-ui.39": [
+    "Prerequisite graph and short practice",
+    "Граф опор и короткая практика",
+    "Тірек дағдылар графы және қысқа жаттығу",
+  ],
+  "engine-ui.40": [
+    "TIL's original methodological model awaits expert review. This is not textbook contents; grade:",
+    "Авторская методическая модель TIL, ожидает экспертной проверки. Это не оглавление учебника",
+    "TIL авторлық әдістемелік моделі сарапшы тексеруін күтуде. Бұл оқулық мазмұны емес; сынып:",
+  ],
+  "engine-ui.41": [
+    ". Alignment with your school topic is unverified. Choose a prerequisite skill yourself.",
+    "класса и не доказанное соответствие выбранной школьной теме. Выберите опору самостоятельно.",
+    ". Таңдалған мектеп тақырыбына сәйкестігі дәлелденбеген. Тірек дағдыны өзіңіз таңдаңыз.",
+  ],
+  "engine-ui.42": [
+    "Practice prerequisite",
+    "Опора для практики",
+    "Жаттығудың тірек дағдысы",
+  ],
+  "engine-ui.43": [
+    "One correct answer does not establish mastery. Repeating the same exercise provides no independent confirmation; common skills are preserved when changing textbooks.",
+    "Один верный ответ не означает освоения. Повтор того же задания не создаёт независимого подтверждения; смена учебника сохраняет общие навыки.",
+    "Бір дұрыс жауап толық меңгеруді білдірмейді. Сол тапсырманы қайталау тәуелсіз растау болмайды; оқулықты ауыстырғанда ортақ дағдылар сақталады.",
+  ],
+  "engine-ui.44": ["Correct.", "Верно.", "Дұрыс."],
+  "engine-ui.45": ["There is an error.", "Есть ошибка.", "Қате бар."],
+  "engine-ui.46": [
+    "Unanswered — no evidence",
+    "Не отвечено — нет данных",
+    "Жауап берілмеді — дерек жоқ",
+  ],
+  "engine-ui.47": [
+    "Check short exercise",
+    "Проверить короткое задание",
+    "Қысқа тапсырманы тексеру",
+  ],
+  "engine-ui.48": [
+    "Knowledge is saved in this browser separately from school position. Names and contacts are not required. Automatic generation and prefetching do not run here.",
+    "Знания сохраняются в этом браузере отдельно от школьной позиции. Имена и контакты не требуются. Автоматическая генерация и предварительная загрузка сейчас не запускаются.",
+    "Білім деректері осы браузерде мектептегі оқу орнынан бөлек сақталады. Аты-жөн мен байланыс деректері қажет емес. Автоматты генерация мен алдын ала жүктеу қазір іске қосылмайды.",
+  ],
 } as const;
 export function editorialText(
   locale: Locale,
@@ -1302,7 +1762,111 @@ export function t(locale: Locale, key: MsgKey): string {
 
 // Kazakh UI draft: requires editorial review. Legacy content remains EN/RU.
 export const kk: Record<MsgKey, string> = {
-  ...dict.ru,
+  howItWorks: "Қалай жұмыс істейді",
+  course: "Оқу курсы",
+  whyKz: "Неліктен қазақ тілі?",
+  heroKicker: "TIL · ҚАЗАҚ ТІЛІН ҮЙРЕН",
+  heroSub:
+    "Қазақ тілін күнделікті әңгімелер, қысқа сабақтар және әр сөздің артындағы мәдениет арқылы таныңыз.",
+  tryLesson: "Екі минуттық сабақты байқап көру",
+  heroLine: "Алғашқы «Сәлемнен» шынайы әңгімеге дейін.",
+  livingTitle: "Қазақ тілі — тірі тіл",
+  livingSub:
+    "Тіркесті таңдаңыз. Дауыс қолжетімді болса, тыңдаңыз. Бүгін базарда, оқу орнында немесе дастарқанда қолданыңыз.",
+  methodTitle: "TIL қалай үйретеді",
+  methodSub:
+    "Жеке сөздерді жаттаумен шектелмеңіз. Әр сөз өмірде кездесетін жағдаят арқылы беріледі.",
+  m1t: "Сөздерді мәнмәтінде үйреніңіз",
+  m1d: "«Сәлемді» өмірде қолданатындай үйреніңіз: есік алдында күлімсіреп амандасыңыз, жауап қайтарыңыз.",
+  m2t: "Іс жүзінде жаттығыңыз",
+  m2d: "Сөйлем құраңыз, қолжетімді аудиодан дыбыстарды ажыратыңыз, әңгімеде жауап беріңіз. Қате — жаза емес, түсіндіруге себеп.",
+  m3t: "Уақтылы қайталаңыз",
+  m3d: "Аралық қайталау дәптері сөздерді қайта еске түсіруге көмектеседі.",
+  cultureTitle: "Сөзден кең әлем",
+  cultureSub:
+    "Тіл елдің ойы мен өмірін танытады. Қазіргі Қазақстанның қалалары, дастарқаны мен әдеп дәстүрлері сабақтарға арқау болады.",
+  previewTitle: "Алғашқы сабағыңыз осы жерден басталады",
+  previewSub:
+    "Аккаунт қажет емес. Төрт қысқа қадам арқылы қазақша амандасып көріңіз.",
+  startPreview: "Шағын сабақты бастау",
+  previewDone: "Сіз қазақша сөйлеп көрдіңіз.",
+  previewDoneSub:
+    "Бұл — бірінші бөлімнің алғашқы сабағы. Оқуды осы жерден жалғастыруға болады.",
+  continueCourse: "Оқуды жалғастыру",
+  footerTag: "Тілді үйрен. Мәдениетті таны.",
+  product: "Өнім",
+  learning: "Оқу",
+  about: "Жоба туралы",
+  readyQ: "Қазақша үйренуге дайынсыз ба?",
+  wordsReady: "сөз қайталауға дайын",
+  reviewNow: "Қазір қайталау",
+  todaysGoal: "Бүгінгі мақсат",
+  upcoming: "Кейінгі материалдар",
+  startFirst: "Алғашқы сабақты бастау",
+  newHere: "TIL-ге қош келдіңіз",
+  newHereSub: "Алғашқы бөлім ашық. Шамамен үш минуттық сабақтан бастаңыз.",
+  playAgain: "Қайта ойнату",
+  perfectLesson: "Сабақ қатесіз орындалды",
+  noMistakes: "Бұл сабақта қате жібермедіңіз.",
+  goodWork: "Жақсы жұмыс.",
+  accuracy: "Дәлдік",
+  time: "Уақыт",
+  totalXp: "Жиналған ұпай",
+  exitLessonSub:
+    "Жауаптарыңыз осы құрылғыда сақталады. Кез келген уақытта қайта бастауға болады.",
+  inARow: "қатарынан",
+  audioNote:
+    "Аудио үшін құрылғыда қазақша дауыс қажет. Ол болмаса, тыңдалым тапсырмасын өткізіп жіберіңіз.",
+  vocabSub: "Кездескен сөздеріңіз бір жерде сақталады.",
+  noWordsSub: "Сабақ аяқталғанда оның сөздері осы дәптерге қосылады.",
+  reviewSub: "Сөздерді араға уақыт салып қайталаңыз.",
+  nothingDue: "Қазір қайталауға тиісті сөз жоқ",
+  nothingDueSub: "Жаңа материал үйреніңіз немесе сақталған сөздерді қараңыз.",
+  practiceSub: "Сабақтар арасындағы қысқа, нысаналы жаттығулар.",
+  grammarTitle: "Көрнекі грамматика",
+  grammarSub:
+    "Алдымен заңдылықты байқаңыз, содан кейін терминмен танысыңыз. Сөзді өзгертіп, қосымшаның қалай бейімделетінін көріңіз.",
+  harmonyTitle: "Үндестік заңы шеберханасы",
+  harmonySub:
+    "Сөзді таңдаңыз. Көптік жалғауын болжаңыз. Жауапты ашыңыз; қазақша дауыс болса, тыңдаңыз.",
+  soundsTitle: "Айтылым зертханасы",
+  soundsSub: "Қазақ тілінің тоғыз төл әрпімен біртіндеп танысыңыз.",
+  storiesTitle: "Әңгімелер мен диалогтер",
+  storiesSub:
+    "Күнделікті өмірден қысқа көріністер. Оқыңыз, жауап беріңіз; аудио қолжетімді болса, тыңдаңыз.",
+  progressTitle: "Оқу нәтижелеріңіз",
+  streak: "күн қатарынан",
+  wordsKnown: "дәптердегі сөз",
+  lessonsDone: "аяқталған сабақ",
+  achievements: "Жетістіктер",
+  dailyGoal: "Күнделікті мақсат",
+  saveDevice: "Оқу нәтижесін осы құрылғыда сақтау",
+  guestNote:
+    "Қонақ ретінде оқып жүрсіз. Нәтижелер осы браузерде сақталады; электрондық пошта қажет емес.",
+  resetConfirm: "Бұл әрекет осы құрылғыдағы оқу тарихын өшіреді.",
+  saveCtaTitle: "Сөздер, сабақтар және оқу нәтижелері бір жерде.",
+  saveCtaSub:
+    "TIL интерфейсін жекелендіру үшін атыңызды қосуға болады. Қонақ ретіндегі нәтижелер сақталады.",
+  namePh: "Атыңыз",
+  saveBtn: "Оқу нәтижесін сақтау",
+  obWelcome: "TIL-ге қош келдіңіз",
+  obSub:
+    "Үш қысқа таңдау бастапқы оқуды реттейді. Оларды кейін өзгерте аласыз.",
+  obWhy: "Қазақ тілін не үшін үйренесіз?",
+  obLevel: "Бастапқы деңгейіңіз",
+  obGoal: "Өзіңізге қолайлы қарқынды таңдаңыз",
+  obStart: "Оқуды бастау",
+  obBack: "Артқа",
+  goal_visit: "Қазақстанға қонаққа келемін",
+  goal_move: "Қазақстанға көшіп келемін",
+  goal_study: "Осында оқимын немесе жұмыс істеймін",
+  goal_family: "Отбасыммен қазақша сөйлескім келеді",
+  goal_love: "Тіл үйренуді ұнатамын",
+  goal_other: "Басқа себеп",
+  lvl_new: "Енді бастаймын",
+  lvl_few: "Бірнеше сөз білемін",
+  lvl_basic: "Қарапайым әңгімені түсінемін",
+  perDay: "мин / күн",
   learn: "Оқу",
   practice: "Жаттығу",
   words: "Сөздік",
@@ -1366,5 +1930,167 @@ export const kk: Record<MsgKey, string> = {
   audioUnavailable:
     "Қазақша дауыс қолжетімсіз. Бұл құрылғыда аудиотапсырманы өткізуге болады.",
 };
+
+```
+
+## src/lib/learning-i18n.ts
+
+```typescript
+import type { Locale } from "./i18n";
+// Editorial translations; completeness tests are not linguistic approval.
+export const learningStrings = {
+  ocrSize: [
+    "Maximum 20 MB; select only permitted contents pages.",
+    "Максимум 20 МБ. Загрузите только разрешённые страницы оглавления.",
+    "Ең көбі 20 МБ. Тек рұқсат етілген мазмұн беттерін таңдаңыз.",
+  ],
+  ocrType: [
+    "PDF, JPEG, PNG and WebP are supported.",
+    "Поддерживаются PDF, JPEG, PNG и WebP.",
+    "PDF, JPEG, PNG және WebP қолдау табады.",
+  ],
+  ocrRange: [
+    "Select 1 to 3 pages.",
+    "Выберите от 1 до 3 страниц.",
+    "1–3 бет таңдаңыз.",
+  ],
+  ocrOutside: [
+    "The first page is outside this PDF.",
+    "Начальная страница за пределами PDF.",
+    "Алғашқы бет PDF шегінен тыс.",
+  ],
+  ocrImageSize: [
+    "Image is too large; crop to the contents.",
+    "Слишком большое изображение: обрежьте оглавление.",
+    "Сурет тым үлкен: тек мазмұнды қалдырып қиыңыз.",
+  ],
+  ocrEmpty: [
+    "No text recognized. Try a clearer photo or manual entry.",
+    "Текст не распознан. Попробуйте более чёткое фото или ручной ввод.",
+    "Мәтін танылмады. Анығырақ фото қолданыңыз не қолмен енгізіңіз.",
+  ],
+  ocrProgress: [
+    "Recognition progress",
+    "Ход распознавания",
+    "Мәтінді тану барысы",
+  ],
+  ocrPage: ["Extracting page", "Извлечение страницы", "Бет мәтінін алу"],
+  audioTitle: [
+    "Kazakh audio / personal native-speaker recording",
+    "Казахская озвучка / личная запись носителя",
+    "Қазақша дыбыстау / жеке аудиожазба",
+  ],
+  voiceAvailable: [
+    "A Kazakh voice is reported by this device. Pronunciation has not been reviewed; playback does not certify listening mastery.",
+    "Браузер сообщает о казахском голосе. Качество произношения TIL не проверено; прослушивание не считается автоматически подтверждённым навыком.",
+    "Құрылғыда қазақша дауыс бар. Айтылым сапасы тексерілмеген; тыңдау дағдысы автоматты расталмайды.",
+  ],
+  voiceMissing: [
+    "No Kazakh voice found. No other-language voice is substituted. Reviewed recordings are not yet available.",
+    "Казахский голос на устройстве не найден. Голос другого языка не подставляется. Подготовленных проверенных аудиозаписей пока нет.",
+    "Құрылғыда қазақша дауыс табылмады. Басқа тілдің дауысы қолданылмайды. Тексерілген дайын аудиожазбалар әзірге жоқ.",
+  ],
+  voiceError: [
+    "Kazakh voice is currently unavailable.",
+    "Казахский голос сейчас недоступен.",
+    "Қазақша дауыс қазір қолжетімсіз.",
+  ],
+  speakText: ["Read text", "Озвучить текст", "Мәтінді дыбыстау"],
+  speakWords: ["Read vocabulary", "Озвучить лексику", "Сөздерді дыбыстау"],
+  speakDialogue: ["Read dialogue", "Озвучить диалог", "Диалогті дыбыстау"],
+  stop: ["Stop audio", "Остановить озвучку", "Дыбыстауды тоқтату"],
+  recording: [
+    "Permitted native-speaker recording (on this device only)",
+    "Разрешённая запись носителя (только на этом устройстве)",
+    "Рұқсат етілген аудиожазба (тек осы құрылғыда)",
+  ],
+  audioLimit: [
+    "Choose an audio file up to 20 MB.",
+    "Нужен аудиофайл до 20 МБ.",
+    "Көлемі 20 МБ-тан аспайтын аудиофайл қажет.",
+  ],
+  audioPrivacy: [
+    "Use only with permission of the author and speaker. No server upload. Confirm its relevance and pronunciation with a teacher. Device voices may use the operating system's own service; TIL cannot cache their audio output.",
+    "Нужно разрешение автора и говорящего. Файл не отправляется на сервер. Соответствие уроку и произношение проверяет преподаватель. Системный голос может использовать сервис ОС; TIL не может кешировать его аудиовыход.",
+    "Автор мен сөйлеушінің рұқсаты қажет. Файл серверге жіберілмейді. Сабаққа сәйкестігі мен айтылымын мұғалім тексереді. Жүйелік дауыс ОЖ қызметін қолдануы мүмкін; оның аудио шығысын TIL кэштей алмайды.",
+  ],
+  speed: ["Playback speed", "Скорость воспроизведения", "Ойнату жылдамдығы"],
+  cacheConsent: [
+    "I have permission to keep this recording on this device for this text",
+    "У меня есть разрешение сохранить эту запись на устройстве для данного текста",
+    "Осы мәтіннің аудиосын құрылғыда сақтауға рұқсатым бар",
+  ],
+  cacheSave: [
+    "Save recording locally",
+    "Сохранить запись локально",
+    "Жазбаны құрылғыда сақтау",
+  ],
+  cacheRemove: [
+    "Delete saved recording",
+    "Удалить сохранённую запись",
+    "Сақталған жазбаны жою",
+  ],
+  cacheSaved: [
+    "Recording saved on this device. Not uploaded or methodically approved.",
+    "Запись сохранена на устройстве. Не опубликована и не одобрена методически.",
+    "Жазба құрылғыда сақталды. Жарияланбаған, әдістемелік тұрғыда мақұлданбаған.",
+  ],
+  cacheError: [
+    "Local audio storage is unavailable or full.",
+    "Локальное аудиохранилище недоступно или заполнено.",
+    "Жергілікті аудиоқойма қолжетімсіз немесе толы.",
+  ],
+  ocrTitle: [
+    "TOC photo or PDF — local recognition",
+    "Фото или PDF оглавления — локальное распознавание",
+    "Мазмұнның фотосы не PDF — құрылғыда тану",
+  ],
+  ocrPrivacy: [
+    "Crop to the contents and remove personal data. Processing stays in your browser. Correct and confirm the result separately. Select up to 3 PDF pages per run.",
+    "Обрежьте фото до оглавления и удалите персональные данные. Файл обрабатывается в браузере, не отправляется OCR/AI-сервису и не сохраняется. Результат нужно исправить и отдельно подтвердить. Для PDF не более 3 страниц за запуск.",
+    "Фотода тек мазмұнды қалдырып, жеке деректерді жойыңыз. Файл браузерде өңделеді, OCR/AI қызметіне жіберілмейді және сақталмайды. Нәтижені түзетіп, бөлек растаңыз. Бір ретте PDF-тің 3 бетіне дейін таңдаңыз.",
+  ],
+  ocrFile: [
+    "Permitted photo / PDF",
+    "Разрешённое фото / PDF",
+    "Рұқсат етілген фото / PDF",
+  ],
+  ocrFirst: ["First PDF page", "Первая страница PDF", "PDF-тің алғашқы беті"],
+  ocrPages: ["Number of pages", "Количество страниц", "Бет саны"],
+  ocrRights: [
+    "I have the right to process these pages and have removed unnecessary personal data.",
+    "У меня есть право обработать эти страницы; я удалил(а) ненужные персональные данные.",
+    "Бұл беттерді өңдеуге құқығым бар; қажетсіз жеке деректерді жойдым.",
+  ],
+  ocrLoading: [
+    "Loading local OCR…",
+    "Загрузка локального OCR…",
+    "Жергілікті OCR жүктелуде…",
+  ],
+  ocrReady: [
+    "Text received. Correct it below and confirm the order.",
+    "Текст получен. Исправьте его в поле ниже и подтвердите последовательность.",
+    "Мәтін алынды. Төменде түзетіп, тақырыптар ретін растаңыз.",
+  ],
+  ocrError: [
+    "Could not recognize text.",
+    "Не удалось распознать текст.",
+    "Мәтінді тану мүмкін болмады.",
+  ],
+  ocrBusy: ["Recognizing…", "Распознавание…", "Мәтін танылуда…"],
+  ocrCancel: ["Cancel recognition", "Отменить распознавание", "Тануды тоқтату"],
+  ocrCancelled: [
+    "Recognition cancelled; existing text was not replaced.",
+    "Распознавание отменено; прежний текст не заменён.",
+    "Тану тоқтатылды; бұрынғы мәтін өзгертілмеді.",
+  ],
+  ocrRun: ["Recognize on device", "Распознать на устройстве", "Құрылғыда тану"],
+} as const;
+export function learningText(
+  locale: Locale,
+  key: keyof typeof learningStrings,
+): string {
+  return learningStrings[key][locale === "en" ? 0 : locale === "ru" ? 1 : 2];
+}
 
 ```

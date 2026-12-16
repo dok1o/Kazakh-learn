@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { z } from "zod";
 import { supabase } from "@/modules/auth/client";
 import { useStore } from "@/lib/store";
@@ -73,19 +73,25 @@ export default function Classroom() {
   const [texts, setTexts] = useState<Record<string, string>>({}),
     [history, setHistory] = useState(""),
     [qr, setQr] = useState("");
+  const authEpoch = useRef(0);
   async function refresh() {
     if (!supabase) return;
+    const epoch = authEpoch.current;
     const { data, error } = await supabase.rpc("school_dashboard");
+    if (epoch !== authEpoch.current) return;
     if (error) throw error;
     setData(dashboardSchema.parse(data));
   }
   async function act(fn: () => Promise<void>) {
+    const epoch = authEpoch.current;
     setBusy(true);
     setMessage("");
     try {
       await fn();
+      if (epoch !== authEpoch.current) return;
       await refresh();
     } catch {
+      if (epoch !== authEpoch.current) return;
       setMessage(
         l(
           "Әрекет орындалмады. Кіруді, рұқсатты және деректердің жаңа нұсқасын тексеріңіз.",
@@ -94,27 +100,27 @@ export default function Classroom() {
         ),
       );
     } finally {
-      setBusy(false);
+      if (epoch === authEpoch.current) setBusy(false);
     }
   }
   useEffect(() => {
     if (!supabase) return;
-    let active = true;
-    const init = async () => {
-      const r = await supabase!.auth.getUser();
-      if (active) {
-        setUid(r.data.user?.id ?? "");
-        if (r.data.user) void act(async () => {});
-      }
-    };
-    void init();
     const {
       data: { subscription },
-    } = supabase.auth.onAuthStateChange(() => {
-      void init();
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      authEpoch.current++;
+      setUid(session?.user.id ?? "");
+      setData(null);
+      setTexts({});
+      setHistory("");
+      setQr("");
+      setMessage("");
+      setBusy(false);
+      // Auth callbacks must not await another Supabase auth request.
+      if (session) queueMicrotask(() => void act(async () => {}));
     });
     return () => {
-      active = false;
+      authEpoch.current++;
       subscription.unsubscribe();
     };
   }, []);
@@ -553,9 +559,12 @@ export default function Classroom() {
                 <button
                   className="underline py-3"
                   onClick={() => {
+                    const epoch = authEpoch.current;
                     void import("qrcode")
                       .then((q) => q.toDataURL(c.inviteCode!, { width: 220 }))
-                      .then(setQr);
+                      .then((value) => {
+                        if (authEpoch.current === epoch) setQr(value);
+                      });
                   }}
                 >
                   {l("Кодтың QR бейнесі", "QR кода", "QR of code")}
@@ -833,12 +842,14 @@ export default function Classroom() {
                       className="underline py-3"
                       onClick={() =>
                         void act(async () => {
+                          const epoch = authEpoch.current;
                           const { data, error } = await supabase!.rpc(
                             "read_assignment_history",
                             { p_assignment: a.id, p_student: w.studentId },
                           );
                           if (error) throw error;
-                          setHistory(JSON.stringify(data, null, 2));
+                          if (epoch === authEpoch.current)
+                            setHistory(JSON.stringify(data, null, 2));
                         })
                       }
                     >

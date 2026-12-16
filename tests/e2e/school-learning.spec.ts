@@ -10,8 +10,8 @@ test("student opens an exact book, completes a real lesson and resumes without p
   const card = page
     .locator("article")
     .filter({ hasText: "Ф. Оразбаева" })
-    .filter({ hasText: "11 КЛАСС" });
-  await card.getByRole("button", { name: /Выбрать учебник|Выбран/ }).click();
+    .filter({ hasText: "11 GRADE" });
+  await card.getByRole("button", { name: /Select textbook|Selected/ }).click();
   const region = page.getByRole("region", {
     name: "Школьные уроки TIL",
     exact: true,
@@ -51,7 +51,7 @@ test("student opens an exact book, completes a real lesson and resumes without p
   await expect(region).toContainText("Работа завершена учеником");
   await page.reload();
   await page.locator(".direction").nth(1).getByRole("button").click();
-  await card.getByRole("button", { name: /Выбрать учебник|Выбран/ }).click();
+  await card.getByRole("button", { name: /Select textbook|Selected/ }).click();
   await expect(region).toContainText("Работа завершена учеником");
   expect(
     await page.evaluate(
