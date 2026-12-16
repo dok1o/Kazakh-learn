@@ -1,3 +1,17 @@
+# Continued staging acceptance — 2026-10-20
+
+This section supersedes the deployment/test claims below. Provider timestamps are retained verbatim as metadata; the session date is October20. **LOCAL READY yes / CLOUD TECHNICALLY READY no / PUBLIC RELEASE APPROVED no.** No production/main/Pages publication.
+
+- Local regression rerun: TypeScript/lint,156unit tests across23files, static build and77Chromium E2E passed. Logs `.cache/integration/next-{types,unit,build,browser}.log` are local transient execution records, not remote acceptance.
+- Actual GitHub-hosted cloud run49881955547 completed **failure** at source49982de. Checks API annotations are accessible even though full-log/artifact downloads redirect to hosts blocked by this sandbox. Supabase Auth health200; generate-lesson and delete-account exact-origin OPTIONS200 and unauthenticated401. Protected Vercel Preview302, automation credential absent; both browser viewport cases fail explicitly for missing provider automation secret, not pass/skip.
+- curriculum-lesson is deployed (JWTtrue, latest connector version3), but real HTTP probes return503 for preflight and unauthenticated POST. ACTIVE metadata was insufficient. Complete immutable119413-byte artifact retains all91catalogue records and validators. Changing GitHub raw redirect URL to canonical raw URL did not resolve runtime boot. Requires provider Edge boot logs/full-source deployment debugging; not marked complete, not attributed merely to missing model credentials. Generation stays disabled;0model calls.
+- Managed readback:33/33public tables RLS,0Auth users,0buckets/policies. anon/authenticated cannot claim curriculum jobs; authenticated cannot read internal Live base; intended snapshot RPC remains allowed.13migration history preserved; no bucket needed for local OCR/audio. Authenticated tests have not completed; no synthetic Auth/WS success inferred.
+- Two explicit external runner inputs are documented in OWNER_SETUP: staging-only server key and Vercel Protection Bypass for Automation secret, entered only through GitHub Secret Manager. Secret administration API403; no key retrieved/printed. Real SMTP/Google/physical/native/model/legal reviews remain separate.
+- Independent review ZIP exporter now includes100lessons/1260exercises/106foundations/12culture,91catalogue references, UI/source/objective material, per-material hashes, comment TSV and5legal decisions, all pending. See METHODOLOGY_REVIEW and PRIVACY_PILOT.13external dependencies categorized in AI_INTEGRATION; no duplicate registry and no independent approval assigned.
+- Existing110registry unchanged46local/28cloud/13external/16human/5legal/2unfinished. Deployed frontend still historical523dd22; current branch SHA parity **not achieved**. Do not promote this release candidate until runtime503, credentials, remote regression and deployed SHA parity are resolved.
+
+---
+
 # Cloud integration increment — execution record 2026-10-20
 
 **LOCAL READY: yes; CLOUD TECHNICALLY READY: no; PUBLIC RELEASE APPROVED: no.** Provider resource timestamps report December16; those are retained as provider metadata, not substituted for the session date or used to infer future legal/source verification.
