@@ -79,7 +79,13 @@ function Shell() {
         setScreen("app");
       }
     } catch {}
-    if (new URLSearchParams(window.location.search).has("room")) {
+    if (
+      /^[a-fA-F0-9]{8}$/.test(
+        new URLSearchParams(window.location.search).get("room") ?? "",
+      )
+    ) {
+      setActiveLesson(null);
+      setReview(null);
       setScreen("app");
       setView("live");
     }

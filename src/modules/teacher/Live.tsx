@@ -49,11 +49,18 @@ export default function Live({ draft }: { draft?: LessonDraft }) {
   const [qr, setQr] = useState("");
   const root = useRef<HTMLDivElement>(null);
   useEffect(() => {
+    const query = new URLSearchParams(window.location.search).get("room");
+    if (query && /^[A-Fa-f0-9]{8}$/.test(query)) {
+      // A scanned NEW invitation must never silently restore an unrelated room.
+      setCode(query.toUpperCase());
+      try {
+        sessionStorage.removeItem("til-room-id");
+      } catch {}
+      return;
+    }
     try {
       setRoomId(sessionStorage.getItem("til-room-id") ?? "");
     } catch {}
-    const query = new URLSearchParams(window.location.search).get("room");
-    if (query && /^[A-Fa-f0-9]{8}$/.test(query)) setCode(query.toUpperCase());
   }, []);
   const refresh = useCallback(async () => {
     if (!supabase || !roomId) return;

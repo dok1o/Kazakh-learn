@@ -1,9 +1,11 @@
+import { schoolLessons } from "../education/school-lessons";
 import { describe, expect, it } from "vitest";
 import {
   draftSchema,
   emptyDraft,
   draftToExercises,
   validateDocument,
+  schoolLessonToDraft,
 } from "./model";
 import {
   schoolPlanSchema,
@@ -14,7 +16,7 @@ describe("teacher lesson contracts", () => {
   it("validates a local lesson and never grades exposure as a correct response", () => {
     const draft = emptyDraft();
     expect(draftSchema.safeParse(draft).success).toBe(true);
-    expect(draftToExercises(draft)[0].type).toBe("repeat");
+    expect(draftToExercises(draft)[0].type).toBe("teach");
     draft.blocks[0].accepted = ["Сәлем!"];
     expect(draftToExercises(draft)[0].type).toBe("type");
   });
@@ -44,4 +46,22 @@ describe("teacher lesson contracts", () => {
       4,
     );
   });
+});
+
+it("all100original lessons become independent editable drafts without listening or approval inflation", () => {
+  for (const lesson of schoolLessons) {
+    const before = JSON.stringify(lesson),
+      a = schoolLessonToDraft(lesson),
+      b = schoolLessonToDraft(lesson);
+    expect(draftSchema.safeParse(a).success).toBe(true);
+    expect(a.id).not.toBe(b.id);
+    expect(a.status).toBe("draft");
+    expect(a.blocks.some((x) => x.kind === "listening")).toBe(false);
+    expect(a.blocks.find((x) => x.title === "Оқылым")?.text).toBe(lesson.text);
+    expect(
+      a.blocks.some((x) => x.kind === "writing" && !x.accepted.length),
+    ).toBe(true);
+    expect(a.blocks.some((x) => x.kind === "speaking")).toBe(true);
+    expect(JSON.stringify(lesson)).toBe(before);
+  }
 });

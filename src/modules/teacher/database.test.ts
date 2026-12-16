@@ -49,6 +49,12 @@ beforeAll(async () => {
     readFileSync("supabase/migrations/202610200003_assignments.sql", "utf8"),
   );
   await db.exec(
+    readFileSync(
+      "supabase/migrations/202610200005_live_draft_bounds.sql",
+      "utf8",
+    ),
+  );
+  await db.exec(
     "grant select,insert,update,delete on all tables in schema public to authenticated;grant usage on all sequences in schema public to authenticated;",
   );
   await db.query("insert into auth.users values ($1),($2),($3)", [
@@ -412,4 +418,32 @@ describe("class assignment lifecycle", () => {
     await asUser(outsider);
     expect(await rpc("join_school_class", [code])).toBeNull();
   });
+});
+
+it("Live rejects malformed/oversized draft payloads and nullable revision bypass", async () => {
+  await asUser(teacher);
+  const good = { ...emptyDraft(), status: "reviewed" };
+  for (const invalid of [
+    { ...good, grade: 12 },
+    { ...good, revision: 1.5 },
+    { ...good, title: " " },
+    { ...good, blocks: [{ ...good.blocks[0], kind: "code" }] },
+    { ...good, blocks: [{ ...good.blocks[0], text: "x".repeat(10001) }] },
+    { ...good, blocks: [{ ...good.blocks[0], accepted: [{ answer: "bad" }] }] },
+    { ...good, blocks: [good.blocks[0], good.blocks[0]] },
+    { ...good, blocks: [{ ...good.blocks[0], minutes: 0 }] },
+  ])
+    await expect(rpc("create_live_room", [invalid])).rejects.toThrow(
+      "Invalid lesson",
+    );
+  const room = await rpc("create_live_room", [good]);
+  await expect(
+    rpc("control_live_room", [room, "Active", 0, null]),
+  ).rejects.toThrow("refresh first");
+  await expect(rpc("control_live_room", [room, null, 0, 0])).rejects.toThrow(
+    "Invalid transition",
+  );
+  await expect(
+    rpc("control_live_room", [room, "Active", null, 0]),
+  ).rejects.toThrow("Invalid transition");
 });

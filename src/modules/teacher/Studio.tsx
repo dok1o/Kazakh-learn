@@ -6,10 +6,12 @@ import {
   emptyDraft,
   draftToExercises,
   validateDocument,
+  schoolLessonToDraft,
   type LessonDraft,
 } from "./model";
 import { supabase } from "@/modules/auth/client";
 import Live from "./Live";
+import { schoolLessons } from "../education/school-lessons";
 import ReviewPanel from "./ReviewPanel";
 import LessonPlayer from "@/components/LessonPlayer";
 import { useStore } from "@/lib/store";
@@ -18,6 +20,7 @@ export default function Studio() {
   const { state } = useStore();
   const [draft, setDraft] = useState<LessonDraft | null>(null);
   const [library, setLibrary] = useState<LessonDraft[]>([]);
+  const [versions, setVersions] = useState<LessonDraft[]>([]);
   const [source, setSource] = useState("");
   const [message, setMessage] = useState("");
   const [preview, setPreview] = useState(false);
@@ -29,6 +32,26 @@ export default function Studio() {
         setLibrary(data.filter((d) => draftSchema.safeParse(d).success));
     } catch {}
   }, []);
+  useEffect(() => {
+    const snapshots: LessonDraft[] = [];
+    if (draft) {
+      try {
+        const prefix = `til-draft-version:${draft.id}:`;
+        for (let i = 0; i < localStorage.length; i++) {
+          const key = localStorage.key(i);
+          if (!key?.startsWith(prefix)) continue;
+          const parsed = draftSchema.safeParse(
+            JSON.parse(localStorage.getItem(key) ?? "null"),
+          );
+          if (parsed.success && parsed.data.id === draft.id)
+            snapshots.push(parsed.data);
+        }
+      } catch {
+        /* Retain editable draft if browser storage is unavailable. */
+      }
+    }
+    setVersions(snapshots.sort((a, b) => b.revision - a.revision));
+  }, [draft?.id, draft?.revision]);
   const save = () => {
     const parsed = draftSchema.safeParse(draft);
     if (!parsed.success) {
@@ -108,6 +131,47 @@ export default function Studio() {
           />
         </label>
       </div>
+      <details className="mt-6 border-y border-line py-4">
+        <summary>
+          {state.locale === "kk"
+            ? "100 авторлық сабақтан өңделетін нұсқа жасау"
+            : state.locale === "ru"
+              ? "Создать редактируемую копию одного из 100 авторских уроков"
+              : "Create an editable copy of one of 100 original lessons"}
+        </summary>
+        <p className="content-note mt-3">
+          {state.locale === "kk"
+            ? "Дербес жаңа жоба құрылады. Алғашқы сабақ пен оқушы жұмысы өзгермейді; мақұлдау не жариялау берілмейді."
+            : state.locale === "ru"
+              ? "Создаётся новый независимый черновик. Исходный урок и работы учеников не меняются; одобрение или публикация не присваиваются."
+              : "Creates a new independent draft. Source lessons and student work remain unchanged; no approval or publication is granted."}
+        </p>
+        <label className="field mt-3">
+          {state.locale === "kk"
+            ? "Бастапқы сабақ"
+            : state.locale === "ru"
+              ? "Исходный урок"
+              : "Source lesson"}
+          <select
+            aria-label="Source lesson"
+            value=""
+            onChange={(e) => {
+              const lesson = schoolLessons.find((l) => l.id === e.target.value);
+              if (lesson) {
+                setDraft(schoolLessonToDraft(lesson));
+                setMessage("");
+              }
+            }}
+          >
+            <option value="">—</option>
+            {schoolLessons.map((l) => (
+              <option key={l.id} value={l.id}>
+                {l.grade} · {l.title}
+              </option>
+            ))}
+          </select>
+        </label>
+      </details>
       {library.length > 0 && (
         <section className="mt-7 border-y border-line py-4">
           <h2 className="font-semibold">
@@ -380,6 +444,52 @@ export default function Studio() {
               {editorialText(state.locale, "studio.64")}
             </button>
           </div>
+          {versions.length > 0 && (
+            <details
+              className="mt-5 border-t border-line py-4"
+              aria-label="Local lesson version history"
+            >
+              <summary>
+                {state.locale === "kk"
+                  ? "Сақталған нұсқалар тарихы"
+                  : state.locale === "ru"
+                    ? "История сохранённых версий"
+                    : "Saved version history"}
+              </summary>
+              <p className="content-note mt-3">
+                {state.locale === "kk"
+                  ? "Қалпына келтіру жаңа редакция жасайды және жергілікті тексеру белгісін алып тастайды. Бұл бұлттық аудит журналы емес."
+                  : state.locale === "ru"
+                    ? "Восстановление создаёт новую редакцию и снимает отметку локальной проверки. Это не облачный журнал аудита."
+                    : "Restoring creates a new revision and removes local attestation. This is not a cloud audit log."}
+              </p>
+              {versions.map((v) => (
+                <button
+                  key={v.revision}
+                  className="lesson-row"
+                  onClick={() => {
+                    setDraft({
+                      ...structuredClone(v),
+                      revision:
+                        Math.max(
+                          draft.revision,
+                          ...versions.map((x) => x.revision),
+                        ) + 1,
+                      status: "draft",
+                    });
+                    setMessage("");
+                  }}
+                >
+                  {state.locale === "kk"
+                    ? "Қалпына келтіру"
+                    : state.locale === "ru"
+                      ? "Восстановить"
+                      : "Restore"}{" "}
+                  · {v.revision} · {v.title}
+                </button>
+              ))}
+            </details>
+          )}
           <ReviewPanel key={draft.id} draft={draft} />
           <Live draft={draft} />
           <section className="mt-4 border-t border-line pt-6">
