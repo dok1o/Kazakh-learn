@@ -1,0 +1,42 @@
+{
+  "candidates": [
+    {
+      "catalogueId": "216-68b07a7bd32a31f6",
+      "title": "Қазақ әдебиеті",
+      "grade": 11,
+      "medium": "kk",
+      "track": "stem",
+      "year": 2020,
+      "publisher": "Арман-ПВ",
+      "authors": [
+        "Р. Зайкенова",
+        "Р. Сакенова",
+        "Л. Нұрланова"
+      ],
+      "pages": 112,
+      "isbn": "978-601-318-298-8",
+      "source": "https://www.armanpv.com/_files/ugd/f18fa9_4387a93d061847bfbd2372c7679cef45.pdf",
+      "status": "bibliography-observed-not-promoted",
+      "blocker": "Catalogue both-track record must be split after source reconciliation; no automatic merge. Parsed biography contains extraneous/corrupted text, quarantined."
+    },
+    {
+      "catalogueId": "216-68b07a7bd32a31f6",
+      "title": "Қазақ әдебиеті",
+      "grade": 11,
+      "medium": "kk",
+      "track": "humanities",
+      "year": 2020,
+      "publisher": "Арман-ПВ",
+      "authors": [
+        "Р. Зайкенова",
+        "Р. Сакенова",
+        "Л. Нұрланова"
+      ],
+      "pages": 144,
+      "isbn": "978-601-318-288-9",
+      "source": "https://www.armanpv.com/_files/ugd/f18fa9_cbd7676d07274988b296f5a028f027bc.pdf",
+      "status": "bibliography-observed-not-promoted",
+      "blocker": "Catalogue both-track record must be split after source reconciliation; no automatic merge. Parsed biography contains extraneous/corrupted text, quarantined."
+    }
+  ]
+}

@@ -1,0 +1,2480 @@
+{
+  "schemaVersion": 1,
+  "scope": "All catalogue records checked locally; queue entry is NOT a source search or proof of admission.",
+  "records": [
+    {
+      "textbookId": "216-00bbef7e6b08b7b2",
+      "priorityGrade": 11,
+      "identity": {
+        "title": "Қазақ тілі",
+        "authors": [
+          "Т. Ермекова",
+          "Г. Найманбаева",
+          "Б. Найманбаева"
+        ],
+        "publisher": "Арман-ПВ",
+        "year": 2020,
+        "medium": "kk",
+        "track": "humanities",
+        "parts": []
+      },
+      "localMetadataCheck": {
+        "requiredFieldsPresent": true,
+        "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
+        "currentAdmissionReverified": false
+      },
+      "individualSourceObservations": 1,
+      "stage": "source-observed-structure-pending",
+      "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
+      "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
+    },
+    {
+      "textbookId": "216-0f4ecc1c30f9279f",
+      "priorityGrade": 11,
+      "identity": {
+        "title": "Қазақ әдебиеті",
+        "authors": [
+          "А. Ақтанова",
+          "А. Жүндібаева",
+          "Ж. Нұрлыбаева"
+        ],
+        "publisher": "Атамұра",
+        "year": 2020,
+        "medium": "kk",
+        "track": "humanities",
+        "parts": [
+          1,
+          2
+        ]
+      },
+      "localMetadataCheck": {
+        "requiredFieldsPresent": true,
+        "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
+        "currentAdmissionReverified": false
+      },
+      "individualSourceObservations": 1,
+      "stage": "source-observed-structure-pending",
+      "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
+      "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
+    },
+    {
+      "textbookId": "216-1507ecf226fa5c4b",
+      "priorityGrade": 11,
+      "identity": {
+        "title": "Қазақ тілі",
+        "authors": [
+          "Ж. Балтабаева",
+          "Е. Арын",
+          "Г. Әбдіраман"
+        ],
+        "publisher": "Атамұра",
+        "year": 2020,
+        "medium": "kk",
+        "track": "humanities",
+        "parts": []
+      },
+      "localMetadataCheck": {
+        "requiredFieldsPresent": true,
+        "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
+        "currentAdmissionReverified": false
+      },
+      "individualSourceObservations": 1,
+      "stage": "source-observed-structure-pending",
+      "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
+      "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
+    },
+    {
+      "textbookId": "216-28c5505d867d3060",
+      "priorityGrade": 11,
+      "identity": {
+        "title": "Қазақ әдебиеті",
+        "authors": [
+          "А. Ақтанова",
+          "А. Жүндібаева",
+          "Ж. Нұрлыбаева"
+        ],
+        "publisher": "Атамұра",
+        "year": 2020,
+        "medium": "kk",
+        "track": "stem",
+        "parts": []
+      },
+      "localMetadataCheck": {
+        "requiredFieldsPresent": true,
+        "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
+        "currentAdmissionReverified": false
+      },
+      "individualSourceObservations": 1,
+      "stage": "source-observed-structure-pending",
+      "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
+      "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
+    },
+    {
+      "textbookId": "216-520ef8019a74a0d4",
+      "priorityGrade": 11,
+      "identity": {
+        "title": "Қазақ тілі",
+        "authors": [
+          "Б. Қапалбек",
+          "М. Жолшаева",
+          "Ш. Ерхожина",
+          "Л. Ишанова"
+        ],
+        "publisher": "Мектеп",
+        "year": 2020,
+        "medium": "kk",
+        "track": "stem",
+        "parts": []
+      },
+      "localMetadataCheck": {
+        "requiredFieldsPresent": true,
+        "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
+        "currentAdmissionReverified": false
+      },
+      "individualSourceObservations": 1,
+      "stage": "source-observed-structure-pending",
+      "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
+      "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
+    },
+    {
+      "textbookId": "216-68b07a7bd32a31f6",
+      "priorityGrade": 11,
+      "identity": {
+        "title": "Қазақ әдебиеті",
+        "authors": [
+          "Р. Зайкенова",
+          "Р. Сакенова",
+          "Л. Нұрланова"
+        ],
+        "publisher": "Арман-ПВ",
+        "year": 2020,
+        "medium": "kk",
+        "track": "both",
+        "parts": []
+      },
+      "localMetadataCheck": {
+        "requiredFieldsPresent": true,
+        "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
+        "currentAdmissionReverified": false
+      },
+      "individualSourceObservations": 1,
+      "stage": "source-observed-structure-pending",
+      "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
+      "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
+    },
+    {
+      "textbookId": "216-9378c0c47763de6f",
+      "priorityGrade": 11,
+      "identity": {
+        "title": "Қазақ әдебиеті",
+        "authors": [
+          "Р. Әлмұханова",
+          "Е. Раушанов",
+          "Е. Омарханов"
+        ],
+        "publisher": "Жазушы",
+        "year": 2020,
+        "medium": "kk",
+        "track": "both",
+        "parts": []
+      },
+      "localMetadataCheck": {
+        "requiredFieldsPresent": true,
+        "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
+        "currentAdmissionReverified": false
+      },
+      "individualSourceObservations": 1,
+      "stage": "source-observed-structure-pending",
+      "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
+      "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
+    },
+    {
+      "textbookId": "216-9e3d66c7025abd30",
+      "priorityGrade": 11,
+      "identity": {
+        "title": "Қазақ тілі",
+        "authors": [
+          "Т. Ермекова",
+          "К. Бертілеуова",
+          "Р. Мұнасаева"
+        ],
+        "publisher": "Арман-ПВ",
+        "year": 2020,
+        "medium": "kk",
+        "track": "stem",
+        "parts": []
+      },
+      "localMetadataCheck": {
+        "requiredFieldsPresent": true,
+        "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
+        "currentAdmissionReverified": false
+      },
+      "individualSourceObservations": 1,
+      "stage": "partial-materials",
+      "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
+      "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
+    },
+    {
+      "textbookId": "216-c973ca513d497db4",
+      "priorityGrade": 11,
+      "identity": {
+        "title": "Қазақ тілі",
+        "authors": [
+          "Ж. Дәулетбекова",
+          "Қ. Рай",
+          "П. Юсуп",
+          "А. Сарыбаева"
+        ],
+        "publisher": "Атамұра",
+        "year": 2020,
+        "medium": "kk",
+        "track": "stem",
+        "parts": []
+      },
+      "localMetadataCheck": {
+        "requiredFieldsPresent": true,
+        "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
+        "currentAdmissionReverified": false
+      },
+      "individualSourceObservations": 1,
+      "stage": "source-observed-structure-pending",
+      "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
+      "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
+    },
+    {
+      "textbookId": "216-df5b28782cb7ca4f",
+      "priorityGrade": 11,
+      "identity": {
+        "title": "Қазақ тілі",
+        "authors": [
+          "Б. Қапалбек",
+          "Ш. Ерхожина",
+          "М. Жолшаева"
+        ],
+        "publisher": "Мектеп",
+        "year": 2020,
+        "medium": "kk",
+        "track": "humanities",
+        "parts": []
+      },
+      "localMetadataCheck": {
+        "requiredFieldsPresent": true,
+        "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
+        "currentAdmissionReverified": false
+      },
+      "individualSourceObservations": 1,
+      "stage": "source-observed-structure-pending",
+      "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
+      "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
+    },
+    {
+      "textbookId": "216-f3dce8613fcb0a4b",
+      "priorityGrade": 11,
+      "identity": {
+        "title": "Қазақ әдебиеті",
+        "authors": [
+          "Г. Орда",
+          "С. Дәрібаев",
+          "А. Сатылова"
+        ],
+        "publisher": "Мектеп",
+        "year": 2020,
+        "medium": "kk",
+        "track": "both",
+        "parts": []
+      },
+      "localMetadataCheck": {
+        "requiredFieldsPresent": true,
+        "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
+        "currentAdmissionReverified": false
+      },
+      "individualSourceObservations": 1,
+      "stage": "source-observed-structure-pending",
+      "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
+      "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
+    },
+    {
+      "textbookId": "216-ru-11-2020-7",
+      "priorityGrade": 11,
+      "identity": {
+        "title": "Қазақ тілі мен әдебиеті",
+        "authors": [
+          "Г. Косымова",
+          "М. Бисенбаева",
+          "К. Берденова"
+        ],
+        "publisher": "Мектеп",
+        "year": 2020,
+        "medium": "ru",
+        "track": "both",
+        "parts": []
+      },
+      "localMetadataCheck": {
+        "requiredFieldsPresent": true,
+        "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
+        "currentAdmissionReverified": false
+      },
+      "individualSourceObservations": 0,
+      "stage": "queued-source-search-not-yet-executed",
+      "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
+      "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
+    },
+    {
+      "textbookId": "216-ru-11-2020-8",
+      "priorityGrade": 11,
+      "identity": {
+        "title": "Қазақ тілі мен әдебиеті",
+        "authors": [
+          "З. Ерназарова",
+          "А. Бекетова",
+          "С. Кужакова"
+        ],
+        "publisher": "Атамұра",
+        "year": 2020,
+        "medium": "ru",
+        "track": "both",
+        "parts": [
+          1,
+          2
+        ]
+      },
+      "localMetadataCheck": {
+        "requiredFieldsPresent": true,
+        "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
+        "currentAdmissionReverified": false
+      },
+      "individualSourceObservations": 0,
+      "stage": "queued-source-search-not-yet-executed",
+      "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
+      "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
+    },
+    {
+      "textbookId": "216-ru-11-2020-9",
+      "priorityGrade": 11,
+      "identity": {
+        "title": "Қазақ тілі мен әдебиеті: Тіл-Байрақ",
+        "authors": [
+          "Ф. Оразбаева",
+          "Ж. Дәулетбекова",
+          "Р. Рахметова",
+          "А. Рауандина",
+          "Б. Мүкеева"
+        ],
+        "publisher": "Көкжиек-Горизонт",
+        "year": 2020,
+        "medium": "ru",
+        "track": "both",
+        "parts": [
+          1,
+          2
+        ]
+      },
+      "localMetadataCheck": {
+        "requiredFieldsPresent": true,
+        "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
+        "currentAdmissionReverified": false
+      },
+      "individualSourceObservations": 1,
+      "stage": "partial-materials",
+      "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
+      "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
+    },
+    {
+      "textbookId": "216-2173d4aca182694a",
+      "priorityGrade": 10,
+      "identity": {
+        "title": "Қазақ әдебиеті",
+        "authors": [
+          "С. Қасқабасов",
+          "Р. Әлмұханова",
+          "Е. Раушанов",
+          "Қ. Қайырбай"
+        ],
+        "publisher": "Жазушы",
+        "year": 2019,
+        "medium": "kk",
+        "track": "both",
+        "parts": []
+      },
+      "localMetadataCheck": {
+        "requiredFieldsPresent": true,
+        "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
+        "currentAdmissionReverified": false
+      },
+      "individualSourceObservations": 0,
+      "stage": "queued-source-search-not-yet-executed",
+      "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
+      "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
+    },
+    {
+      "textbookId": "216-3fc36d353d408e54",
+      "priorityGrade": 10,
+      "identity": {
+        "title": "Қазақ тілі",
+        "authors": [
+          "Т. Ермекова",
+          "Г. Тоқтыбаева",
+          "Н. Дүсіпова"
+        ],
+        "publisher": "Арман-ПВ",
+        "year": 2019,
+        "medium": "kk",
+        "track": "stem",
+        "parts": []
+      },
+      "localMetadataCheck": {
+        "requiredFieldsPresent": true,
+        "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
+        "currentAdmissionReverified": false
+      },
+      "individualSourceObservations": 0,
+      "stage": "queued-source-search-not-yet-executed",
+      "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
+      "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
+    },
+    {
+      "textbookId": "216-527b51b4e31bd880",
+      "priorityGrade": 10,
+      "identity": {
+        "title": "Қазақ тілі",
+        "authors": [
+          "Б. Қапалбек",
+          "Г. Закиряева",
+          "С. Жантасова"
+        ],
+        "publisher": "Мектеп",
+        "year": 2019,
+        "medium": "kk",
+        "track": "humanities",
+        "parts": []
+      },
+      "localMetadataCheck": {
+        "requiredFieldsPresent": true,
+        "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
+        "currentAdmissionReverified": false
+      },
+      "individualSourceObservations": 0,
+      "stage": "queued-source-search-not-yet-executed",
+      "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
+      "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
+    },
+    {
+      "textbookId": "216-6b80a03080bf6807",
+      "priorityGrade": 10,
+      "identity": {
+        "title": "Қазақ тілі",
+        "authors": [
+          "Ж. Дәулетбекова",
+          "Қ. Рай",
+          "Л. Жұмекенова"
+        ],
+        "publisher": "Атамұра",
+        "year": 2019,
+        "medium": "kk",
+        "track": "stem",
+        "parts": []
+      },
+      "localMetadataCheck": {
+        "requiredFieldsPresent": true,
+        "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
+        "currentAdmissionReverified": false
+      },
+      "individualSourceObservations": 0,
+      "stage": "queued-source-search-not-yet-executed",
+      "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
+      "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
+    },
+    {
+      "textbookId": "216-8af4285f335ae86c",
+      "priorityGrade": 10,
+      "identity": {
+        "title": "Қазақ әдебиеті",
+        "authors": [
+          "А. Ақтанова",
+          "А. Жүндібаева",
+          "Л. Жұмекенова"
+        ],
+        "publisher": "Атамұра",
+        "year": 2019,
+        "medium": "kk",
+        "track": "both",
+        "parts": []
+      },
+      "localMetadataCheck": {
+        "requiredFieldsPresent": true,
+        "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
+        "currentAdmissionReverified": false
+      },
+      "individualSourceObservations": 0,
+      "stage": "queued-source-search-not-yet-executed",
+      "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
+      "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
+    },
+    {
+      "textbookId": "216-96c5ffb8a6e422c2",
+      "priorityGrade": 10,
+      "identity": {
+        "title": "Қазақ әдебиеті",
+        "authors": [
+          "Г. Орда",
+          "С. Дәрібаев",
+          "А. Сатылова"
+        ],
+        "publisher": "Мектеп",
+        "year": 2019,
+        "medium": "kk",
+        "track": "both",
+        "parts": []
+      },
+      "localMetadataCheck": {
+        "requiredFieldsPresent": true,
+        "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
+        "currentAdmissionReverified": false
+      },
+      "individualSourceObservations": 0,
+      "stage": "queued-source-search-not-yet-executed",
+      "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
+      "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
+    },
+    {
+      "textbookId": "216-a2614c6b903cb41e",
+      "priorityGrade": 10,
+      "identity": {
+        "title": "Қазақ әдебиеті",
+        "authors": [
+          "Р. Зайкенова",
+          "Л. Нұрланова"
+        ],
+        "publisher": "Арман-ПВ",
+        "year": 2019,
+        "medium": "kk",
+        "track": "both",
+        "parts": []
+      },
+      "localMetadataCheck": {
+        "requiredFieldsPresent": true,
+        "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
+        "currentAdmissionReverified": false
+      },
+      "individualSourceObservations": 0,
+      "stage": "queued-source-search-not-yet-executed",
+      "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
+      "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
+    },
+    {
+      "textbookId": "216-b4f09a1560060df1",
+      "priorityGrade": 10,
+      "identity": {
+        "title": "Қазақ тілі мен әдебиеті",
+        "authors": [
+          "Ф. Оразбаева",
+          "Ж. Дәулетбекова",
+          "Р. Рахметова",
+          "А. Рауандина",
+          "Б. Мүкеева"
+        ],
+        "publisher": "Көкжиек-Горизонт",
+        "year": 2019,
+        "medium": "ru",
+        "track": "both",
+        "parts": [
+          1,
+          2
+        ]
+      },
+      "localMetadataCheck": {
+        "requiredFieldsPresent": true,
+        "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
+        "currentAdmissionReverified": false
+      },
+      "individualSourceObservations": 1,
+      "stage": "partial-materials",
+      "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
+      "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
+    },
+    {
+      "textbookId": "216-cb3b92c95068b284",
+      "priorityGrade": 10,
+      "identity": {
+        "title": "Қазақ тілі",
+        "authors": [
+          "Т. Ермекова",
+          "Д. Рысқұлбек",
+          "Р. Мұнасаева"
+        ],
+        "publisher": "Арман-ПВ",
+        "year": 2019,
+        "medium": "kk",
+        "track": "humanities",
+        "parts": []
+      },
+      "localMetadataCheck": {
+        "requiredFieldsPresent": true,
+        "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
+        "currentAdmissionReverified": false
+      },
+      "individualSourceObservations": 0,
+      "stage": "queued-source-search-not-yet-executed",
+      "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
+      "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
+    },
+    {
+      "textbookId": "216-dfdb75e873ad56db",
+      "priorityGrade": 10,
+      "identity": {
+        "title": "Қазақ тілі",
+        "authors": [
+          "Ж. Балтабаева",
+          "Е. Арын",
+          "Г. Әбдіраман"
+        ],
+        "publisher": "Атамұра",
+        "year": 2019,
+        "medium": "kk",
+        "track": "humanities",
+        "parts": []
+      },
+      "localMetadataCheck": {
+        "requiredFieldsPresent": true,
+        "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
+        "currentAdmissionReverified": false
+      },
+      "individualSourceObservations": 0,
+      "stage": "queued-source-search-not-yet-executed",
+      "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
+      "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
+    },
+    {
+      "textbookId": "216-ru-10-2019-6",
+      "priorityGrade": 10,
+      "identity": {
+        "title": "Қазақ тілі мен әдебиеті",
+        "authors": [
+          "Г. Косымова",
+          "Ш. Ергожина",
+          "Г. Каримова"
+        ],
+        "publisher": "Мектеп",
+        "year": 2019,
+        "medium": "ru",
+        "track": "both",
+        "parts": []
+      },
+      "localMetadataCheck": {
+        "requiredFieldsPresent": true,
+        "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
+        "currentAdmissionReverified": false
+      },
+      "individualSourceObservations": 0,
+      "stage": "queued-source-search-not-yet-executed",
+      "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
+      "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
+    },
+    {
+      "textbookId": "216-131edf92dae8e2bb",
+      "priorityGrade": 9,
+      "identity": {
+        "title": "Қазақ әдебиеті",
+        "authors": [
+          "А. Ақтанова",
+          "А. Жүндібаева",
+          "Л. Жұмекенова"
+        ],
+        "publisher": "Атамұра",
+        "year": 2019,
+        "medium": "kk",
+        "track": "general",
+        "parts": []
+      },
+      "localMetadataCheck": {
+        "requiredFieldsPresent": true,
+        "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
+        "currentAdmissionReverified": false
+      },
+      "individualSourceObservations": 0,
+      "stage": "queued-source-search-not-yet-executed",
+      "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
+      "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
+    },
+    {
+      "textbookId": "216-138aaa2a59b6aaec",
+      "priorityGrade": 9,
+      "identity": {
+        "title": "Қазақ тілі",
+        "authors": [
+          "М. Мамаева",
+          "Ж. Мукашова"
+        ],
+        "publisher": "Мектеп",
+        "year": 2019,
+        "medium": "kk",
+        "track": "general",
+        "parts": []
+      },
+      "localMetadataCheck": {
+        "requiredFieldsPresent": true,
+        "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
+        "currentAdmissionReverified": false
+      },
+      "individualSourceObservations": 0,
+      "stage": "queued-source-search-not-yet-executed",
+      "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
+      "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
+    },
+    {
+      "textbookId": "216-13aa5fc2c04e9a33",
+      "priorityGrade": 9,
+      "identity": {
+        "title": "Қазақ тілі",
+        "authors": [
+          "Ж. Дәулетбекова",
+          "А. Рауандина",
+          "М. Дусимбаева",
+          "М. Рустемова"
+        ],
+        "publisher": "Атамұра",
+        "year": 2026,
+        "medium": "kk",
+        "track": "general",
+        "parts": []
+      },
+      "localMetadataCheck": {
+        "requiredFieldsPresent": true,
+        "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
+        "currentAdmissionReverified": false
+      },
+      "individualSourceObservations": 0,
+      "stage": "queued-source-search-not-yet-executed",
+      "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
+      "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
+    },
+    {
+      "textbookId": "216-16f7395fbc009434",
+      "priorityGrade": 9,
+      "identity": {
+        "title": "Қазақ әдебиеті",
+        "authors": [
+          "С. Тұрсынғалиева",
+          "Р. Зайкенова",
+          "Г. Рыскелдиева"
+        ],
+        "publisher": "Арман-ПВ",
+        "year": 2026,
+        "medium": "kk",
+        "track": "general",
+        "parts": []
+      },
+      "localMetadataCheck": {
+        "requiredFieldsPresent": true,
+        "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
+        "currentAdmissionReverified": false
+      },
+      "individualSourceObservations": 0,
+      "stage": "queued-source-search-not-yet-executed",
+      "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
+      "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
+    },
+    {
+      "textbookId": "216-1dcd3b04eec4110b",
+      "priorityGrade": 9,
+      "identity": {
+        "title": "Қазақ тілі",
+        "authors": [
+          "Ж. Дәулетбекова",
+          "А. Рауандина",
+          "М. Дусимбаева"
+        ],
+        "publisher": "Атамұра",
+        "year": 2019,
+        "medium": "kk",
+        "track": "general",
+        "parts": []
+      },
+      "localMetadataCheck": {
+        "requiredFieldsPresent": true,
+        "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
+        "currentAdmissionReverified": false
+      },
+      "individualSourceObservations": 0,
+      "stage": "queued-source-search-not-yet-executed",
+      "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
+      "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
+    },
+    {
+      "textbookId": "216-2627776259e0b29c",
+      "priorityGrade": 9,
+      "identity": {
+        "title": "Қазақ әдебиеті",
+        "authors": [
+          "С. Тұрсынғалиева",
+          "Г. Рыскелдиева"
+        ],
+        "publisher": "Арман-ПВ",
+        "year": 2019,
+        "medium": "kk",
+        "track": "general",
+        "parts": []
+      },
+      "localMetadataCheck": {
+        "requiredFieldsPresent": true,
+        "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
+        "currentAdmissionReverified": false
+      },
+      "individualSourceObservations": 0,
+      "stage": "queued-source-search-not-yet-executed",
+      "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
+      "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
+    },
+    {
+      "textbookId": "216-3738882e35adc052",
+      "priorityGrade": 9,
+      "identity": {
+        "title": "Қазақ әдебиеті",
+        "authors": [
+          "А. Ақтанова",
+          "А. Жүндібаева",
+          "Л. Жұмекенова",
+          "Ж. Нұрлыбаева"
+        ],
+        "publisher": "Атамұра",
+        "year": 2026,
+        "medium": "kk",
+        "track": "general",
+        "parts": []
+      },
+      "localMetadataCheck": {
+        "requiredFieldsPresent": true,
+        "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
+        "currentAdmissionReverified": false
+      },
+      "individualSourceObservations": 0,
+      "stage": "queued-source-search-not-yet-executed",
+      "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
+      "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
+    },
+    {
+      "textbookId": "216-44404f453deb14e7",
+      "priorityGrade": 9,
+      "identity": {
+        "title": "Қазақ тілі мен әдебиеті",
+        "authors": [
+          "Ф. Оразбаева",
+          "Ж. Дәулетбекова",
+          "Р. Рахметова",
+          "А. Рауандина",
+          "Қ. Жайлаубаева"
+        ],
+        "publisher": "Көкжиек-Горизонт",
+        "year": 2019,
+        "medium": "ru",
+        "track": "general",
+        "parts": [
+          1,
+          2
+        ]
+      },
+      "localMetadataCheck": {
+        "requiredFieldsPresent": true,
+        "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
+        "currentAdmissionReverified": false
+      },
+      "individualSourceObservations": 0,
+      "stage": "queued-source-search-not-yet-executed",
+      "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
+      "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
+    },
+    {
+      "textbookId": "216-4535626d75686f04",
+      "priorityGrade": 9,
+      "identity": {
+        "title": "Қазақ тілі",
+        "authors": [
+          "А. Зейнулина",
+          "Ж. Сыздықова",
+          "Ж. Жамбусинова",
+          "Ә. Шоқаева"
+        ],
+        "publisher": "Алматыкітап баспасы",
+        "year": 2026,
+        "medium": "kk",
+        "track": "general",
+        "parts": []
+      },
+      "localMetadataCheck": {
+        "requiredFieldsPresent": true,
+        "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
+        "currentAdmissionReverified": false
+      },
+      "individualSourceObservations": 0,
+      "stage": "queued-source-search-not-yet-executed",
+      "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
+      "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
+    },
+    {
+      "textbookId": "216-456942fd19dc12ee",
+      "priorityGrade": 9,
+      "identity": {
+        "title": "Қазақ тілі",
+        "authors": [
+          "Т. Ермекова",
+          "К. Бертілеуова",
+          "Р. Абишева"
+        ],
+        "publisher": "Арман-ПВ",
+        "year": 2019,
+        "medium": "kk",
+        "track": "general",
+        "parts": []
+      },
+      "localMetadataCheck": {
+        "requiredFieldsPresent": true,
+        "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
+        "currentAdmissionReverified": false
+      },
+      "individualSourceObservations": 0,
+      "stage": "queued-source-search-not-yet-executed",
+      "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
+      "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
+    },
+    {
+      "textbookId": "216-54898966650891c4",
+      "priorityGrade": 9,
+      "identity": {
+        "title": "Қазақ әдебиеті",
+        "authors": [
+          "С. Қасқабасов",
+          "Р. Әлмұханова",
+          "Е. Раушанов",
+          "Қ. Қайырбай"
+        ],
+        "publisher": "Жазушы",
+        "year": 2019,
+        "medium": "kk",
+        "track": "general",
+        "parts": []
+      },
+      "localMetadataCheck": {
+        "requiredFieldsPresent": true,
+        "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
+        "currentAdmissionReverified": false
+      },
+      "individualSourceObservations": 0,
+      "stage": "queued-source-search-not-yet-executed",
+      "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
+      "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
+    },
+    {
+      "textbookId": "216-7a0fddf8a637f104",
+      "priorityGrade": 9,
+      "identity": {
+        "title": "Қазақ әдебиеті",
+        "authors": [
+          "Б. Керімбекова",
+          "Ж. Мұқанова"
+        ],
+        "publisher": "Мектеп",
+        "year": 2019,
+        "medium": "kk",
+        "track": "general",
+        "parts": []
+      },
+      "localMetadataCheck": {
+        "requiredFieldsPresent": true,
+        "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
+        "currentAdmissionReverified": false
+      },
+      "individualSourceObservations": 0,
+      "stage": "queued-source-search-not-yet-executed",
+      "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
+      "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
+    },
+    {
+      "textbookId": "216-7f0dd7a3ae20ad76",
+      "priorityGrade": 9,
+      "identity": {
+        "title": "Қазақ тілі",
+        "authors": [
+          "М. Мұқашева",
+          "М. Мамаева",
+          "Ж. Мұқашова"
+        ],
+        "publisher": "Мектеп",
+        "year": 2026,
+        "medium": "kk",
+        "track": "general",
+        "parts": []
+      },
+      "localMetadataCheck": {
+        "requiredFieldsPresent": true,
+        "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
+        "currentAdmissionReverified": false
+      },
+      "individualSourceObservations": 0,
+      "stage": "queued-source-search-not-yet-executed",
+      "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
+      "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
+    },
+    {
+      "textbookId": "216-847c3a6877ec9852",
+      "priorityGrade": 9,
+      "identity": {
+        "title": "Қазақ тілі мен әдебиеті",
+        "authors": [
+          "Н. Ілиясова",
+          "Н. Салимова",
+          "А. Бекетова",
+          "Ә. Сатмолдаева"
+        ],
+        "publisher": "Алматыкітап баспасы",
+        "year": 2026,
+        "medium": "ru",
+        "track": "general",
+        "parts": [
+          1,
+          2
+        ]
+      },
+      "localMetadataCheck": {
+        "requiredFieldsPresent": true,
+        "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
+        "currentAdmissionReverified": false
+      },
+      "individualSourceObservations": 0,
+      "stage": "queued-source-search-not-yet-executed",
+      "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
+      "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
+    },
+    {
+      "textbookId": "216-8c640b991c6aaa52",
+      "priorityGrade": 9,
+      "identity": {
+        "title": "Қазақ тілі мен әдебиеті",
+        "authors": [
+          "Г. Қосымова",
+          "М. Бисенбаева",
+          "Г. Каримова",
+          "Н. Қаратаев",
+          "К. Берденова"
+        ],
+        "publisher": "Мектеп",
+        "year": 2026,
+        "medium": "ru",
+        "track": "general",
+        "parts": []
+      },
+      "localMetadataCheck": {
+        "requiredFieldsPresent": true,
+        "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
+        "currentAdmissionReverified": false
+      },
+      "individualSourceObservations": 0,
+      "stage": "queued-source-search-not-yet-executed",
+      "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
+      "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
+    },
+    {
+      "textbookId": "216-ab203a6530172dea",
+      "priorityGrade": 9,
+      "identity": {
+        "title": "Қазақ тілі мен әдебиеті",
+        "authors": [
+          "Ф. Оразбаева",
+          "Ж. Дәулетбекова",
+          "А. Рауандина",
+          "Р. Рахметова",
+          "Қ. Жайлаубаева",
+          "Б. Мукеева",
+          "Л. Нурмуханова"
+        ],
+        "publisher": "Көкжиек-Горизонт",
+        "year": 2026,
+        "medium": "ru",
+        "track": "general",
+        "parts": [
+          1,
+          2
+        ]
+      },
+      "localMetadataCheck": {
+        "requiredFieldsPresent": true,
+        "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
+        "currentAdmissionReverified": false
+      },
+      "individualSourceObservations": 0,
+      "stage": "queued-source-search-not-yet-executed",
+      "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
+      "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
+    },
+    {
+      "textbookId": "216-b9c51537be765131",
+      "priorityGrade": 9,
+      "identity": {
+        "title": "Қазақ тілі мен әдебиеті",
+        "authors": [
+          "Г. Косымова",
+          "М. Бисенбаева",
+          "Г. Каримова",
+          "Н. Каратаев"
+        ],
+        "publisher": "Мектеп",
+        "year": 2019,
+        "medium": "ru",
+        "track": "general",
+        "parts": []
+      },
+      "localMetadataCheck": {
+        "requiredFieldsPresent": true,
+        "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
+        "currentAdmissionReverified": false
+      },
+      "individualSourceObservations": 0,
+      "stage": "queued-source-search-not-yet-executed",
+      "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
+      "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
+    },
+    {
+      "textbookId": "216-db218d1d94d21503",
+      "priorityGrade": 9,
+      "identity": {
+        "title": "Қазақ әдебиеті",
+        "authors": [
+          "Б. Керімбекова",
+          "Ж. Мұқанова",
+          "Ә. Қуанышбаева"
+        ],
+        "publisher": "Мектеп",
+        "year": 2026,
+        "medium": "kk",
+        "track": "general",
+        "parts": []
+      },
+      "localMetadataCheck": {
+        "requiredFieldsPresent": true,
+        "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
+        "currentAdmissionReverified": false
+      },
+      "individualSourceObservations": 0,
+      "stage": "queued-source-search-not-yet-executed",
+      "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
+      "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
+    },
+    {
+      "textbookId": "216-db978148e4bee186",
+      "priorityGrade": 9,
+      "identity": {
+        "title": "Қазақ тілі",
+        "authors": [
+          "Ж. Отарбекова",
+          "Г. Токтыбаева",
+          "Г. Абдолова"
+        ],
+        "publisher": "Арман-ПВ",
+        "year": 2026,
+        "medium": "kk",
+        "track": "general",
+        "parts": []
+      },
+      "localMetadataCheck": {
+        "requiredFieldsPresent": true,
+        "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
+        "currentAdmissionReverified": false
+      },
+      "individualSourceObservations": 0,
+      "stage": "queued-source-search-not-yet-executed",
+      "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
+      "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
+    },
+    {
+      "textbookId": "216-ddb8497c22cae5de",
+      "priorityGrade": 9,
+      "identity": {
+        "title": "Қазақ тілі мен әдебиеті",
+        "authors": [
+          "А. Курманалиева",
+          "Ж. Искакова",
+          "А. Аманбаева"
+        ],
+        "publisher": "Атамұра",
+        "year": 2019,
+        "medium": "ru",
+        "track": "general",
+        "parts": []
+      },
+      "localMetadataCheck": {
+        "requiredFieldsPresent": true,
+        "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
+        "currentAdmissionReverified": false
+      },
+      "individualSourceObservations": 0,
+      "stage": "queued-source-search-not-yet-executed",
+      "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
+      "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
+    },
+    {
+      "textbookId": "216-1d9f8f96b0cfcab4",
+      "priorityGrade": 8,
+      "identity": {
+        "title": "Қазақ әдебиеті",
+        "authors": [
+          "А. Ақтанова",
+          "А. Жүндібаева",
+          "Л. Жұмекенова"
+        ],
+        "publisher": "Атамұра",
+        "year": 2018,
+        "medium": "kk",
+        "track": "general",
+        "parts": []
+      },
+      "localMetadataCheck": {
+        "requiredFieldsPresent": true,
+        "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
+        "currentAdmissionReverified": false
+      },
+      "individualSourceObservations": 0,
+      "stage": "queued-source-search-not-yet-executed",
+      "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
+      "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
+    },
+    {
+      "textbookId": "216-4857358dacae36e6",
+      "priorityGrade": 8,
+      "identity": {
+        "title": "Қазақ әдебиеті",
+        "authors": [
+          "С. Дәрібаев",
+          "Г. Орда",
+          "А. Сатылова"
+        ],
+        "publisher": "Мектеп",
+        "year": 2018,
+        "medium": "kk",
+        "track": "general",
+        "parts": []
+      },
+      "localMetadataCheck": {
+        "requiredFieldsPresent": true,
+        "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
+        "currentAdmissionReverified": false
+      },
+      "individualSourceObservations": 0,
+      "stage": "queued-source-search-not-yet-executed",
+      "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
+      "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
+    },
+    {
+      "textbookId": "216-5d859771fa79c6b1",
+      "priorityGrade": 8,
+      "identity": {
+        "title": "Қазақ тілі мен әдебиеті",
+        "authors": [
+          "Ф. Оразбаева",
+          "Ж. Дәулетбекова",
+          "А. Рауандина",
+          "Р. Рахметова",
+          "Қ. Жайлаубаева"
+        ],
+        "publisher": "Көкжиек-Горизонт",
+        "year": 2018,
+        "medium": "ru",
+        "track": "general",
+        "parts": [
+          1,
+          2
+        ]
+      },
+      "localMetadataCheck": {
+        "requiredFieldsPresent": true,
+        "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
+        "currentAdmissionReverified": false
+      },
+      "individualSourceObservations": 1,
+      "stage": "source-observed-structure-pending",
+      "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
+      "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
+    },
+    {
+      "textbookId": "216-6308ddd6e6c93084",
+      "priorityGrade": 8,
+      "identity": {
+        "title": "Қазақ әдебиеті",
+        "authors": [
+          "Р. Зайкенова",
+          "С. Тұрсынғалиева"
+        ],
+        "publisher": "Арман-ПВ",
+        "year": 2018,
+        "medium": "kk",
+        "track": "general",
+        "parts": []
+      },
+      "localMetadataCheck": {
+        "requiredFieldsPresent": true,
+        "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
+        "currentAdmissionReverified": false
+      },
+      "individualSourceObservations": 0,
+      "stage": "queued-source-search-not-yet-executed",
+      "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
+      "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
+    },
+    {
+      "textbookId": "216-82c24ecd90427f35",
+      "priorityGrade": 8,
+      "identity": {
+        "title": "Қазақ тілі",
+        "authors": [
+          "Б. Әрінова",
+          "Қ. Молдасан",
+          "А. Байшағырова"
+        ],
+        "publisher": "Атамұра",
+        "year": 2018,
+        "medium": "kk",
+        "track": "general",
+        "parts": []
+      },
+      "localMetadataCheck": {
+        "requiredFieldsPresent": true,
+        "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
+        "currentAdmissionReverified": false
+      },
+      "individualSourceObservations": 0,
+      "stage": "queued-source-search-not-yet-executed",
+      "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
+      "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
+    },
+    {
+      "textbookId": "216-a85ebcfd38ff8229",
+      "priorityGrade": 8,
+      "identity": {
+        "title": "Қазақ әдебиеті",
+        "authors": [
+          "С. Қасқабасов",
+          "Р. Әлмұханова",
+          "Е. Раушанов",
+          "Қ. Қайырбай"
+        ],
+        "publisher": "Жазушы",
+        "year": 2018,
+        "medium": "kk",
+        "track": "general",
+        "parts": []
+      },
+      "localMetadataCheck": {
+        "requiredFieldsPresent": true,
+        "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
+        "currentAdmissionReverified": false
+      },
+      "individualSourceObservations": 0,
+      "stage": "queued-source-search-not-yet-executed",
+      "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
+      "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
+    },
+    {
+      "textbookId": "216-b47da20a36a35373",
+      "priorityGrade": 8,
+      "identity": {
+        "title": "Қазақ тілі",
+        "authors": [
+          "Т. Ермекова",
+          "Ш. Ерхожина",
+          "А. Тоқбаева"
+        ],
+        "publisher": "Арман-ПВ",
+        "year": 2018,
+        "medium": "kk",
+        "track": "general",
+        "parts": []
+      },
+      "localMetadataCheck": {
+        "requiredFieldsPresent": true,
+        "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
+        "currentAdmissionReverified": false
+      },
+      "individualSourceObservations": 0,
+      "stage": "queued-source-search-not-yet-executed",
+      "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
+      "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
+    },
+    {
+      "textbookId": "216-e9a7820a9e392c75",
+      "priorityGrade": 8,
+      "identity": {
+        "title": "Қазақ тілі",
+        "authors": [
+          "Б. Қапалбек",
+          "А. Омарова",
+          "Г. Закиряева",
+          "Г. Абнасырова"
+        ],
+        "publisher": "Мектеп",
+        "year": 2018,
+        "medium": "kk",
+        "track": "general",
+        "parts": []
+      },
+      "localMetadataCheck": {
+        "requiredFieldsPresent": true,
+        "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
+        "currentAdmissionReverified": false
+      },
+      "individualSourceObservations": 0,
+      "stage": "queued-source-search-not-yet-executed",
+      "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
+      "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
+    },
+    {
+      "textbookId": "216-ru-8-2018-5",
+      "priorityGrade": 8,
+      "identity": {
+        "title": "Қазақ тілі мен әдебиеті",
+        "authors": [
+          "Г. Қосымова",
+          "А. Сатбекова",
+          "Е. Арын",
+          "К. Рахымжанов"
+        ],
+        "publisher": "Мектеп",
+        "year": 2018,
+        "medium": "ru",
+        "track": "general",
+        "parts": []
+      },
+      "localMetadataCheck": {
+        "requiredFieldsPresent": true,
+        "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
+        "currentAdmissionReverified": false
+      },
+      "individualSourceObservations": 0,
+      "stage": "queued-source-search-not-yet-executed",
+      "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
+      "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
+    },
+    {
+      "textbookId": "216-00caf876af7fa769",
+      "priorityGrade": 7,
+      "identity": {
+        "title": "Қазақ тілі",
+        "authors": [
+          "Ж. Отарбекова",
+          "Г. Тоқтыбаева",
+          "А. Тоқбаева"
+        ],
+        "publisher": "Арман-ПВ",
+        "year": 2024,
+        "medium": "kk",
+        "track": "general",
+        "parts": []
+      },
+      "localMetadataCheck": {
+        "requiredFieldsPresent": true,
+        "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
+        "currentAdmissionReverified": false
+      },
+      "individualSourceObservations": 0,
+      "stage": "queued-source-search-not-yet-executed",
+      "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
+      "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
+    },
+    {
+      "textbookId": "216-3c3aac0419d16a04",
+      "priorityGrade": 7,
+      "identity": {
+        "title": "Қазақ әдебиеті",
+        "authors": [
+          "А. Ақтанова",
+          "А. Жүндібаева",
+          "Ж. Нұрлыбаева"
+        ],
+        "publisher": "Атамұра",
+        "year": 2025,
+        "medium": "kk",
+        "track": "general",
+        "parts": []
+      },
+      "localMetadataCheck": {
+        "requiredFieldsPresent": true,
+        "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
+        "currentAdmissionReverified": false
+      },
+      "individualSourceObservations": 0,
+      "stage": "queued-source-search-not-yet-executed",
+      "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
+      "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
+    },
+    {
+      "textbookId": "216-55dc69f2181a4061",
+      "priorityGrade": 7,
+      "identity": {
+        "title": "Қазақ әдебиеті",
+        "authors": [
+          "Б. Керімбекова",
+          "Ә. Қуанышбаева",
+          "Ж. Мұқанова"
+        ],
+        "publisher": "Мектеп",
+        "year": 2025,
+        "medium": "kk",
+        "track": "general",
+        "parts": []
+      },
+      "localMetadataCheck": {
+        "requiredFieldsPresent": true,
+        "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
+        "currentAdmissionReverified": false
+      },
+      "individualSourceObservations": 0,
+      "stage": "queued-source-search-not-yet-executed",
+      "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
+      "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
+    },
+    {
+      "textbookId": "216-c210050f99fd057b",
+      "priorityGrade": 7,
+      "identity": {
+        "title": "Қазақ тілі",
+        "authors": [
+          "Б. Қапалбек",
+          "С. Жантасова",
+          "Т. Мадиева",
+          "А. Омарова"
+        ],
+        "publisher": "Мектеп",
+        "year": 2024,
+        "medium": "kk",
+        "track": "general",
+        "parts": []
+      },
+      "localMetadataCheck": {
+        "requiredFieldsPresent": true,
+        "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
+        "currentAdmissionReverified": false
+      },
+      "individualSourceObservations": 0,
+      "stage": "queued-source-search-not-yet-executed",
+      "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
+      "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
+    },
+    {
+      "textbookId": "216-d988fb81d53cbd0b",
+      "priorityGrade": 7,
+      "identity": {
+        "title": "Қазақ әдебиеті",
+        "authors": [
+          "С. Тұрсынғалиева",
+          "Р. Зайкенова",
+          "Г. Рыскелдиева"
+        ],
+        "publisher": "Арман-ПВ",
+        "year": 2025,
+        "medium": "kk",
+        "track": "general",
+        "parts": []
+      },
+      "localMetadataCheck": {
+        "requiredFieldsPresent": true,
+        "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
+        "currentAdmissionReverified": false
+      },
+      "individualSourceObservations": 0,
+      "stage": "queued-source-search-not-yet-executed",
+      "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
+      "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
+    },
+    {
+      "textbookId": "216-d9a88d48b02cd85d",
+      "priorityGrade": 7,
+      "identity": {
+        "title": "Қазақ тілі",
+        "authors": [
+          "Г. Косымова",
+          "Р. Рахметова",
+          "Ж. Бекжанова"
+        ],
+        "publisher": "Атамұра",
+        "year": 2024,
+        "medium": "kk",
+        "track": "general",
+        "parts": []
+      },
+      "localMetadataCheck": {
+        "requiredFieldsPresent": true,
+        "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
+        "currentAdmissionReverified": false
+      },
+      "individualSourceObservations": 0,
+      "stage": "queued-source-search-not-yet-executed",
+      "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
+      "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
+    },
+    {
+      "textbookId": "216-ru-7-2025-4",
+      "priorityGrade": 7,
+      "identity": {
+        "title": "Қазақ тілі мен әдебиеті",
+        "authors": [
+          "Ф. Оразбаева",
+          "Ж. Дәулетбекова",
+          "Р. Рахметова",
+          "А. Рауандина",
+          "Б. Мукеева"
+        ],
+        "publisher": "Көкжиек-Горизонт",
+        "year": 2025,
+        "medium": "ru",
+        "track": "general",
+        "parts": [
+          1,
+          2
+        ]
+      },
+      "localMetadataCheck": {
+        "requiredFieldsPresent": true,
+        "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
+        "currentAdmissionReverified": false
+      },
+      "individualSourceObservations": 0,
+      "stage": "queued-source-search-not-yet-executed",
+      "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
+      "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
+    },
+    {
+      "textbookId": "216-062c72add315239c",
+      "priorityGrade": 6,
+      "identity": {
+        "title": "Қазақ әдебиеті",
+        "authors": [
+          "С. Қасқабасов",
+          "Р. Әлмұханова",
+          "Е. Раушанов",
+          "А. Тиынтай"
+        ],
+        "publisher": "Жазушы",
+        "year": 2018,
+        "medium": "kk",
+        "track": "general",
+        "parts": []
+      },
+      "localMetadataCheck": {
+        "requiredFieldsPresent": true,
+        "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
+        "currentAdmissionReverified": false
+      },
+      "individualSourceObservations": 0,
+      "stage": "queued-source-search-not-yet-executed",
+      "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
+      "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
+    },
+    {
+      "textbookId": "216-08e6d4ba47102a8f",
+      "priorityGrade": 6,
+      "identity": {
+        "title": "Қазақ тілі",
+        "authors": [
+          "Т. Ермекова",
+          "Ж. Отарбекова",
+          "Г. Тоқтыбаева"
+        ],
+        "publisher": "Арман-ПВ",
+        "year": 2018,
+        "medium": "kk",
+        "track": "general",
+        "parts": []
+      },
+      "localMetadataCheck": {
+        "requiredFieldsPresent": true,
+        "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
+        "currentAdmissionReverified": false
+      },
+      "individualSourceObservations": 0,
+      "stage": "queued-source-search-not-yet-executed",
+      "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
+      "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
+    },
+    {
+      "textbookId": "216-5b4c537c1d9f8fe5",
+      "priorityGrade": 6,
+      "identity": {
+        "title": "Қазақ тілі мен әдебиеті",
+        "authors": [
+          "Ф. Оразбаева",
+          "Ж. Дәулетбекова",
+          "Р. Рахметова",
+          "А. Рауандина",
+          "А. Юсуп"
+        ],
+        "publisher": "Көкжиек-Горизонт",
+        "year": 2018,
+        "medium": "ru",
+        "track": "general",
+        "parts": [
+          1,
+          2
+        ]
+      },
+      "localMetadataCheck": {
+        "requiredFieldsPresent": true,
+        "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
+        "currentAdmissionReverified": false
+      },
+      "individualSourceObservations": 1,
+      "stage": "partial-materials",
+      "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
+      "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
+    },
+    {
+      "textbookId": "216-8497488e3cbfc72e",
+      "priorityGrade": 6,
+      "identity": {
+        "title": "Қазақ әдебиеті",
+        "authors": [
+          "С. Тұрсынғалиева",
+          "Р. Зайкенова"
+        ],
+        "publisher": "Арман-ПВ",
+        "year": 2018,
+        "medium": "kk",
+        "track": "general",
+        "parts": []
+      },
+      "localMetadataCheck": {
+        "requiredFieldsPresent": true,
+        "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
+        "currentAdmissionReverified": false
+      },
+      "individualSourceObservations": 0,
+      "stage": "queued-source-search-not-yet-executed",
+      "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
+      "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
+    },
+    {
+      "textbookId": "216-a274eb2067df5309",
+      "priorityGrade": 6,
+      "identity": {
+        "title": "Қазақ әдебиеті",
+        "authors": [
+          "Б. Керімбекова",
+          "Ж. Мұқанова"
+        ],
+        "publisher": "Мектеп",
+        "year": 2018,
+        "medium": "kk",
+        "track": "general",
+        "parts": []
+      },
+      "localMetadataCheck": {
+        "requiredFieldsPresent": true,
+        "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
+        "currentAdmissionReverified": false
+      },
+      "individualSourceObservations": 0,
+      "stage": "queued-source-search-not-yet-executed",
+      "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
+      "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
+    },
+    {
+      "textbookId": "216-b4b36fad1bf3136d",
+      "priorityGrade": 6,
+      "identity": {
+        "title": "Қазақ тілі",
+        "authors": [
+          "Б. Әрінова",
+          "Г. Раева",
+          "Г. Кәрімова",
+          "Л. Жұмекенова"
+        ],
+        "publisher": "Атамұра",
+        "year": 2018,
+        "medium": "kk",
+        "track": "general",
+        "parts": []
+      },
+      "localMetadataCheck": {
+        "requiredFieldsPresent": true,
+        "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
+        "currentAdmissionReverified": false
+      },
+      "individualSourceObservations": 0,
+      "stage": "queued-source-search-not-yet-executed",
+      "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
+      "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
+    },
+    {
+      "textbookId": "216-d8e74613b309262a",
+      "priorityGrade": 6,
+      "identity": {
+        "title": "Қазақ әдебиеті",
+        "authors": [
+          "А. Ақтанова",
+          "А. Жүндібаева",
+          "Л. Жұмекенова"
+        ],
+        "publisher": "Атамұра",
+        "year": 2018,
+        "medium": "kk",
+        "track": "general",
+        "parts": []
+      },
+      "localMetadataCheck": {
+        "requiredFieldsPresent": true,
+        "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
+        "currentAdmissionReverified": false
+      },
+      "individualSourceObservations": 0,
+      "stage": "queued-source-search-not-yet-executed",
+      "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
+      "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
+    },
+    {
+      "textbookId": "216-e53e582b80f16c29",
+      "priorityGrade": 6,
+      "identity": {
+        "title": "Қазақ тілі",
+        "authors": [
+          "М. Жолшаева",
+          "Ғ. Отарбаева",
+          "Г. Нұрманова"
+        ],
+        "publisher": "Мектеп",
+        "year": 2018,
+        "medium": "kk",
+        "track": "general",
+        "parts": []
+      },
+      "localMetadataCheck": {
+        "requiredFieldsPresent": true,
+        "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
+        "currentAdmissionReverified": false
+      },
+      "individualSourceObservations": 0,
+      "stage": "queued-source-search-not-yet-executed",
+      "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
+      "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
+    },
+    {
+      "textbookId": "216-ru-6-2018-3",
+      "priorityGrade": 6,
+      "identity": {
+        "title": "Қазақ тілі мен әдебиеті",
+        "authors": [
+          "Г. Қосымова",
+          "А. Сатбекова",
+          "К. Берденова",
+          "К. Рахымжанов"
+        ],
+        "publisher": "Мектеп",
+        "year": 2018,
+        "medium": "ru",
+        "track": "general",
+        "parts": []
+      },
+      "localMetadataCheck": {
+        "requiredFieldsPresent": true,
+        "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
+        "currentAdmissionReverified": false
+      },
+      "individualSourceObservations": 0,
+      "stage": "queued-source-search-not-yet-executed",
+      "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
+      "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
+    },
+    {
+      "textbookId": "216-001353516abd821c",
+      "priorityGrade": 5,
+      "identity": {
+        "title": "Қазақ әдебиеті",
+        "authors": [
+          "С. Тұрсынғалиева",
+          "Р. Зайкенова"
+        ],
+        "publisher": "Арман-ПВ",
+        "year": 2017,
+        "medium": "kk",
+        "track": "general",
+        "parts": []
+      },
+      "localMetadataCheck": {
+        "requiredFieldsPresent": true,
+        "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
+        "currentAdmissionReverified": false
+      },
+      "individualSourceObservations": 0,
+      "stage": "queued-source-search-not-yet-executed",
+      "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
+      "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
+    },
+    {
+      "textbookId": "216-51aee07441e2a1dc",
+      "priorityGrade": 5,
+      "identity": {
+        "title": "Қазақ тілі",
+        "authors": [
+          "Б. Қапалбек",
+          "М. Жолшаева",
+          "Т. Мадиева"
+        ],
+        "publisher": "Мектеп",
+        "year": 2017,
+        "medium": "kk",
+        "track": "general",
+        "parts": []
+      },
+      "localMetadataCheck": {
+        "requiredFieldsPresent": true,
+        "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
+        "currentAdmissionReverified": false
+      },
+      "individualSourceObservations": 0,
+      "stage": "queued-source-search-not-yet-executed",
+      "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
+      "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
+    },
+    {
+      "textbookId": "216-9c7e27ef0359ad3d",
+      "priorityGrade": 5,
+      "identity": {
+        "title": "Қазақ тілі",
+        "authors": [
+          "Т. Ермекова",
+          "Ж. Отарбекова",
+          "Р. Мұнасаева"
+        ],
+        "publisher": "Арман-ПВ",
+        "year": 2017,
+        "medium": "kk",
+        "track": "general",
+        "parts": []
+      },
+      "localMetadataCheck": {
+        "requiredFieldsPresent": true,
+        "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
+        "currentAdmissionReverified": false
+      },
+      "individualSourceObservations": 0,
+      "stage": "queued-source-search-not-yet-executed",
+      "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
+      "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
+    },
+    {
+      "textbookId": "216-b992e9c89936c4a7",
+      "priorityGrade": 5,
+      "identity": {
+        "title": "Қазақ әдебиеті",
+        "authors": [
+          "Б. Керімбекова",
+          "Ә. Қуанышбаева"
+        ],
+        "publisher": "Мектеп",
+        "year": 2017,
+        "medium": "kk",
+        "track": "general",
+        "parts": []
+      },
+      "localMetadataCheck": {
+        "requiredFieldsPresent": true,
+        "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
+        "currentAdmissionReverified": false
+      },
+      "individualSourceObservations": 0,
+      "stage": "queued-source-search-not-yet-executed",
+      "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
+      "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
+    },
+    {
+      "textbookId": "216-e07ea828247b7591",
+      "priorityGrade": 5,
+      "identity": {
+        "title": "Қазақ тілі",
+        "authors": [
+          "Ж. Дәулетбекова",
+          "Г. Қосымова"
+        ],
+        "publisher": "Атамұра",
+        "year": 2017,
+        "medium": "kk",
+        "track": "general",
+        "parts": []
+      },
+      "localMetadataCheck": {
+        "requiredFieldsPresent": true,
+        "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
+        "currentAdmissionReverified": false
+      },
+      "individualSourceObservations": 0,
+      "stage": "queued-source-search-not-yet-executed",
+      "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
+      "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
+    },
+    {
+      "textbookId": "216-eccdbd2e3a5e469d",
+      "priorityGrade": 5,
+      "identity": {
+        "title": "Қазақ әдебиеті",
+        "authors": [
+          "А. Ақтанова",
+          "А. Жундибаева"
+        ],
+        "publisher": "Атамұра",
+        "year": 2017,
+        "medium": "kk",
+        "track": "general",
+        "parts": []
+      },
+      "localMetadataCheck": {
+        "requiredFieldsPresent": true,
+        "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
+        "currentAdmissionReverified": false
+      },
+      "individualSourceObservations": 0,
+      "stage": "queued-source-search-not-yet-executed",
+      "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
+      "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
+    },
+    {
+      "textbookId": "216-ru-5-2017-2",
+      "priorityGrade": 5,
+      "identity": {
+        "title": "Қазақ тілі мен әдебиеті. Бәйшешек",
+        "authors": [
+          "Ф. Оразбаева",
+          "Ж. Дәулетбекова",
+          "А. Рауандина",
+          "Р. Рахметова",
+          "Қ. Жайлаубаева"
+        ],
+        "publisher": "Көкжиек-Горизонт",
+        "year": 2017,
+        "medium": "ru",
+        "track": "general",
+        "parts": [
+          1,
+          2
+        ]
+      },
+      "localMetadataCheck": {
+        "requiredFieldsPresent": true,
+        "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
+        "currentAdmissionReverified": false
+      },
+      "individualSourceObservations": 1,
+      "stage": "partial-materials",
+      "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
+      "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
+    },
+    {
+      "textbookId": "216-1823b7f0ee02adcb",
+      "priorityGrade": 4,
+      "identity": {
+        "title": "Қазақ тілі",
+        "authors": [
+          "Н. Даулеткереева",
+          "Г. Мухангалиева"
+        ],
+        "publisher": "Алматыкітап баспасы",
+        "year": 2019,
+        "medium": "ru",
+        "track": "general",
+        "parts": [
+          1,
+          2,
+          3
+        ]
+      },
+      "localMetadataCheck": {
+        "requiredFieldsPresent": true,
+        "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
+        "currentAdmissionReverified": false
+      },
+      "individualSourceObservations": 0,
+      "stage": "queued-source-search-not-yet-executed",
+      "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
+      "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
+    },
+    {
+      "textbookId": "216-6936249ff137239e",
+      "priorityGrade": 4,
+      "identity": {
+        "title": "Қазақ тілі",
+        "authors": [
+          "Ә. Жұмабаева",
+          "Г. Уайсова",
+          "Г. Сәдуақас"
+        ],
+        "publisher": "Атамұра",
+        "year": 2019,
+        "medium": "kk",
+        "track": "general",
+        "parts": [
+          1,
+          2
+        ]
+      },
+      "localMetadataCheck": {
+        "requiredFieldsPresent": true,
+        "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
+        "currentAdmissionReverified": false
+      },
+      "individualSourceObservations": 0,
+      "stage": "queued-source-search-not-yet-executed",
+      "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
+      "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
+    },
+    {
+      "textbookId": "216-9ab4808e6cc85d64",
+      "priorityGrade": 4,
+      "identity": {
+        "title": "Қазақ тілі",
+        "authors": [
+          "Н. Дәулеткереева",
+          "Г. Мұқанғалиева",
+          "А. Сейтбекова",
+          "А. Қасенова"
+        ],
+        "publisher": "Алматыкітап баспасы",
+        "year": 2026,
+        "medium": "ru",
+        "track": "general",
+        "parts": [
+          1,
+          2
+        ]
+      },
+      "localMetadataCheck": {
+        "requiredFieldsPresent": true,
+        "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
+        "currentAdmissionReverified": false
+      },
+      "individualSourceObservations": 0,
+      "stage": "queued-source-search-not-yet-executed",
+      "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
+      "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
+    },
+    {
+      "textbookId": "216-a4e79b2cec0cfdca",
+      "priorityGrade": 4,
+      "identity": {
+        "title": "Қазақ тілі",
+        "authors": [
+          "Ә. Жұмабаева",
+          "Г. Уайсова",
+          "Г. Сәдуақас",
+          "А. Бесірова",
+          "А. Ахметқұлова"
+        ],
+        "publisher": "Атамұра",
+        "year": 2026,
+        "medium": "kk",
+        "track": "general",
+        "parts": [
+          1,
+          2
+        ]
+      },
+      "localMetadataCheck": {
+        "requiredFieldsPresent": true,
+        "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
+        "currentAdmissionReverified": false
+      },
+      "individualSourceObservations": 0,
+      "stage": "queued-source-search-not-yet-executed",
+      "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
+      "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
+    },
+    {
+      "textbookId": "216-d35e3f8d70f528e1",
+      "priorityGrade": 4,
+      "identity": {
+        "title": "Қазақ тілі",
+        "authors": [
+          "А. Қайырбекова",
+          "Б. Нүкебаева",
+          "Қ. Баракова"
+        ],
+        "publisher": "Атамұра",
+        "year": 2026,
+        "medium": "ru",
+        "track": "general",
+        "parts": [
+          1,
+          2
+        ]
+      },
+      "localMetadataCheck": {
+        "requiredFieldsPresent": true,
+        "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
+        "currentAdmissionReverified": false
+      },
+      "individualSourceObservations": 0,
+      "stage": "queued-source-search-not-yet-executed",
+      "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
+      "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
+    },
+    {
+      "textbookId": "216-064c8373da3ad4d1",
+      "priorityGrade": 3,
+      "identity": {
+        "title": "Қазақ тілі",
+        "authors": [
+          "Ә. Жұмабаева",
+          "Г. Уайсова",
+          "Г. Сәдуақас",
+          "А. Бесірова",
+          "А. Ахметқұлова"
+        ],
+        "publisher": "Атамұра",
+        "year": 2026,
+        "medium": "kk",
+        "track": "general",
+        "parts": [
+          1,
+          2
+        ]
+      },
+      "localMetadataCheck": {
+        "requiredFieldsPresent": true,
+        "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
+        "currentAdmissionReverified": false
+      },
+      "individualSourceObservations": 0,
+      "stage": "queued-source-search-not-yet-executed",
+      "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
+      "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
+    },
+    {
+      "textbookId": "216-331e74ed9da3fa38",
+      "priorityGrade": 3,
+      "identity": {
+        "title": "Қазақ тілі",
+        "authors": [
+          "А. Қайырбекова",
+          "Б. Нүкебаева",
+          "Г. Абуова"
+        ],
+        "publisher": "Атамұра",
+        "year": 2026,
+        "medium": "ru",
+        "track": "general",
+        "parts": [
+          1,
+          2
+        ]
+      },
+      "localMetadataCheck": {
+        "requiredFieldsPresent": true,
+        "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
+        "currentAdmissionReverified": false
+      },
+      "individualSourceObservations": 0,
+      "stage": "queued-source-search-not-yet-executed",
+      "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
+      "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
+    },
+    {
+      "textbookId": "216-489ac2c679d75ddd",
+      "priorityGrade": 3,
+      "identity": {
+        "title": "Қазақ тілі",
+        "authors": [
+          "С. Нурбекова",
+          "Г. Тенгебаева",
+          "А. Адилова",
+          "М. Шокубасова",
+          "Г. Султанова"
+        ],
+        "publisher": "Арман-ПВ",
+        "year": 2026,
+        "medium": "kk",
+        "track": "general",
+        "parts": [
+          1,
+          2
+        ]
+      },
+      "localMetadataCheck": {
+        "requiredFieldsPresent": true,
+        "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
+        "currentAdmissionReverified": false
+      },
+      "individualSourceObservations": 0,
+      "stage": "queued-source-search-not-yet-executed",
+      "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
+      "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
+    },
+    {
+      "textbookId": "216-8ce3eba44fd36a95",
+      "priorityGrade": 3,
+      "identity": {
+        "title": "Қазақ тілі",
+        "authors": [
+          "Ф. Оразбаева",
+          "Ж. Дәулетбекова",
+          "Р. Рахметова",
+          "А. Рауандина",
+          "Л. Нурмуханова",
+          "Б. Мукеева"
+        ],
+        "publisher": "Көкжиек-Горизонт",
+        "year": 2026,
+        "medium": "ru",
+        "track": "general",
+        "parts": [
+          1,
+          2
+        ]
+      },
+      "localMetadataCheck": {
+        "requiredFieldsPresent": true,
+        "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
+        "currentAdmissionReverified": false
+      },
+      "individualSourceObservations": 0,
+      "stage": "queued-source-search-not-yet-executed",
+      "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
+      "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
+    },
+    {
+      "textbookId": "216-a9bf844f9400ee86",
+      "priorityGrade": 3,
+      "identity": {
+        "title": "Қазақ тілі",
+        "authors": [
+          "Б. Капасова",
+          "Б. Шукоева",
+          "М. Кабасова",
+          "А. Омарова"
+        ],
+        "publisher": "Арман-ПВ",
+        "year": 2026,
+        "medium": "ru",
+        "track": "general",
+        "parts": [
+          1,
+          2
+        ]
+      },
+      "localMetadataCheck": {
+        "requiredFieldsPresent": true,
+        "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
+        "currentAdmissionReverified": false
+      },
+      "individualSourceObservations": 0,
+      "stage": "queued-source-search-not-yet-executed",
+      "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
+      "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
+    },
+    {
+      "textbookId": "216-f030a66d7ec7d641",
+      "priorityGrade": 3,
+      "identity": {
+        "title": "Қазақ тілі",
+        "authors": [
+          "Ә. Хазимова",
+          "Б. Салыхова",
+          "М. Бейсебекова"
+        ],
+        "publisher": "Алматыкітап баспасы",
+        "year": 2026,
+        "medium": "ru",
+        "track": "general",
+        "parts": [
+          1,
+          2
+        ]
+      },
+      "localMetadataCheck": {
+        "requiredFieldsPresent": true,
+        "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
+        "currentAdmissionReverified": false
+      },
+      "individualSourceObservations": 0,
+      "stage": "queued-source-search-not-yet-executed",
+      "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
+      "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
+    },
+    {
+      "textbookId": "216-190deeaee7fd95e3",
+      "priorityGrade": 2,
+      "identity": {
+        "title": "Қазақ тілі",
+        "authors": [
+          "Ә. Жұмабаева",
+          "Г. Уайсова",
+          "Г. Сәдуақас"
+        ],
+        "publisher": "Атамұра",
+        "year": 2022,
+        "medium": "kk",
+        "track": "general",
+        "parts": [
+          1,
+          2
+        ]
+      },
+      "localMetadataCheck": {
+        "requiredFieldsPresent": true,
+        "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
+        "currentAdmissionReverified": false
+      },
+      "individualSourceObservations": 0,
+      "stage": "queued-source-search-not-yet-executed",
+      "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
+      "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
+    },
+    {
+      "textbookId": "216-f6d6ef3f5f857741",
+      "priorityGrade": 2,
+      "identity": {
+        "title": "Қазақ тілі",
+        "authors": [
+          "А. Кайырбекова",
+          "Б. Нукебаева",
+          "А. Мухамеджанова"
+        ],
+        "publisher": "Атамұра",
+        "year": 2022,
+        "medium": "ru",
+        "track": "general",
+        "parts": [
+          1,
+          2
+        ]
+      },
+      "localMetadataCheck": {
+        "requiredFieldsPresent": true,
+        "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
+        "currentAdmissionReverified": false
+      },
+      "individualSourceObservations": 0,
+      "stage": "queued-source-search-not-yet-executed",
+      "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
+      "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
+    },
+    {
+      "textbookId": "216-ru-1-2021-1",
+      "priorityGrade": 1,
+      "identity": {
+        "title": "Қазақ тілі",
+        "authors": [
+          "А. Хазимова",
+          "Б. Салыхова",
+          "М. Бейсебекова"
+        ],
+        "publisher": "Алматыкітап баспасы",
+        "year": 2021,
+        "medium": "ru",
+        "track": "general",
+        "parts": []
+      },
+      "localMetadataCheck": {
+        "requiredFieldsPresent": true,
+        "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
+        "currentAdmissionReverified": false
+      },
+      "individualSourceObservations": 0,
+      "stage": "queued-source-search-not-yet-executed",
+      "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
+      "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
+    }
+  ]
+}

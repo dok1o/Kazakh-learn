@@ -3,22 +3,194 @@
   "observedOn": "2026-10-20",
   "dateWarning": "Some returned official pages contain dates later than the environment date. Treat future-dated amendments as evidence requiring date/effectivity review, not as currently effective law.",
   "sources": [
-    {"url":"https://www.gov.kz/org/edu/documents/details/892700?lang=ru","kind":"ministry-table","observation":"Partial chunks inspected; includes publisher links and 2026 editions. Full import outstanding. Some links mismatch title/publisher; identity verification mandatory."},
-    {"url":"https://www.gov.kz/org/edu/documents/details/892700?lang=kk","kind":"ministry-table","observation":"Grade 3 Arman-PV language row links to Atamura literary-reading books; reject automatic identity match."},
-    {"url":"https://www.gov.kz/org/edu/documents/details/353117?lang=ru","kind":"ministry-table","observation":"Historical electronic-book table, not current admission proof."},
-    {"url":"https://www.gov.kz/org/edu/documents/details/734002","kind":"ministry-table","observation":"Partial chunks inspected; contains direct Mektep, Atamura and Arman-PV links."},
-    {"url":"https://www.gov.kz/org/edu/documents/details/253262?lang=kk","kind":"ministry-table","observation":"Historical editions; not current admission proof."},
-    {"url":"https://old.adilet.zan.kz/rus/docs/G26HP000311","kind":"amendment","observation":"Returned text replaces Kazakh-medium grade 9 literature row 7 with 7-1: Р. Әлмұхан, Д. Оспан, Г. Бекболатқызы; 2026; Жазушы. Adds electronic Kazakh grade 9 language rows 2-1 (Topiq, Алматыкітап) and 2-2 (Ekitap, Арман-ПВ), literature 4-1 (Ekitap, Арман-ПВ). Paragraph 4 delays paragraphs six and twelve until 2027-01-01. Future-dated document: do not silently apply to active catalogue."},
-    {"url":"https://mektep.kz/36a0","kind":"publisher","grade":11,"observation":"Қазақ тілі мен әдебиеті 11 рус. 2020; EPUB download offered openly; TOC not yet extracted.","assets":["https://mektep.kz/userfiles/3c6c034009cd537acf5974b8242a60fe.epub"]},
-    {"url":"https://www.armanpv.com/_files/ugd/f18fa9_ecfdf098146a4f7bb2ca362b7b2aa3d4.pdf","kind":"publisher-preview","grade":11,"observation":"Title/copyright inspected: Қазақ тілі, ЖМБ; Т.Н. Ермекова, К.Ә. Бертілеуова, Р.Н. Мұнасаева; 2020; 144 pages; ISBN 978-601-318-295-7. TOC beyond available first 30 PDF pages; not confirmed."},
-    {"url":"https://www.armanpv.com/_files/ugd/f18fa9_eaa034bdb1c744a4b2e17f332d78246d.pdf","kind":"publisher-preview","grade":11,"observation":"Title/copyright inspected: Қазақ тілі, ҚГБ; Т.Н. Ермекова, Г.М. Найманбаева, Б.М. Найманбаева; 2020; 304 pages; ISBN 978-601-318-287-2. TOC not confirmed; damaged text encoding in preview."},
-    {"url":"https://expert.study-inn.kz/uchebniki-kaz","kind":"publisher-index","observation":"Open index links grades 11,10,9,8,7,6,5,3 and parts. Index contains contradictory grade text for bayterek81; inspect title pages before matching. bayterek91 now observed as actual index link, not independently verified edition."},
-    {"url":"https://atamuraweb.kz/books/qazaq_tili_11/","kind":"supplement-index","grade":11,"observation":"15 supplement links observed. Not a confirmed full textbook TOC or exact edition match."},
-    {"url":"https://atamuraweb.kz/books/qazaq_tili_10/","kind":"supplement-index","grade":10,"observation":"14 lesson supplement links in 5 sections; not full textbook TOC or confirmed edition match."},
-    {"url":"https://atamuraweb.kz/books/qazaq_tili_6/","kind":"supplement-index","grade":6,"observation":"10 sections of supplements; malformed lesson link /%3Ca observed. Not a full TOC."},
-    {"url":"https://ekitap.kz/","kind":"restricted-platform","observation":"Public FAQ requires school/personal paid access and explicitly prohibits textbook downloading/copying. Do not crawl protected content; points to armanpv.com for official downloads."},
-    {"url":"https://oqulyqtar.kz/","kind":"restricted-platform","observation":"Public landing page offers subscriptions and library; no edition-specific TOC obtained."},
-    {"url":"https://almatykitap.kz/","kind":"publisher-index","observation":"Public publisher site links Topiq; no title-specific TOC obtained."},
-    {"url":"https://zhazushy.kz/","kind":"publisher-index","observation":"Public publisher history describes Kazakh literature textbooks for grades 6,8,9,10,11; no TOC obtained."}
+    {
+      "url": "https://www.gov.kz/org/edu/documents/details/892700?lang=ru",
+      "kind": "ministry-table",
+      "observation": "Partial chunks inspected; includes publisher links and 2026 editions. Full import outstanding. Some links mismatch title/publisher; identity verification mandatory."
+    },
+    {
+      "url": "https://www.gov.kz/org/edu/documents/details/892700?lang=kk",
+      "kind": "ministry-table",
+      "observation": "Grade 3 Arman-PV language row links to Atamura literary-reading books; reject automatic identity match."
+    },
+    {
+      "url": "https://www.gov.kz/org/edu/documents/details/353117?lang=ru",
+      "kind": "ministry-table",
+      "observation": "Historical electronic-book table, not current admission proof."
+    },
+    {
+      "url": "https://www.gov.kz/org/edu/documents/details/734002",
+      "kind": "ministry-table",
+      "observation": "Partial chunks inspected; contains direct Mektep, Atamura and Arman-PV links."
+    },
+    {
+      "url": "https://www.gov.kz/org/edu/documents/details/253262?lang=kk",
+      "kind": "ministry-table",
+      "observation": "Historical editions; not current admission proof."
+    },
+    {
+      "url": "https://old.adilet.zan.kz/rus/docs/G26HP000311",
+      "kind": "amendment",
+      "observation": "Returned text replaces Kazakh-medium grade 9 literature row 7 with 7-1: Р. Әлмұхан, Д. Оспан, Г. Бекболатқызы; 2026; Жазушы. Adds electronic Kazakh grade 9 language rows 2-1 (Topiq, Алматыкітап) and 2-2 (Ekitap, Арман-ПВ), literature 4-1 (Ekitap, Арман-ПВ). Paragraph 4 delays paragraphs six and twelve until 2027-01-01. Future-dated document: do not silently apply to active catalogue."
+    },
+    {
+      "url": "https://mektep.kz/36a0",
+      "kind": "publisher",
+      "grade": 11,
+      "observation": "Қазақ тілі мен әдебиеті 11 рус. 2020; EPUB download offered openly; TOC not yet extracted.",
+      "assets": [
+        "https://mektep.kz/userfiles/3c6c034009cd537acf5974b8242a60fe.epub"
+      ]
+    },
+    {
+      "url": "https://www.armanpv.com/_files/ugd/f18fa9_ecfdf098146a4f7bb2ca362b7b2aa3d4.pdf",
+      "kind": "publisher-preview",
+      "grade": 11,
+      "observation": "Title/copyright inspected: Қазақ тілі, ЖМБ; Т.Н. Ермекова, К.Ә. Бертілеуова, Р.Н. Мұнасаева; 2020; 144 pages; ISBN 978-601-318-295-7. TOC beyond available first 30 PDF pages; not confirmed."
+    },
+    {
+      "url": "https://www.armanpv.com/_files/ugd/f18fa9_eaa034bdb1c744a4b2e17f332d78246d.pdf",
+      "kind": "publisher-preview",
+      "grade": 11,
+      "observation": "Title/copyright inspected: Қазақ тілі, ҚГБ; Т.Н. Ермекова, Г.М. Найманбаева, Б.М. Найманбаева; 2020; 304 pages; ISBN 978-601-318-287-2. TOC not confirmed; damaged text encoding in preview."
+    },
+    {
+      "url": "https://expert.study-inn.kz/uchebniki-kaz",
+      "kind": "publisher-index",
+      "observation": "Open index links grades 11,10,9,8,7,6,5,3 and parts. Index contains contradictory grade text for bayterek81; inspect title pages before matching. bayterek91 now observed as actual index link, not independently verified edition."
+    },
+    {
+      "url": "https://atamuraweb.kz/books/qazaq_tili_11/",
+      "kind": "supplement-index",
+      "grade": 11,
+      "observation": "15 supplement links observed. Not a confirmed full textbook TOC or exact edition match."
+    },
+    {
+      "url": "https://atamuraweb.kz/books/qazaq_tili_10/",
+      "kind": "supplement-index",
+      "grade": 10,
+      "observation": "14 lesson supplement links in 5 sections; not full textbook TOC or confirmed edition match."
+    },
+    {
+      "url": "https://atamuraweb.kz/books/qazaq_tili_6/",
+      "kind": "supplement-index",
+      "grade": 6,
+      "observation": "10 sections of supplements; malformed lesson link /%3Ca observed. Not a full TOC."
+    },
+    {
+      "url": "https://ekitap.kz/",
+      "kind": "restricted-platform",
+      "observation": "Public FAQ requires school/personal paid access and explicitly prohibits textbook downloading/copying. Do not crawl protected content; points to armanpv.com for official downloads."
+    },
+    {
+      "url": "https://oqulyqtar.kz/",
+      "kind": "restricted-platform",
+      "observation": "Public landing page offers subscriptions and library; no edition-specific TOC obtained."
+    },
+    {
+      "url": "https://almatykitap.kz/",
+      "kind": "publisher-index",
+      "observation": "Public publisher site links Topiq; no title-specific TOC obtained."
+    },
+    {
+      "url": "https://zhazushy.kz/",
+      "kind": "publisher-index",
+      "observation": "Public publisher history describes Kazakh literature textbooks for grades 6,8,9,10,11; no TOC obtained."
+    },
+    {
+      "url": "https://expert.study-inn.kz/media/attachments/2026/10/22/10--1-i.pdf",
+      "kind": "publisher-preview",
+      "grade": 10,
+      "observation": "Title/copyright: Тіл-Байрақ 10, 2019, authors match catalogue by names, part 1 ISBN 978-601-7832-91-9, 172 pages; first topic Еңбек нарығы 1–2; possessive/plural direction. No full TOC."
+    },
+    {
+      "url": "https://expert.study-inn.kz/media/attachments/2026/10/22/10--2-i.pdf",
+      "kind": "publisher-preview",
+      "grade": 10,
+      "observation": "Title/copyright: Тіл-Байрақ 10, 2019, part 2 ISBN 978-601-7832-92-6. Bibliography contradicts itself (174/172 pages), page count remains unresolved. First topic Сауда тарихы 1–2, adverb direction."
+    },
+    {
+      "url": "https://expert.study-inn.kz/media/attachments/2026/10/22/5--1-i.pdf",
+      "kind": "publisher-preview",
+      "grade": 5,
+      "observation": "Title/copyright: Бәйшешек 5, 2017, part 1, ISBN 978-601-7832-35-3, 132 pages, catalogue author names match. First topic Қазақ отбасының дәстүрлері, 1–2, singular possessive direction."
+    },
+    {
+      "url": "https://www.gov.kz/org/edu/press/article/details/98056?directionId=3599&lang=kk",
+      "kind": "individually-reconciled-observation",
+      "catalogueId": "216-00bbef7e6b08b7b2",
+      "grade": 11,
+      "observation": "Historical ministry index chunk 7 names humanities 2020 title and three authors matching this record, points to publisher 11-klass. Exact humanities language PDF not yet inspected. Not proof of current admission."
+    },
+    {
+      "url": "https://www.gov.kz/org/edu/press/article/details/98056?directionId=3599&lang=kk",
+      "kind": "individually-reconciled-observation",
+      "catalogueId": "216-0f4ecc1c30f9279f",
+      "grade": 11,
+      "observation": "Historical ministry index chunk 7 names humanities literature 2020, both parts, three matching authors and publisher links. Exact files not yet inspected."
+    },
+    {
+      "url": "https://free.atamura.kz/?mbdb_book=%d2%9b%d0%b0%d0%b7%d0%b0%d2%9b-%d1%82%d1%96%d0%bb%d1%96-%d2%9b%d0%b3%d0%b1-2",
+      "kind": "individually-reconciled-observation",
+      "catalogueId": "216-1507ecf226fa5c4b",
+      "grade": 11,
+      "observation": "Publisher page matches humanities grade 11 and all three authors; page does not independently establish year/ISBN. Permitted EPUB link exists; not downloaded; no TOC."
+    },
+    {
+      "url": "https://www.gov.kz/org/edu/press/article/details/98056?directionId=3599&lang=kk",
+      "kind": "individually-reconciled-observation",
+      "catalogueId": "216-28c5505d867d3060",
+      "grade": 11,
+      "observation": "Historical ministry index chunk 7 names STEM literature 2020, three matching authors and publisher link; no full structure inspected."
+    },
+    {
+      "url": "https://www.gov.kz/org/edu/press/article/details/98056?directionId=3599&lang=kk",
+      "kind": "individually-reconciled-observation",
+      "catalogueId": "216-520ef8019a74a0d4",
+      "grade": 11,
+      "observation": "Historical ministry index chunk 7 names STEM 2020 title with four matching authors and permitted publisher link https://mektep.kz/2a41. Exact file not yet inspected."
+    },
+    {
+      "url": "https://www.armanpv.com/_files/ugd/f18fa9_4387a93d061847bfbd2372c7679cef45.pdf",
+      "kind": "individually-reconciled-observation",
+      "catalogueId": "216-68b07a7bd32a31f6",
+      "grade": 11,
+      "observation": "2020 STEM literature, 112 pages ISBN 978-601-318-298-8. Catalogue track both is insufficient: humanities PDF is a DIFFERENT edition, 144 pages ISBN 978-601-318-288-9. Both three authors match. Keep separate candidates. Preface section names observed; contaminated/extraneous text appears in parsed biography; do not ingest narrative automatically."
+    },
+    {
+      "url": "https://www.gov.kz/org/edu/press/article/details/98056?directionId=3599&lang=kk",
+      "kind": "individually-reconciled-observation",
+      "catalogueId": "216-9378c0c47763de6f",
+      "grade": 11,
+      "observation": "Historical ministry index chunk 7 lists both humanities and STEM literature 2020 with same author names but separate publisher paths /blog/103-aza-debieti-14 and /blog/102-aza-debieti-13. Exact files/edition identity still unverified."
+    },
+    {
+      "url": "https://www.armanpv.com/_files/ugd/f18fa9_ecfdf098146a4f7bb2ca362b7b2aa3d4.pdf",
+      "kind": "individually-reconciled-observation",
+      "catalogueId": "216-9e3d66c7025abd30",
+      "grade": 11,
+      "observation": "Publisher PDF title/copyright: 2020, STEM grade 11, 144 pages, ISBN 978-601-318-295-7, three catalogue authors match. First section Қазақстан бүгінгі әлемде: Қазақстанның өткені мен келешегі; §1 Қазақ хандығының негізін қалаушылар; scientific style. Only initial pages, not full TOC. PDF text extraction corrupt in some runs; biography/history not ingested."
+    },
+    {
+      "url": "https://www.gov.kz/org/edu/press/article/details/98056?directionId=3599&lang=kk",
+      "kind": "individually-reconciled-observation",
+      "catalogueId": "216-c973ca513d497db4",
+      "grade": 11,
+      "observation": "Historical ministry index chunk 7 names STEM 2020 title with four matching authors and publisher link. Exact file not yet inspected."
+    },
+    {
+      "url": "https://mektep.kz/catalog/show/kazak_tili",
+      "kind": "individually-reconciled-observation",
+      "catalogueId": "216-df5b28782cb7ca4f",
+      "grade": 11,
+      "observation": "Publisher bibliography matches authors, 2020 humanities, 216 pages, ISBN 978-601-07-1455-7. Public EPUB linked at https://mektep.kz/0a51; EPUB not downloaded or parsed; no TOC obtained."
+    },
+    {
+      "url": "https://www.gov.kz/org/edu/press/article/details/98056?directionId=3599&lang=kk",
+      "kind": "individually-reconciled-observation",
+      "catalogueId": "216-f3dce8613fcb0a4b",
+      "grade": 11,
+      "observation": "Historical ministry index chunk 7 lists humanities literature 2020 with three matching authors. Catalogue says both: STEM applicability not confirmed by this observed row; no merge/expansion."
+    }
   ]
 }

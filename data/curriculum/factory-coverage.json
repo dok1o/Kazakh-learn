@@ -1,0 +1,524 @@
+{
+  "catalogueRecords": 91,
+  "confirmedPartialTextbooks": 5,
+  "fullTextbookStructures": 0,
+  "originalRunnablePassageLessons": 23,
+  "textbookLessons": 12,
+  "programScenarioLessons": 11,
+  "programSectionsWithLessons": 13,
+  "compactFoundationLessons": 106,
+  "compactFoundationsAreNotOriginalNarrativePassages": true,
+  "knowledgeUnits": 106,
+  "knowledgeCategories": 15,
+  "explicitNounParadigms": 106,
+  "distinctExercisePromptAnswers": 1106,
+  "exerciseTypes": [
+    "gap",
+    "harmony",
+    "case",
+    "affix",
+    "order",
+    "matching",
+    "vocabulary",
+    "error",
+    "plural",
+    "possessive",
+    "declension",
+    "tense",
+    "past",
+    "negative",
+    "question",
+    "comparison",
+    "numeral",
+    "derivation",
+    "pronoun",
+    "comprehension",
+    "dialogue"
+  ],
+  "catalogueRecordsWithIndividualSourceObservations": 16,
+  "fullYearRoutes": 0,
+  "humanApproved": 0,
+  "aiRequests": 0,
+  "reviewedAudioRecordings": 0,
+  "validation": "technical-and-property-tested; independent semantic/language/age/source review pending",
+  "audio": "Kazakh-only system voice capability gate; optional on-device authorised-recording cache (max5,20MB each), no system TTS waveform cache",
+  "ocr": "actual Kazakh PNG and raster PDF OCR plus edit-confirm-select25-start-reload tested at375/1280, zero external OCR requests",
+  "topics": [
+    {
+      "id": "tb11-p1-1",
+      "origin": "textbook",
+      "grade": 11,
+      "subject": "Қазақ тілі мен әдебиеті",
+      "bookId": "216-ru-11-2020-9",
+      "knowledgeIds": [
+        "homonyms",
+        "fact-opinion",
+        "public-speaking",
+        "spelling"
+      ],
+      "objectiveIds": [
+        "11.3.1.1",
+        "11.2.5.1",
+        "11.4.6.1"
+      ]
+    },
+    {
+      "id": "tb11-p1-5",
+      "origin": "textbook",
+      "grade": 11,
+      "subject": "Қазақ тілі мен әдебиеті",
+      "bookId": "216-ru-11-2020-9",
+      "knowledgeIds": [
+        "homonyms",
+        "argument-writing",
+        "fact-opinion"
+      ],
+      "objectiveIds": [
+        "11.3.1.1",
+        "11.4.2.1",
+        "11.2.5.1"
+      ]
+    },
+    {
+      "id": "tb11-p2-1",
+      "origin": "textbook",
+      "grade": 11,
+      "subject": "Қазақ тілі мен әдебиеті",
+      "bookId": "216-ru-11-2020-9",
+      "knowledgeIds": [
+        "converb",
+        "fact-opinion",
+        "public-speaking"
+      ],
+      "objectiveIds": [
+        "11.3.1.1",
+        "11.4.2.1",
+        "11.2.5.1"
+      ]
+    },
+    {
+      "id": "tb11-p2-5",
+      "origin": "textbook",
+      "grade": 11,
+      "subject": "Қазақ тілі мен әдебиеті",
+      "bookId": "216-ru-11-2020-9",
+      "knowledgeIds": [
+        "converb",
+        "fact-opinion",
+        "argument-writing"
+      ],
+      "objectiveIds": [
+        "11.3.1.1",
+        "11.4.2.1",
+        "11.2.5.1"
+      ]
+    },
+    {
+      "id": "tb11-p1-3",
+      "origin": "textbook",
+      "grade": 11,
+      "subject": "Қазақ тілі мен әдебиеті",
+      "bookId": "216-ru-11-2020-9",
+      "knowledgeIds": [
+        "homonyms",
+        "argument-writing",
+        "cultural-dialogue"
+      ],
+      "objectiveIds": [
+        "11.3.1.1",
+        "11.4.2.1",
+        "11.2.5.1"
+      ]
+    },
+    {
+      "id": "tb11-p2-3",
+      "origin": "textbook",
+      "grade": 11,
+      "subject": "Қазақ тілі мен әдебиеті",
+      "bookId": "216-ru-11-2020-9",
+      "knowledgeIds": [
+        "converb",
+        "argument-writing",
+        "fact-opinion"
+      ],
+      "objectiveIds": [
+        "11.3.1.1",
+        "11.4.2.1",
+        "11.2.5.1"
+      ]
+    },
+    {
+      "id": "bs6-p1-family",
+      "origin": "textbook",
+      "grade": 6,
+      "subject": "Қазақ тілі мен әдебиеті",
+      "bookId": "216-5b4c537c1d9f8fe5",
+      "knowledgeIds": [
+        "nouns",
+        "cultural-dialogue",
+        "sentence"
+      ],
+      "objectiveIds": []
+    },
+    {
+      "id": "bs6-p2-career",
+      "origin": "textbook",
+      "grade": 6,
+      "subject": "Қазақ тілі мен әдебиеті",
+      "bookId": "216-5b4c537c1d9f8fe5",
+      "knowledgeIds": [
+        "pronouns",
+        "sentence",
+        "cultural-dialogue"
+      ],
+      "objectiveIds": []
+    },
+    {
+      "id": "tb10-p1-labour",
+      "origin": "textbook",
+      "grade": 10,
+      "subject": "Қазақ тілі мен әдебиеті",
+      "bookId": "216-b4f09a1560060df1",
+      "knowledgeIds": [
+        "possessive",
+        "public-speaking",
+        "style"
+      ],
+      "objectiveIds": []
+    },
+    {
+      "id": "tb10-p2-trade",
+      "origin": "textbook",
+      "grade": 10,
+      "subject": "Қазақ тілі мен әдебиеті",
+      "bookId": "216-b4f09a1560060df1",
+      "knowledgeIds": [
+        "adverbs",
+        "style",
+        "public-speaking"
+      ],
+      "objectiveIds": []
+    },
+    {
+      "id": "bs5-p1-traditions",
+      "origin": "textbook",
+      "grade": 5,
+      "subject": "Қазақ тілі мен әдебиеті",
+      "bookId": "216-ru-5-2017-2",
+      "knowledgeIds": [
+        "possessive",
+        "cultural-dialogue",
+        "sentence"
+      ],
+      "objectiveIds": []
+    },
+    {
+      "id": "program11-g11-u02",
+      "origin": "official-program",
+      "grade": 11,
+      "subject": "Қазақ тілі мен әдебиеті",
+      "bookId": "399-annex84-11-nonkk",
+      "knowledgeIds": [
+        "fact-opinion",
+        "argument-writing",
+        "public-speaking"
+      ],
+      "objectiveIds": [
+        "11.3.1.1",
+        "11.4.2.1",
+        "11.2.5.1"
+      ]
+    },
+    {
+      "id": "program11-g11-u03",
+      "origin": "official-program",
+      "grade": 11,
+      "subject": "Қазақ тілі мен әдебиеті",
+      "bookId": "399-annex84-11-nonkk",
+      "knowledgeIds": [
+        "fact-opinion",
+        "argument-writing",
+        "public-speaking"
+      ],
+      "objectiveIds": [
+        "11.3.1.1",
+        "11.4.2.1",
+        "11.2.5.1"
+      ]
+    },
+    {
+      "id": "program11-g11-u04",
+      "origin": "official-program",
+      "grade": 11,
+      "subject": "Қазақ тілі мен әдебиеті",
+      "bookId": "399-annex84-11-nonkk",
+      "knowledgeIds": [
+        "fact-opinion",
+        "argument-writing",
+        "public-speaking"
+      ],
+      "objectiveIds": [
+        "11.3.1.1",
+        "11.4.2.1",
+        "11.2.5.1"
+      ]
+    },
+    {
+      "id": "program11-g11-u05",
+      "origin": "official-program",
+      "grade": 11,
+      "subject": "Қазақ тілі мен әдебиеті",
+      "bookId": "399-annex84-11-nonkk",
+      "knowledgeIds": [
+        "fact-opinion",
+        "argument-writing",
+        "public-speaking"
+      ],
+      "objectiveIds": [
+        "11.3.1.1",
+        "11.4.2.1",
+        "11.2.5.1"
+      ]
+    },
+    {
+      "id": "program11-g11-u06",
+      "origin": "official-program",
+      "grade": 11,
+      "subject": "Қазақ тілі мен әдебиеті",
+      "bookId": "399-annex84-11-nonkk",
+      "knowledgeIds": [
+        "fact-opinion",
+        "argument-writing",
+        "public-speaking"
+      ],
+      "objectiveIds": [
+        "11.3.1.1",
+        "11.4.2.1",
+        "11.2.5.1"
+      ]
+    },
+    {
+      "id": "program11-g11-u08",
+      "origin": "official-program",
+      "grade": 11,
+      "subject": "Қазақ тілі мен әдебиеті",
+      "bookId": "399-annex84-11-nonkk",
+      "knowledgeIds": [
+        "fact-opinion",
+        "argument-writing",
+        "public-speaking"
+      ],
+      "objectiveIds": [
+        "11.3.1.1",
+        "11.4.2.1",
+        "11.2.5.1"
+      ]
+    },
+    {
+      "id": "program11-g11-u09",
+      "origin": "official-program",
+      "grade": 11,
+      "subject": "Қазақ тілі мен әдебиеті",
+      "bookId": "399-annex84-11-nonkk",
+      "knowledgeIds": [
+        "fact-opinion",
+        "argument-writing",
+        "public-speaking"
+      ],
+      "objectiveIds": [
+        "11.3.1.1",
+        "11.4.2.1",
+        "11.2.5.1"
+      ]
+    },
+    {
+      "id": "program11-g11-u10",
+      "origin": "official-program",
+      "grade": 11,
+      "subject": "Қазақ тілі мен әдебиеті",
+      "bookId": "399-annex84-11-nonkk",
+      "knowledgeIds": [
+        "fact-opinion",
+        "argument-writing",
+        "public-speaking"
+      ],
+      "objectiveIds": [
+        "11.3.1.1",
+        "11.4.2.1",
+        "11.2.5.1"
+      ]
+    },
+    {
+      "id": "program11-g11-u11",
+      "origin": "official-program",
+      "grade": 11,
+      "subject": "Қазақ тілі мен әдебиеті",
+      "bookId": "399-annex84-11-nonkk",
+      "knowledgeIds": [
+        "fact-opinion",
+        "argument-writing",
+        "public-speaking"
+      ],
+      "objectiveIds": [
+        "11.3.1.1",
+        "11.4.2.1",
+        "11.2.5.1"
+      ]
+    },
+    {
+      "id": "program11-g11-u12",
+      "origin": "official-program",
+      "grade": 11,
+      "subject": "Қазақ тілі мен әдебиеті",
+      "bookId": "399-annex84-11-nonkk",
+      "knowledgeIds": [
+        "fact-opinion",
+        "argument-writing",
+        "public-speaking"
+      ],
+      "objectiveIds": [
+        "11.3.1.1",
+        "11.4.2.1",
+        "11.2.5.1"
+      ]
+    },
+    {
+      "id": "program11-g11-u13",
+      "origin": "official-program",
+      "grade": 11,
+      "subject": "Қазақ тілі мен әдебиеті",
+      "bookId": "399-annex84-11-nonkk",
+      "knowledgeIds": [
+        "fact-opinion",
+        "argument-writing",
+        "public-speaking"
+      ],
+      "objectiveIds": [
+        "11.3.1.1",
+        "11.4.2.1",
+        "11.2.5.1"
+      ]
+    },
+    {
+      "id": "arman11-stem-founders",
+      "origin": "textbook",
+      "grade": 11,
+      "subject": "Қазақ тілі",
+      "bookId": "216-9e3d66c7025abd30",
+      "knowledgeIds": [
+        "scientific-style",
+        "source-check",
+        "summary"
+      ],
+      "objectiveIds": []
+    }
+  ],
+  "foundationIds": [
+    "vowel-harmony",
+    "spelling",
+    "affix-choice",
+    "locative",
+    "cases",
+    "homonyms",
+    "word-formation",
+    "sentence",
+    "punctuation",
+    "style",
+    "converb",
+    "fact-opinion",
+    "argument-writing",
+    "public-speaking",
+    "literary-response",
+    "cultural-dialogue",
+    "pronouns",
+    "nouns",
+    "possessive",
+    "adverbs",
+    "open-vowels",
+    "close-vowels",
+    "rounded-vowels",
+    "voiceless",
+    "voiced",
+    "sonorants",
+    "syllables",
+    "stress",
+    "proper-names",
+    "question-particle",
+    "negative-suffix",
+    "conjunction-da",
+    "compound-words",
+    "paired-words",
+    "root-suffix",
+    "suffix-order",
+    "genitive",
+    "accusative",
+    "dative",
+    "ablative",
+    "instrumental",
+    "possessive-third",
+    "possessive-cases",
+    "personal-endings",
+    "adjectives",
+    "relative-adjectives",
+    "comparatives",
+    "cardinals",
+    "ordinals",
+    "collectives",
+    "distributives",
+    "interrogative-pronouns",
+    "demonstratives",
+    "reflexives",
+    "imperatives",
+    "conditional",
+    "past-tense",
+    "continuous-present",
+    "participles",
+    "infinitive",
+    "postpositions",
+    "conjunctions",
+    "interjections",
+    "subject",
+    "predicate",
+    "attribute",
+    "object",
+    "adverbial",
+    "homogeneous",
+    "address",
+    "parenthesis",
+    "nominal-dash",
+    "direct-speech",
+    "causal-clause",
+    "conditional-clause",
+    "synonyms",
+    "antonyms",
+    "polysemy",
+    "figurative",
+    "idioms",
+    "terms",
+    "register",
+    "scientific-style",
+    "official-style",
+    "text-theme",
+    "main-idea",
+    "paragraph",
+    "outline",
+    "summary",
+    "evidence",
+    "source-check",
+    "inference",
+    "essay-thesis",
+    "counterargument",
+    "editing",
+    "paraphrase",
+    "dialogue-turns",
+    "interview",
+    "presentation",
+    "listening-purpose",
+    "listening-notes",
+    "narrator",
+    "character-evidence",
+    "simile",
+    "metaphor",
+    "plot"
+  ]
+}

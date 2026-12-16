@@ -18,10 +18,16 @@
       "executableBookLessons": 0,
       "fullYearRoutes": 0,
       "permittedCovers": 0,
-      "searchHistory": [],
-      "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
+      "searchHistory": [
+        {
+          "method": "individually reconciled observed publisher/ministry metadata",
+          "source": "https://www.gov.kz/org/edu/press/article/details/98056?directionId=3599&lang=kk",
+          "result": "Historical ministry index chunk 7 names humanities 2020 title and three authors matching this record, points to publisher 11-klass. Exact humanities language PDF not yet inspected. Not proof of current admission."
+        }
+      ],
+      "blocker": "Historical ministry index chunk 7 names humanities 2020 title and three authors matching this record, points to publisher 11-klass. Exact humanities language PDF not yet inspected. Not proof of current admission. No executable exact-book lesson added in this pass.",
       "fallback": "request-topic-title-or-private-reviewed-toc",
-      "sourceFound": null,
+      "sourceFound": true,
       "editionConfirmed": false,
       "structureStatus": "not-obtained",
       "methodicalReview": "no-lesson-yet"
@@ -46,10 +52,16 @@
       "executableBookLessons": 0,
       "fullYearRoutes": 0,
       "permittedCovers": 0,
-      "searchHistory": [],
-      "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
+      "searchHistory": [
+        {
+          "method": "individually reconciled observed publisher/ministry metadata",
+          "source": "https://www.gov.kz/org/edu/press/article/details/98056?directionId=3599&lang=kk",
+          "result": "Historical ministry index chunk 7 names humanities literature 2020, both parts, three matching authors and publisher links. Exact files not yet inspected."
+        }
+      ],
+      "blocker": "Historical ministry index chunk 7 names humanities literature 2020, both parts, three matching authors and publisher links. Exact files not yet inspected. No executable exact-book lesson added in this pass.",
       "fallback": "request-topic-title-or-private-reviewed-toc",
-      "sourceFound": null,
+      "sourceFound": true,
       "editionConfirmed": false,
       "structureStatus": "not-obtained",
       "methodicalReview": "no-lesson-yet"
@@ -71,10 +83,16 @@
       "executableBookLessons": 0,
       "fullYearRoutes": 0,
       "permittedCovers": 0,
-      "searchHistory": [],
-      "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
+      "searchHistory": [
+        {
+          "method": "individually reconciled observed publisher/ministry metadata",
+          "source": "https://free.atamura.kz/?mbdb_book=%d2%9b%d0%b0%d0%b7%d0%b0%d2%9b-%d1%82%d1%96%d0%bb%d1%96-%d2%9b%d0%b3%d0%b1-2",
+          "result": "Publisher page matches humanities grade 11 and all three authors; page does not independently establish year/ISBN. Permitted EPUB link exists; not downloaded; no TOC."
+        }
+      ],
+      "blocker": "Publisher page matches humanities grade 11 and all three authors; page does not independently establish year/ISBN. Permitted EPUB link exists; not downloaded; no TOC. No executable exact-book lesson added in this pass.",
       "fallback": "request-topic-title-or-private-reviewed-toc",
-      "sourceFound": null,
+      "sourceFound": true,
       "editionConfirmed": false,
       "structureStatus": "not-obtained",
       "methodicalReview": "no-lesson-yet"
@@ -96,10 +114,16 @@
       "executableBookLessons": 0,
       "fullYearRoutes": 0,
       "permittedCovers": 0,
-      "searchHistory": [],
-      "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
+      "searchHistory": [
+        {
+          "method": "individually reconciled observed publisher/ministry metadata",
+          "source": "https://www.gov.kz/org/edu/press/article/details/98056?directionId=3599&lang=kk",
+          "result": "Historical ministry index chunk 7 names STEM literature 2020, three matching authors and publisher link; no full structure inspected."
+        }
+      ],
+      "blocker": "Historical ministry index chunk 7 names STEM literature 2020, three matching authors and publisher link; no full structure inspected. No executable exact-book lesson added in this pass.",
       "fallback": "request-topic-title-or-private-reviewed-toc",
-      "sourceFound": null,
+      "sourceFound": true,
       "editionConfirmed": false,
       "structureStatus": "not-obtained",
       "methodicalReview": "no-lesson-yet"
@@ -121,10 +145,16 @@
       "executableBookLessons": 0,
       "fullYearRoutes": 0,
       "permittedCovers": 0,
-      "searchHistory": [],
-      "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
+      "searchHistory": [
+        {
+          "method": "individually reconciled observed publisher/ministry metadata",
+          "source": "https://www.gov.kz/org/edu/press/article/details/98056?directionId=3599&lang=kk",
+          "result": "Historical ministry index chunk 7 names STEM 2020 title with four matching authors and permitted publisher link https://mektep.kz/2a41. Exact file not yet inspected."
+        }
+      ],
+      "blocker": "Historical ministry index chunk 7 names STEM 2020 title with four matching authors and permitted publisher link https://mektep.kz/2a41. Exact file not yet inspected. No executable exact-book lesson added in this pass.",
       "fallback": "request-topic-title-or-private-reviewed-toc",
-      "sourceFound": null,
+      "sourceFound": true,
       "editionConfirmed": false,
       "structureStatus": "not-obtained",
       "methodicalReview": "no-lesson-yet"
@@ -146,10 +176,16 @@
       "executableBookLessons": 0,
       "fullYearRoutes": 0,
       "permittedCovers": 0,
-      "searchHistory": [],
-      "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
+      "searchHistory": [
+        {
+          "method": "individually reconciled observed publisher/ministry metadata",
+          "source": "https://www.armanpv.com/_files/ugd/f18fa9_4387a93d061847bfbd2372c7679cef45.pdf",
+          "result": "2020 STEM literature, 112 pages ISBN 978-601-318-298-8. Catalogue track both is insufficient: humanities PDF is a DIFFERENT edition, 144 pages ISBN 978-601-318-288-9. Both three authors match. Keep separate candidates. Preface section names observed; contaminated/extraneous text appears in parsed biography; do not ingest narrative automatically."
+        }
+      ],
+      "blocker": "2020 STEM literature, 112 pages ISBN 978-601-318-298-8. Catalogue track both is insufficient: humanities PDF is a DIFFERENT edition, 144 pages ISBN 978-601-318-288-9. Both three authors match. Keep separate candidates. Preface section names observed; contaminated/extraneous text appears in parsed biography; do not ingest narrative automatically. No executable exact-book lesson added in this pass.",
       "fallback": "request-topic-title-or-private-reviewed-toc",
-      "sourceFound": null,
+      "sourceFound": true,
       "editionConfirmed": false,
       "structureStatus": "not-obtained",
       "methodicalReview": "no-lesson-yet"
@@ -171,10 +207,16 @@
       "executableBookLessons": 0,
       "fullYearRoutes": 0,
       "permittedCovers": 0,
-      "searchHistory": [],
-      "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
+      "searchHistory": [
+        {
+          "method": "individually reconciled observed publisher/ministry metadata",
+          "source": "https://www.gov.kz/org/edu/press/article/details/98056?directionId=3599&lang=kk",
+          "result": "Historical ministry index chunk 7 lists both humanities and STEM literature 2020 with same author names but separate publisher paths /blog/103-aza-debieti-14 and /blog/102-aza-debieti-13. Exact files/edition identity still unverified."
+        }
+      ],
+      "blocker": "Historical ministry index chunk 7 lists both humanities and STEM literature 2020 with same author names but separate publisher paths /blog/103-aza-debieti-14 and /blog/102-aza-debieti-13. Exact files/edition identity still unverified. No executable exact-book lesson added in this pass.",
       "fallback": "request-topic-title-or-private-reviewed-toc",
-      "sourceFound": null,
+      "sourceFound": true,
       "editionConfirmed": false,
       "structureStatus": "not-obtained",
       "methodicalReview": "no-lesson-yet"
@@ -191,18 +233,33 @@
       "admissionEvidence": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
       "reconciliation": "full-current-decree-comparison-outstanding",
       "verifiedStructures": 0,
-      "verifiedTopics": 0,
+      "verifiedTopics": 1,
       "objectiveMappings": 0,
-      "executableBookLessons": 0,
+      "executableBookLessons": 1,
       "fullYearRoutes": 0,
       "permittedCovers": 0,
-      "searchHistory": [],
-      "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
+      "searchHistory": [
+        {
+          "method": "individually reconciled observed publisher/ministry metadata",
+          "source": "https://www.armanpv.com/_files/ugd/f18fa9_ecfdf098146a4f7bb2ca362b7b2aa3d4.pdf",
+          "result": "Publisher PDF title/copyright: 2020, STEM grade 11, 144 pages, ISBN 978-601-318-295-7, three catalogue authors match. First section Қазақстан бүгінгі әлемде: Қазақстанның өткені мен келешегі; §1 Қазақ хандығының негізін қалаушылар; scientific style. Only initial pages, not full TOC. PDF text extraction corrupt in some runs; biography/history not ingested."
+        }
+      ],
+      "blocker": "Only initial headings, not a full TOC. No full-year pacing or human methodological approval.",
       "fallback": "request-topic-title-or-private-reviewed-toc",
-      "sourceFound": null,
-      "editionConfirmed": false,
-      "structureStatus": "not-obtained",
-      "methodicalReview": "no-lesson-yet"
+      "sourceFound": true,
+      "editionConfirmed": true,
+      "structureStatus": "partial-confirmed-headings",
+      "methodicalReview": "pending",
+      "confirmedPartialStructures": 1,
+      "sources": [
+        {
+          "part": 1,
+          "pages": 144,
+          "isbn": "978-601-318-295-7",
+          "source": "https://www.armanpv.com/_files/ugd/f18fa9_ecfdf098146a4f7bb2ca362b7b2aa3d4.pdf"
+        }
+      ]
     },
     {
       "textbookId": "216-c973ca513d497db4",
@@ -221,10 +278,16 @@
       "executableBookLessons": 0,
       "fullYearRoutes": 0,
       "permittedCovers": 0,
-      "searchHistory": [],
-      "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
+      "searchHistory": [
+        {
+          "method": "individually reconciled observed publisher/ministry metadata",
+          "source": "https://www.gov.kz/org/edu/press/article/details/98056?directionId=3599&lang=kk",
+          "result": "Historical ministry index chunk 7 names STEM 2020 title with four matching authors and publisher link. Exact file not yet inspected."
+        }
+      ],
+      "blocker": "Historical ministry index chunk 7 names STEM 2020 title with four matching authors and publisher link. Exact file not yet inspected. No executable exact-book lesson added in this pass.",
       "fallback": "request-topic-title-or-private-reviewed-toc",
-      "sourceFound": null,
+      "sourceFound": true,
       "editionConfirmed": false,
       "structureStatus": "not-obtained",
       "methodicalReview": "no-lesson-yet"
@@ -246,10 +309,16 @@
       "executableBookLessons": 0,
       "fullYearRoutes": 0,
       "permittedCovers": 0,
-      "searchHistory": [],
-      "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
+      "searchHistory": [
+        {
+          "method": "individually reconciled observed publisher/ministry metadata",
+          "source": "https://mektep.kz/catalog/show/kazak_tili",
+          "result": "Publisher bibliography matches authors, 2020 humanities, 216 pages, ISBN 978-601-07-1455-7. Public EPUB linked at https://mektep.kz/0a51; EPUB not downloaded or parsed; no TOC obtained."
+        }
+      ],
+      "blocker": "Publisher bibliography matches authors, 2020 humanities, 216 pages, ISBN 978-601-07-1455-7. Public EPUB linked at https://mektep.kz/0a51; EPUB not downloaded or parsed; no TOC obtained. No executable exact-book lesson added in this pass.",
       "fallback": "request-topic-title-or-private-reviewed-toc",
-      "sourceFound": null,
+      "sourceFound": true,
       "editionConfirmed": false,
       "structureStatus": "not-obtained",
       "methodicalReview": "no-lesson-yet"
@@ -271,10 +340,16 @@
       "executableBookLessons": 0,
       "fullYearRoutes": 0,
       "permittedCovers": 0,
-      "searchHistory": [],
-      "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
+      "searchHistory": [
+        {
+          "method": "individually reconciled observed publisher/ministry metadata",
+          "source": "https://www.gov.kz/org/edu/press/article/details/98056?directionId=3599&lang=kk",
+          "result": "Historical ministry index chunk 7 lists humanities literature 2020 with three matching authors. Catalogue says both: STEM applicability not confirmed by this observed row; no merge/expansion."
+        }
+      ],
+      "blocker": "Historical ministry index chunk 7 lists humanities literature 2020 with three matching authors. Catalogue says both: STEM applicability not confirmed by this observed row; no merge/expansion. No executable exact-book lesson added in this pass.",
       "fallback": "request-topic-title-or-private-reviewed-toc",
-      "sourceFound": null,
+      "sourceFound": true,
       "editionConfirmed": false,
       "structureStatus": "not-obtained",
       "methodicalReview": "no-lesson-yet"
@@ -354,12 +429,15 @@
       "permittedCovers": 0,
       "searchHistory": [
         {
-          "method": "public publisher pages and PDF text preview",
-          "result": "bibliography and initial headings confirmed; not full TOC",
-          "browserAttempt": "Chromium navigation ERR_CONNECTION_CLOSED; text preview available"
+          "method": "public publisher page and PDF text preview",
+          "result": "title/copyright/initial heading reviewed; no full-text copying",
+          "sources": [
+            "https://expert.study-inn.kz/media/attachments/2026/10/22/11--1-i.pdf",
+            "https://expert.study-inn.kz/media/attachments/2026/10/22/11--2-i.pdf"
+          ]
         }
       ],
-      "blocker": "Full-year structure unavailable; native/methodological review pending. Lessons are original TIL, not copied textbook material.",
+      "blocker": "Only initial headings, not a full TOC. No full-year pacing or human methodological approval.",
       "fallback": "explicit-official-program-not-book-toc",
       "sourceFound": true,
       "editionConfirmed": true,
@@ -571,18 +649,42 @@
       "admissionEvidence": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
       "reconciliation": "full-current-decree-comparison-outstanding",
       "verifiedStructures": 0,
-      "verifiedTopics": 0,
+      "verifiedTopics": 2,
       "objectiveMappings": 0,
-      "executableBookLessons": 0,
+      "executableBookLessons": 2,
       "fullYearRoutes": 0,
       "permittedCovers": 0,
-      "searchHistory": [],
-      "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
+      "searchHistory": [
+        {
+          "method": "public publisher page and PDF text preview",
+          "result": "title/copyright/initial heading reviewed; no full-text copying",
+          "sources": [
+            "https://expert.study-inn.kz/media/attachments/2026/10/22/10--1-i.pdf",
+            "https://expert.study-inn.kz/media/attachments/2026/10/22/10--2-i.pdf"
+          ]
+        }
+      ],
+      "blocker": "Only initial headings, not a full TOC. No full-year pacing or human methodological approval.",
       "fallback": "request-topic-title-or-private-reviewed-toc",
-      "sourceFound": null,
-      "editionConfirmed": false,
-      "structureStatus": "not-obtained",
-      "methodicalReview": "no-lesson-yet"
+      "sourceFound": true,
+      "editionConfirmed": true,
+      "structureStatus": "partial-confirmed-headings",
+      "methodicalReview": "pending",
+      "confirmedPartialStructures": 1,
+      "sources": [
+        {
+          "part": 1,
+          "pages": 172,
+          "isbn": "978-601-7832-91-9",
+          "source": "https://expert.study-inn.kz/media/attachments/2026/10/22/10--1-i.pdf"
+        },
+        {
+          "part": 2,
+          "pages": null,
+          "isbn": "978-601-7832-92-6",
+          "source": "https://expert.study-inn.kz/media/attachments/2026/10/22/10--2-i.pdf"
+        }
+      ]
     },
     {
       "textbookId": "216-cb3b92c95068b284",
@@ -1651,12 +1753,15 @@
       "permittedCovers": 0,
       "searchHistory": [
         {
-          "method": "public publisher pages and PDF text preview",
-          "result": "bibliography and initial headings confirmed; not full TOC",
-          "browserAttempt": "Chromium navigation ERR_CONNECTION_CLOSED; text preview available"
+          "method": "public publisher page and PDF text preview",
+          "result": "title/copyright/initial heading reviewed; no full-text copying",
+          "sources": [
+            "https://expert.study-inn.kz/media/attachments/2026/10/22/6--1-i.pdf",
+            "https://expert.study-inn.kz/media/attachments/2026/10/22/6--2-i.pdf"
+          ]
         }
       ],
-      "blocker": "Full-year structure unavailable; native/methodological review pending. Lessons are original TIL, not copied textbook material.",
+      "blocker": "Only initial headings, not a full TOC. No full-year pacing or human methodological approval.",
       "fallback": "request-topic-title-or-private-reviewed-toc",
       "sourceFound": true,
       "editionConfirmed": true,
@@ -1993,18 +2098,35 @@
       "admissionEvidence": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
       "reconciliation": "full-current-decree-comparison-outstanding",
       "verifiedStructures": 0,
-      "verifiedTopics": 0,
+      "verifiedTopics": 1,
       "objectiveMappings": 0,
-      "executableBookLessons": 0,
+      "executableBookLessons": 1,
       "fullYearRoutes": 0,
       "permittedCovers": 0,
-      "searchHistory": [],
-      "blocker": "No exact-edition TOC extracted and checked. Publisher-level research is recorded separately; it is not a per-book search.",
+      "searchHistory": [
+        {
+          "method": "public publisher page and PDF text preview",
+          "result": "title/copyright/initial heading reviewed; no full-text copying",
+          "sources": [
+            "https://expert.study-inn.kz/media/attachments/2026/10/22/5--1-i.pdf"
+          ]
+        }
+      ],
+      "blocker": "Only initial headings, not a full TOC. No full-year pacing or human methodological approval.",
       "fallback": "request-topic-title-or-private-reviewed-toc",
-      "sourceFound": null,
-      "editionConfirmed": false,
-      "structureStatus": "not-obtained",
-      "methodicalReview": "no-lesson-yet"
+      "sourceFound": true,
+      "editionConfirmed": true,
+      "structureStatus": "partial-confirmed-headings",
+      "methodicalReview": "pending",
+      "confirmedPartialStructures": 1,
+      "sources": [
+        {
+          "part": 1,
+          "pages": 132,
+          "isbn": "978-601-7832-35-3",
+          "source": "https://expert.study-inn.kz/media/attachments/2026/10/22/5--1-i.pdf"
+        }
+      ]
     },
     {
       "textbookId": "216-1823b7f0ee02adcb",
@@ -2398,22 +2520,49 @@
     }
   ],
   "learningSummary": {
-    "confirmedPartialTextbooks": 2,
+    "catalogueRecords": 91,
+    "confirmedPartialTextbooks": 5,
     "fullTextbookStructures": 0,
-    "originalRunnableLessons": 8,
-    "classes": [
-      6,
-      11
+    "originalRunnablePassageLessons": 23,
+    "textbookLessons": 12,
+    "programScenarioLessons": 11,
+    "programSectionsWithLessons": 13,
+    "compactFoundationLessons": 106,
+    "compactFoundationsAreNotOriginalNarrativePassages": true,
+    "knowledgeUnits": 106,
+    "knowledgeCategories": 15,
+    "explicitNounParadigms": 106,
+    "distinctExercisePromptAnswers": 1106,
+    "exerciseTypes": [
+      "gap",
+      "harmony",
+      "case",
+      "affix",
+      "order",
+      "matching",
+      "vocabulary",
+      "error",
+      "plural",
+      "possessive",
+      "declension",
+      "tense",
+      "past",
+      "negative",
+      "question",
+      "comparison",
+      "numeral",
+      "derivation",
+      "pronoun",
+      "comprehension",
+      "dialogue"
     ],
-    "officialObjectiveCodes": [
-      "11.3.1.1",
-      "11.2.5.1",
-      "11.4.6.1",
-      "11.4.2.1"
-    ],
-    "scriptTemplateTypes": 8,
-    "scriptVariants": 96,
+    "catalogueRecordsWithIndividualSourceObservations": 16,
     "fullYearRoutes": 0,
-    "reviewStatus": "pending"
+    "humanApproved": 0,
+    "aiRequests": 0,
+    "reviewedAudioRecordings": 0,
+    "validation": "technical-and-property-tested; independent semantic/language/age/source review pending",
+    "audio": "Kazakh-only system voice capability gate; optional on-device authorised-recording cache (max5,20MB each), no system TTS waveform cache",
+    "ocr": "actual Kazakh PNG and raster PDF OCR plus edit-confirm-select25-start-reload tested at375/1280, zero external OCR requests"
   }
 }

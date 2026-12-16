@@ -1,0 +1,23 @@
+[
+  {
+    "id": "publisher-kokzhiek-8-2020-isbn-9786017832629",
+    "title": "Қазақ тілі мен әдебиеті. Бәйтерек",
+    "grade": 8,
+    "medium": "non-kk",
+    "publisher": "Көкжиек-Горизонт",
+    "year": 2020,
+    "edition": "2-басылымы, өңделген",
+    "authors": ["Ф. Ш. Оразбаева", "Ж. Т. Дәулетбекова", "Р. С. Рахметова", "А. Қ. Рауандина", "Қ. С. Жайлаубаева"],
+    "part": 1,
+    "pages": 144,
+    "isbn": "978-601-7832-62-9",
+    "source": "https://expert.study-inn.kz/media/attachments/2026/10/22/8--1-i.pdf",
+    "relatedCatalogueId": "216-5d859771fa79c6b1",
+    "relationship": "different-edition-do-not-merge",
+    "officialAdmission": "not-reconciled",
+    "evidence": "Title and copyright pages inspected. Title says Бәйтерек, bibliography line says Бәйшешек; keep discrepancy for review.",
+    "initialStructure": [{"section":"Білім. Ғылым. Инновация","title":"Мен армандайтын мектеп","lessonNumbers":[1,2],"grammar":"Болжалды сан есім","page":null}],
+    "tocCoverage": "partial-initial-heading-only",
+    "methodicalStatus": "pending-review"
+  }
+]
