@@ -117,9 +117,11 @@ export default function SchoolLearning({ bookId }: { bookId: string }) {
     );
   const chosen = available.find((l) => l.id === saved.lessonId);
   const exact = !!edition;
+  const originalCourse = /^til-original-grade-(?:[1-9]|10|11)$/.test(bookId);
   const programEligible = route.textbookIds.includes(bookId);
   const lesson =
     exact ||
+    originalCourse ||
     (mode === "program" && programEligible) ||
     mode === "private" ||
     draft.trim()
@@ -153,7 +155,19 @@ export default function SchoolLearning({ bookId }: { bookId: string }) {
         6,
       )
     : [];
-  const exercises = schoolScript(saved.seed);
+  const exercises = lesson?.teaching ? [] : schoolScript(saved.seed);
+  const vocabularyQuestions = lesson?.teaching
+    ? lesson.vocabulary.map(([term, meaning], i) => ({
+        id: `${lesson.id}-vocabulary-${i}`,
+        prompt: `«${term}» сөзінің осы сөздіктегі мағынасын таңда.`,
+        choices: [
+          meaning,
+          ...lesson.vocabulary.filter((_, j) => i !== j).map(([, m]) => m),
+        ],
+        answer: meaning,
+        explanation: `${term} — ${meaning}. Сөзді мәтіндегі қолданысымен салыстыр.`,
+      }))
+    : [];
   const answer = (id: string, value: string) => {
     setSaved((s) => ({ ...s, answers: { ...s.answers, [id]: value } }));
     setChecked(false);
@@ -170,6 +184,7 @@ export default function SchoolLearning({ bookId }: { bookId: string }) {
     ? [
         ...lesson.questions.map((q, i) => ({ ...q, id: `${lesson.id}-q${i}` })),
         ...exercises,
+        ...vocabularyQuestions,
       ]
     : [];
   const correct = allQuestions.filter(
@@ -190,42 +205,69 @@ export default function SchoolLearning({ bookId }: { bookId: string }) {
         вызывается. Ответы и работы сохраняются только в этом браузере. Открытые
         задания не получают автоматическую оценку владения языком.
       </p>
-      <div className="flex flex-wrap gap-4 mt-4">
-        <button
-          type="button"
-          className="underline py-3"
-          aria-pressed={mode === "book"}
-          onClick={() => {
-            setMode("book");
-            open("");
-          }}
-        >
-          По учебнику
-        </button>
-        <button
-          type="button"
-          className="underline py-3"
-          aria-pressed={mode === "program"}
-          onClick={() => {
-            setMode("program");
-            open("");
-          }}
-        >
-          По государственной программе
-        </button>
-        <button
-          type="button"
-          className="underline py-3"
-          aria-pressed={mode === "private"}
-          onClick={() => {
-            setMode("private");
-            open("");
-          }}
-        >
-          Моё оглавление / программа учителя
-        </button>
-      </div>
-      {mode === "book" &&
+      {originalCourse && (
+        <div className="mt-5">
+          <p className="notice">
+            TIL авторлық қосымша курс · Не официальная годовая программа и не
+            оглавление учебника · Original supplementary course, editorial grade
+            placement; human review pending.
+          </p>
+          <label className="field mt-3">
+            TIL · Тақырып / Тема / Topic
+            <select
+              aria-label="TIL original course topic"
+              value={saved.lessonId}
+              onChange={(e) => open(e.target.value)}
+            >
+              <option value="">Таңдаңыз / Выберите / Choose</option>
+              {available.map((l) => (
+                <option key={l.id} value={l.id}>
+                  {l.title}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
+      )}
+      {!originalCourse && (
+        <div className="flex flex-wrap gap-4 mt-4">
+          <button
+            type="button"
+            className="underline py-3"
+            aria-pressed={mode === "book"}
+            onClick={() => {
+              setMode("book");
+              open("");
+            }}
+          >
+            По учебнику
+          </button>
+          <button
+            type="button"
+            className="underline py-3"
+            aria-pressed={mode === "program"}
+            onClick={() => {
+              setMode("program");
+              open("");
+            }}
+          >
+            По государственной программе
+          </button>
+          <button
+            type="button"
+            className="underline py-3"
+            aria-pressed={mode === "private"}
+            onClick={() => {
+              setMode("private");
+              open("");
+            }}
+          >
+            Моё оглавление / программа учителя
+          </button>
+        </div>
+      )}
+      {!originalCourse &&
+        mode === "book" &&
         (exact ? (
           <>
             <p>
@@ -511,13 +553,15 @@ export default function SchoolLearning({ bookId }: { bookId: string }) {
           aria-label="Открытый школьный урок"
         >
           <p className="eyebrow">
-            {mode === "program"
-              ? "МАРШРУТ ПО ПРОГРАММЕ"
-              : mode === "book"
-                ? "ТЕМЫ УЧЕБНИКА · ЧАСТИЧНЫЙ МАРШРУТ"
-                : saved.privateOrigin === "teacher"
-                  ? "ПЛАН ПРЕПОДАВАТЕЛЯ — ЛОКАЛЬНЫЙ"
-                  : "ЛИЧНЫЙ ВЫБОР МАТЕРИАЛА"}{" "}
+            {originalCourse
+              ? "TIL · АВТОРЛЫҚ ҚОСЫМША КУРС"
+              : mode === "program"
+                ? "МАРШРУТ ПО ПРОГРАММЕ"
+                : mode === "book"
+                  ? "ТЕМЫ УЧЕБНИКА · ЧАСТИЧНЫЙ МАРШРУТ"
+                  : saved.privateOrigin === "teacher"
+                    ? "ПЛАН ПРЕПОДАВАТЕЛЯ — ЛОКАЛЬНЫЙ"
+                    : "ЛИЧНЫЙ ВЫБОР МАТЕРИАЛА"}{" "}
             · 35–45 МИНУТ
           </p>
           <h4 className="text-2xl mt-3">{lesson.title}</h4>
@@ -535,9 +579,11 @@ export default function SchoolLearning({ bookId }: { bookId: string }) {
               target="_blank"
               rel="noreferrer"
             >
-              {lesson.bookId === route.id
-                ? "Название раздела: официальная программа"
-                : "Заголовок и диапазон уроков: PDF издателя"}
+              {lesson.teaching
+                ? "TIL авторлық материалы · original source repository"
+                : lesson.bookId === route.id
+                  ? "Название раздела: официальная программа"
+                  : "Заголовок и диапазон уроков: PDF издателя"}
             </a>
             <p>
               Ниже — авторское сопоставление с целями программы, ожидающее
@@ -546,8 +592,10 @@ export default function SchoolLearning({ bookId }: { bookId: string }) {
             <ul>
               {lesson.learningGoals.map((g) => (
                 <li key={g}>
-                  {g} — по введению раздела издателя; код госпрограммы ещё не
-                  сопоставлен.
+                  {g}{" "}
+                  {lesson.teaching
+                    ? "— TIL авторлық мақсаты; мемлекеттік код берілмеген."
+                    : "— по введению раздела издателя; код госпрограммы ещё не сопоставлен."}
                 </li>
               ))}
               {objectiveList.map((o) => (
@@ -557,6 +605,25 @@ export default function SchoolLearning({ bookId }: { bookId: string }) {
               ))}
             </ul>
           </details>
+          {lesson.teaching && (
+            <section
+              className="mt-5 space-y-3"
+              aria-label="TIL lesson introduction"
+            >
+              <p>{lesson.teaching.introduction}</p>
+              <ol className="list-decimal pl-5">
+                {lesson.teaching.stages.map((x) => (
+                  <li key={x}>{x}</li>
+                ))}
+              </ol>
+              <p className="content-note">
+                Тірек білім / Recommended supports:{" "}
+                {lesson.teaching.prerequisites.join(", ") ||
+                  "Алдыңғы сабақ міндетті емес"}
+                . Бұл — ұсыныс, бастауға шектеу емес.
+              </p>
+            </section>
+          )}
           <h5 className="text-xl font-semibold mt-5">
             1. Мақсат пен тірек сөздер
           </h5>
@@ -576,7 +643,25 @@ export default function SchoolLearning({ bookId }: { bookId: string }) {
           <h5 className="text-xl font-semibold mt-5">2. Оқылым</h5>
           <p className="mt-3 leading-relaxed">{lesson.text}</p>
           <h5 className="text-xl font-semibold mt-5">3. Тілдік бағдар</h5>
-          <p>{lesson.grammar}</p>
+          <p>{lesson.teaching?.theory ?? lesson.grammar}</p>
+          {lesson.teaching && (
+            <div className="mt-3">
+              <h6 className="font-semibold">Үлгілер мен жиі қателер</h6>
+              <ul>
+                {lesson.teaching.examples.map((x) => (
+                  <li key={x}>{x}</li>
+                ))}
+              </ul>
+              <details className="mt-3">
+                <summary>Қатені түсіну</summary>
+                <ul>
+                  {lesson.teaching.pitfalls.map((x) => (
+                    <li key={x}>{x}</li>
+                  ))}
+                </ul>
+              </details>
+            </div>
+          )}
           <h5 className="text-xl font-semibold mt-5">
             4. Диалог және тыңдалымға дайындық
           </h5>
@@ -673,24 +758,37 @@ export default function SchoolLearning({ bookId }: { bookId: string }) {
             <summary>Үлгі және өзін-өзі бағалау</summary>
             <p>{lesson.model}</p>
             <ul>
-              <li>Нақты тезис пен екі дәлел бар ма?</li>
-              <li>Дерек пен жеке пікірді ажыраттым ба?</li>
-              <li>Тілдік үлгіні орынды қолдандым ба?</li>
-              <li>Басқа көзқарасты құрметтедім бе?</li>
+              {lesson.teaching ? (
+                lesson.teaching.rubric.map((x) => <li key={x}>{x}</li>)
+              ) : (
+                <>
+                  <li>Нақты тезис пен екі дәлел бар ма?</li>
+                  <li>Дерек пен жеке пікірді ажыраттым ба?</li>
+                  <li>Тілдік үлгіні орынды қолдандым ба?</li>
+                  <li>Басқа көзқарасты құрметтедім бе?</li>
+                </>
+              )}
             </ul>
             <p>
               Үлгі — жалғыз дұрыс жауап емес. Ашық жұмысты мұғалімге тексерткен
               дұрыс.
             </p>
           </details>
+          {lesson.teaching && (
+            <section className="mt-5">
+              <h5 className="text-xl font-semibold">8. Түзету және қайталау</h5>
+              <p>{lesson.teaching.revision}</p>
+            </section>
+          )}
           <button
             type="button"
             className="btn-3d btn-Forest px-5 py-3 mt-5"
             disabled={
               !checked ||
               correct !== allQuestions.length ||
-              written.trim().length < 100 ||
-              oral.trim().length < 30
+              written.trim().length <
+                (lesson.teaching?.writingMinimum ?? 100) ||
+              oral.trim().length < (lesson.teaching?.oralMinimum ?? 30)
             }
             onClick={() =>
               setSaved((s) => ({
@@ -702,7 +800,8 @@ export default function SchoolLearning({ bookId }: { bookId: string }) {
             Жұмысты аяқтадым — сақтау
           </button>
           <p className="content-note">
-            Сақтау үшін жабық тапсырмаларды түзетіп, жазбаша жұмыс (кемінде 100
+            Сақтау үшін жабық тапсырмаларды түзетіп, жазбаша жұмыс (кемінде{" "}
+            {lesson.teaching?.writingMinimum ?? 100}
             таңба) және айтылым жоспарын (кемінде 30 таңба) толтырыңыз. Бұл
             техникалық толықтық шарты ғана; тіл сапасына автоматты баға
             қойылмайды. Алдыңғы сабақтар автоматты түрде аяқталмайды.

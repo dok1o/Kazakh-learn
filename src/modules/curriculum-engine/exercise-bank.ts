@@ -381,8 +381,8 @@ for (const [prompt, answer, wrong, why] of [
 function addLessonQuestions(l: (typeof schoolLessons)[number]) {
   for (const q of l.questions)
     add(
-      "comprehension",
-      "fact-opinion",
+      q.type ?? "comprehension",
+      q.knowledgeId ?? (l.teaching ? "main-idea" : "fact-opinion"),
       `${l.title}: ${q.prompt}`,
       q.choices,
       q.answer,
@@ -422,7 +422,8 @@ for (const [prompt, answer, wrong] of [
     answer,
     "Жағдаятта сыпайы әрі нақты сөйлесу маңызды. Өзгенің таңдауына қысым жасама.",
   );
-for (const l of schoolLessons.slice(22)) addLessonQuestions(l);
+for (const l of schoolLessons.slice(22).filter((l) => !l.teaching))
+  addLessonQuestions(l);
 for (const r of nounForms.slice(16)) addNounTasks(r);
 for (const [id, , label, , example, incorrect, feedback] of foundationRows) {
   add(
@@ -508,6 +509,8 @@ for (const [id, prompt, correct, incorrect, explanation] of [
   ],
 ])
   add("error", id, prompt, [correct, incorrect], correct, explanation);
+// Append, never insert before persisted legacy task IDs.
+for (const l of schoolLessons.filter((l) => l.teaching)) addLessonQuestions(l);
 // A different seed/distractor order is NOT a different exercise. Deduplicate by target prompt and answer.
 const seen = new Set<string>();
 export const exerciseBank = tasks

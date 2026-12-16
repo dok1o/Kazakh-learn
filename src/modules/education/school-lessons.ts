@@ -2,6 +2,7 @@ import { z } from "zod";
 import {
   contentPacks,
   assembleContentPack,
+  teachingSchema,
 } from "../curriculum-engine/content-packs.ts";
 
 export const schoolLessonSchema = z.object({
@@ -15,6 +16,8 @@ export const schoolLessonSchema = z.object({
   grade: z.number().int().default(11),
   subject: z.string().default("Қазақ тілі мен әдебиеті"),
   learningGoals: z.array(z.string()).default([]),
+  knowledgeIds: z.array(z.string()).optional(),
+  teaching: teachingSchema.optional(),
   title: z.string(),
   section: z.string(),
   part: z.number().int(),
@@ -31,6 +34,8 @@ export const schoolLessonSchema = z.object({
       choices: z.array(z.string()),
       answer: z.string(),
       explanation: z.string(),
+      knowledgeId: z.string().optional(),
+      type: z.literal("error").optional(),
     }),
   ),
   writing: z.string(),

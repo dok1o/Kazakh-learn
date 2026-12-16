@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import OriginalCourses from "./OriginalCourses";
 import Curriculum from "./Curriculum";
 import FoundationLibrary from "../curriculum-engine/FoundationLibrary";
 import TextbookWorkspace from "./TextbookWorkspace";
@@ -43,6 +44,7 @@ export default function School() {
       <h1 className="editorial-title mt-4">{p(state.locale, "education")}</h1>
       <p className="notice mt-7">{editorialText(state.locale, "school.1")}</p>
       <TextbookWorkspace />
+      <OriginalCourses />
       <FoundationLibrary />
       <Curriculum />
       <Classroom />

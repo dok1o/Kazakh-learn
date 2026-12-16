@@ -1,7 +1,32 @@
+import { originalPacks } from "./original-lessons.ts";
 import { z } from "zod";
 import { programPacks } from "./program-packs.ts";
 import { knowledgeBase } from "./knowledge-base.ts";
 // New input data, not textbook excerpts. Factory reuses knowledge and task templates.
+export const teachingSchema = z.object({
+  origin: z.literal("original-supplementary"),
+  quarter: z.number().int().min(1).max(4),
+  introduction: z.string().min(80),
+  stages: z.array(z.string()).min(4),
+  prerequisites: z.array(z.string()),
+  theory: z.string().min(100),
+  examples: z.array(z.string()).min(2),
+  editing: z.object({
+    prompt: z.string(),
+    choices: z.array(z.string()).length(2),
+    answer: z.string(),
+    explanation: z.string().min(20),
+    knowledgeId: z.string(),
+    type: z.literal("error"),
+  }),
+  pitfalls: z.array(z.string()).min(1),
+  speaking: z.string().min(80),
+  rubric: z.array(z.string()).min(4),
+  revision: z.string().min(80),
+  model: z.string(),
+  writingMinimum: z.number().int().positive(),
+  oralMinimum: z.number().int().positive(),
+});
 export const contentPackSchema = z.object({
   id: z.string(),
   bookId: z.string(),
@@ -24,6 +49,7 @@ export const contentPackSchema = z.object({
     explanation: z.string(),
   }),
   writingFocus: z.string(),
+  teaching: teachingSchema.optional(),
 });
 export const contentPacks = z.array(contentPackSchema).parse([
   {
@@ -188,6 +214,7 @@ export const contentPacks = z.array(contentPackSchema).parse([
     writingFocus:
       "Тарихи анықтамалық дайындаудың 3 қадамын түсіндір. Дереккөз, белгісіздік және қысқаша түйін туралы жаз; ойдан тарихи дата қоспа.",
   },
+  ...originalPacks,
 ]);
 export function assembleContentPack(raw: unknown) {
   const p = contentPackSchema.parse(raw);
@@ -217,9 +244,13 @@ export function assembleContentPack(raw: unknown) {
     text: p.text,
     vocabulary: p.vocabulary,
     dialogue: p.dialogue,
-    questions: [p.question],
+    questions: p.teaching ? [p.question, p.teaching.editing] : [p.question],
+    teaching: p.teaching,
+    knowledgeIds: p.knowledgeIds,
     writing: p.writingFocus,
-    speaking: `«${p.title}» тақырыбында серіктесіңмен 4–6 репликалық диалог құр. Сұрақ, жауап және сыпайы нақтылау болсын.`,
-    model: p.dialogue.join("\n"),
+    speaking:
+      p.teaching?.speaking ??
+      `«${p.title}» тақырыбында серіктесіңмен 4–6 репликалық диалог құр. Сұрақ, жауап және сыпайы нақтылау болсын.`,
+    model: p.teaching?.model ?? p.dialogue.join("\n"),
   };
 }

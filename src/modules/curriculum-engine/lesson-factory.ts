@@ -46,19 +46,26 @@ export const confirmedTopicSpecs: TopicSpec[] = schoolLessons.map((l) =>
     grade: l.grade,
     subject: l.subject,
     title: l.title,
-    origin:
-      l.bookId === "399-annex84-11-nonkk" ? "official-program" : "textbook",
+    origin: l.teaching
+      ? "teacher"
+      : l.bookId === "399-annex84-11-nonkk"
+        ? "official-program"
+        : "textbook",
     objectiveIds: l.objectiveIds,
     knowledgeIds:
       topicKnowledge[l.id] ??
       contentPacks.find((p) => p.id === l.id)?.knowledgeIds ??
       [],
-    difficulty: l.grade === 11 ? 3 : 2,
+    difficulty: l.teaching
+      ? Math.min(4, Math.ceil(l.grade / 3))
+      : l.grade === 11
+        ? 3
+        : 2,
     skills: l.skills,
     prerequisites: [],
     interfaceLanguage: "ru",
     source: l.source,
-    quarter: null,
+    quarter: l.teaching?.quarter ?? null,
     baseLessonId: l.id,
   }),
 );
