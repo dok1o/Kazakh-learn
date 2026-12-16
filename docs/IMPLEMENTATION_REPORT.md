@@ -1,3 +1,22 @@
+# Current local increment — 2026-10-20
+
+**Phase A remains incomplete; Phase B independent acceptance and Phase C are not passed.** This section supersedes historical counts below.
+
+- 77 new original supplemental reading lessons, seven per grade1–11; **100 distinct school passages /100 factory lessons /1260 prompt-answer-distinct tasks** total. Grade/quarter allocation is editorial, not a verified official annual programme. Human linguistic, age, difficulty and methodological approval is pending. 106 compact foundations remain separate.
+- Each new pack includes original narrative, goals, theory, grammar/examples, contextual vocabulary, dialogue, comprehension, writing/speaking, pitfalls, rubric and revision. No synthetic listening credit. Direct launch from any of seven topics per grade; independent grade/topic/writing restoration verified at375px.
+- 1106 pre-existing task records remain byte-identical;154 appended. Legacy SHA256 `68805ee74348850ca44e566ad4e641617a5e14cfbca5cc771dc5a59735616947` tested.
+- Teacher can copy any100 school lessons into a new independent editable draft, save/reload, inspect saved local snapshots and restore an earlier revision without approval. Unkeyed preview blocks are exposure, not listening/repetition grading. Browser-tested; not server-reviewed publication.
+- Live invitations clear conflicting restored lesson/room state. New additive SQL migration bounds client-bypassed draft payloads, serializes room creation limits, and rejects nullable control revision/state/stage.19 PostgreSQL/PGlite checks pass; no real Supabase WebSocket/auth claim.
+- Primary publisher observations recorded for seven further catalogue records: **23/91 observed,68 still without primary observations**. Exact grade10 humanities/STEM literature ISBNs differ and must not share inferred TOCs. Atamura11 part1 does not establish part2/year. **0 complete verified TOCs/0 complete verified annual book routes** unchanged.
+
+Final checks after all executable changes: TypeScript;135 unit/integration checks20files; root and `/Kazakh-learn` static builds;73 full browser checks including local snapshot restoration. Production audit0 vulnerabilities. Python4pass/1optional skip.104 benchmark cases validated,0 model calls. Locale audit0binary branches is NOT whole-platform translation approval.
+
+Full browser first run had a trace-file collision caused by this agent concurrently launching another Playwright run into the same output directory; isolated full rerun passed73/73. Teacher-history test initially expected a source-title snapshot before saving that title; corrected test now saves both revisions and verifies actual restoration. No tests removed or disabled.
+
+Remaining software/research is not relabelled as an external blocker:68 individual primary-source searches; exact TOCs/edition splits/objective and annual-programme routes; remaining full Teacher/review/publication/Live workflows; full kk/ru/en localization; own-model scenarios/adapters; native permitted audio; all110 acceptance criteria and14-condition gate; independent8-persona/security/privacy review. Real Supabase reset/WS/OAuth/cloud and physical devices unverified. No connector request, paid API call, remote migration, push or deployment.
+
+---
+
 # Final-completion request — current local Phase A status
 
 **Not production-ready. Phase A remains open; no Phase B independent acceptance or Phase C cloud work has been claimed.** The earlier reports below are historical snapshots, not cumulative proof of completion.

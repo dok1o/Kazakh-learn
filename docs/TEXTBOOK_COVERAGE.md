@@ -1,3 +1,11 @@
+# Latest source-research delta — 2026-10-20
+
+23/91 catalogue records now have individually observed primary-source metadata;68 remain without it. Seven new record observations and exact publisher URLs/results are retained in `data/curriculum/{textbook-coverage,discovery-sources,processing-queue}.json`. Positive observations are bibliography/initial previews, **not full TOCs, admission or annual-route verification**. Atamura11 part1/year/part2 reconciliation and separate grade10 STEM/humanities literature ISBN identities remain explicit gaps. Cover visibility is not reuse permission. Failed exact primary searches for Baltaбаева/Дәулетбекова are retained as unresolved observations, not imported secondary answer-site contents.
+
+School-content increase is separately authored supplemental material, not copied textbook content or verified book coverage. Historical counts below are superseded where inconsistent.
+
+---
+
 > Final-completion Phase A increment: catalogue totals are **unchanged** (91records,16individuallyobserved,75stillrequiringresearch). A repeated successful fetch of the historical ministry index is only an access check, not75individual searches/current-admission verification. Twelve new original cultural modules are not edition-specific textbook coverage or additional full-year book routes. The working readiness registry continues to mark catalogue/programme population unfinished.
 
 # Образовательное покрытие TIL — фактический срез

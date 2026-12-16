@@ -1,3 +1,22 @@
+# Final local rerun for this increment — 2026-10-20
+
+After the Studio history change: TypeScript passed; **135/135 unit/integration checks20files**; **73/73 browser checks**; root and `/Kazakh-learn` static export builds passed. Runtime logs `.cache/expanded-final-{unit,browser,root,pages}.log` are ignored local evidence, not portable committed artifacts. Includes actual copied-draft snapshot restoration. Earlier scoped runs below retained for transparency. No cloud/independent/physical-device acceptance inferred.
+
+---
+
+# Expanded lessons / Teacher local evidence — 2026-10-20
+
+- `npm run lint`: passed.
+- `npm test`:135checks20files passed, including all100 source→draft conversions,77original packs and19Teacher PostgreSQL/PGlite checks. `.cache/expanded-full-unit.log` (ignored runtime log).
+- `npm run curriculum:generate`, `curriculum:validate`:100assembled,0AI,100distinct passages;1260prompt/answer-distinct tasks. Human review pending.
+- Root build passed; Pages `BASE_PATH=/Kazakh-learn npm run build` passed before last Studio-only version-history addition. Root rebuilt after it. Do not infer current Pages from prior result until rerun below.
+- Isolated full Playwright rerun73/73; includes77topic launches at375px and actual OCR/multipage/audio fixtures/responsive/a11y paths. This predates Studio version-history addition. `.cache/expanded-full-browser-rerun.log`.
+- Post-history Platform/Population32existing tests passed; focused source-copy/save/reload/restore test passed after saving the source revision explicitly. `.cache/expanded-teacher-regression.log`, `.cache/expanded-teacher-history.log`.
+- Audit production0vulnerabilities; engine/curriculum validators pass; Python4pass1skip;104benchmark cases validated without model calls. Locale audit0binary branches is not full translation review.
+- No independent tester/managedSupabase/auth/physical-device acceptance; production gate remains false.
+
+---
+
 # Local Phase A evidence — not production acceptance
 
 Implementation checkpoints: `4ce6fd5`, `955e218` (native contextual-definition fix). No push, merge, paid/model request, remote migration or deployment.

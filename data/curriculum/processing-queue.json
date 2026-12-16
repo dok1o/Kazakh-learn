@@ -314,8 +314,8 @@
         "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
         "currentAdmissionReverified": false
       },
-      "individualSourceObservations": 0,
-      "stage": "queued-source-search-not-yet-executed",
+      "individualSourceObservations": 1,
+      "stage": "source-observed-structure-pending",
       "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
       "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
     },
@@ -343,8 +343,8 @@
         "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
         "currentAdmissionReverified": false
       },
-      "individualSourceObservations": 0,
-      "stage": "queued-source-search-not-yet-executed",
+      "individualSourceObservations": 1,
+      "stage": "source-observed-structure-pending",
       "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
       "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
     },
@@ -427,8 +427,8 @@
         "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
         "currentAdmissionReverified": false
       },
-      "individualSourceObservations": 0,
-      "stage": "queued-source-search-not-yet-executed",
+      "individualSourceObservations": 1,
+      "stage": "source-observed-structure-pending",
       "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
       "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
     },
@@ -453,8 +453,8 @@
         "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
         "currentAdmissionReverified": false
       },
-      "individualSourceObservations": 0,
-      "stage": "queued-source-search-not-yet-executed",
+      "individualSourceObservations": 1,
+      "stage": "source-observed-structure-pending",
       "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
       "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
     },
@@ -531,8 +531,8 @@
         "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
         "currentAdmissionReverified": false
       },
-      "individualSourceObservations": 0,
-      "stage": "queued-source-search-not-yet-executed",
+      "individualSourceObservations": 2,
+      "stage": "source-observed-structure-pending",
       "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
       "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
     },
@@ -556,8 +556,8 @@
         "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
         "currentAdmissionReverified": false
       },
-      "individualSourceObservations": 0,
-      "stage": "queued-source-search-not-yet-executed",
+      "individualSourceObservations": 2,
+      "stage": "source-observed-structure-pending",
       "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
       "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
     },
@@ -613,8 +613,8 @@
         "catalogueSource": "https://old.adilet.zan.kz/rus/archive/docs/V2000020708/14.07.2026",
         "currentAdmissionReverified": false
       },
-      "individualSourceObservations": 0,
-      "stage": "queued-source-search-not-yet-executed",
+      "individualSourceObservations": 1,
+      "stage": "source-observed-structure-pending",
       "nextAction": "obtain-exact-permitted-toc-and-reconcile-edition",
       "fallback": "private-reviewed-toc; foundation library is optional and not an official grade route"
     },

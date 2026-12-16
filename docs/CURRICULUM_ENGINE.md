@@ -1,3 +1,9 @@
+# Latest local content delta — 2026-10-20
+
+100 factory specs/100 distinct passages/1260 prompt-answer-distinct tasks.77 supplemental packs add seven original lessons for each grade1–11;106 compact foundations remain separate. Origin `teacher` denotes original authoring, not verified teacher identity or approval. Editorial quarters are not official programme alignment.100 structural validations do not close human semantic/linguistic/methodical review.1106 legacy records are regression-hash preserved. `original-lessons.test.ts` and `original-courses.spec.ts` check content/provenance/direct launch/restoration. No new model or cloud call.
+
+---
+
 > Current population supersedes the historical small-graph counts below: **106 shared foundation units,1106 school exercises,23 passage lessons**. Twelve original Explore cultural modules now reuse the shared vocabulary/assessment/session/SRS engine with36new vocabulary records; they remain editorial modules, not100full lessons or verified book routes. School catalogue/programme coverage is still incomplete; zero complete verified TOCs/publication manifests. See `IMPLEMENTATION_REPORT.md` and the working readiness registry. Cultural lessons resolve through `lessonById` but are intentionally not appended to the mandatory sequential `LESSONS` path. Personal writing is ungraded; audio-free reading never creates listening credit.
 
 # TIL Adaptive Curriculum Engine

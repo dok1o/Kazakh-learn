@@ -191,6 +191,88 @@
       "catalogueId": "216-f3dce8613fcb0a4b",
       "grade": 11,
       "observation": "Historical ministry index chunk 7 lists humanities literature 2020 with three matching authors. Catalogue says both: STEM applicability not confirmed by this observed row; no merge/expansion."
+    },
+    {
+      "url": "https://mektep.kz/catalog/show/kazak_tili_men_adebieti_11",
+      "kind": "publisher-detail-or-preview",
+      "relatedCatalogueId": "216-ru-11-2020-7",
+      "observation": "Publisher detail inspected: grade11 Russian-medium Қазақ тілі мен әдебиеті, Г.Косымова, М.Бисенбаева, К.Берденова;2020;232pages;ISBN978-601-07-1447-2. Cover URL visible but reuse rights not established. No TOC obtained.",
+      "observedOn": "2026-10-20",
+      "currentAdmissionConfirmed": false
+    },
+    {
+      "url": "https://mektep.kz/catalog/show/kazak_tili_10_og",
+      "kind": "publisher-detail-or-preview",
+      "relatedCatalogueId": "216-527b51b4e31bd880",
+      "observation": "Publisher detail inspected: grade10 humanities Қазақ тілі;Б.Қапалбек,Г.Закиряева,С.Жантасова;2019;216pages;ISBN978-601-07-1126-6. Cover visible, reuse rights unconfirmed. No TOC obtained.",
+      "observedOn": "2026-10-20",
+      "currentAdmissionConfirmed": false
+    },
+    {
+      "url": "https://www.armanpv.com/_files/ugd/f18fa9_7ed1d246435143ba9279c60e3c46397f.pdf",
+      "kind": "publisher-detail-or-preview",
+      "relatedCatalogueId": "216-3fc36d353d408e54",
+      "observation": "Publisher PDF initial chunk inspected: grade10 STEM Қазақ тілі;Т.Н.Ермекова,Г.Б.Тоқтыбаева,Н.Ә.Дүсіпова;2019;176pages;ISBN978-601-318-222-3. Preface not a complete TOC; no numbered route extracted.",
+      "observedOn": "2026-10-20",
+      "currentAdmissionConfirmed": false
+    },
+    {
+      "url": "https://www.armanpv.com/_files/ugd/f18fa9_0aaace1f1afb48c4a12ea7a5cfa1ecec.pdf",
+      "kind": "publisher-detail-or-preview",
+      "relatedCatalogueId": "216-a2614c6b903cb41e",
+      "observation": "Publisher PDF initial chunk inspected: grade10 humanities Қазақ әдебиеті;Р.Зайкенова,Л.Н.Нұрланова;2019;160pages;ISBN978-601-318-215-5. Distinct from STEM edition; do not merge structures.",
+      "observedOn": "2026-10-20",
+      "currentAdmissionConfirmed": false
+    },
+    {
+      "url": "https://www.armanpv.com/_files/ugd/f18fa9_c1b1f0c470eb45bf812799cdeae3f364.pdf",
+      "kind": "publisher-detail-or-preview",
+      "relatedCatalogueId": "216-a2614c6b903cb41e",
+      "observation": "Publisher PDF initial chunk inspected: grade10 STEM Қазақ әдебиеті;same authors;2019;128pages;ISBN978-601-318-225-4. Catalogue track=both requires separate edition reconciliation. Neither complete TOC obtained.",
+      "observedOn": "2026-10-20",
+      "currentAdmissionConfirmed": false
+    },
+    {
+      "url": "https://free.atamura.kz/?mbdb_book=11-%D2%9B%D0%B0%D0%B7%D0%B0%D2%9B-%D1%82%D1%96%D0%BB%D1%96-%D0%BC%D0%B5%D0%BD-%D3%99%D0%B4%D0%B5%D0%B1%D0%B8%D0%B5%D1%82%D1%96-1-%D0%B1%D3%A9%D0%BB%D1%96%D0%BC",
+      "kind": "publisher-detail-or-preview",
+      "relatedCatalogueId": "216-ru-11-2020-8",
+      "observation": "Publisher part1 page inspected: grade11 Russian medium, Ерназарова З.,Бекетова А.,Кужакова С.; cover and open EPUB download linked. EPUB itself not parsed; year not explicitly stated in page text. Part2 and exact year remain unconfirmed; no TOC or cover reuse permission inferred.",
+      "observedOn": "2026-10-20",
+      "currentAdmissionConfirmed": false
+    },
+    {
+      "url": "https://mektep.kz/catalog/show/kazak_adebieti_10_og",
+      "kind": "publisher-detail-or-preview",
+      "relatedCatalogueId": "216-96c5ffb8a6e422c2",
+      "observation": "Publisher detail inspected: grade10 humanities literature,Г.Орда,С.Дәрібаев,А.Сатылова;2019;200pages;ISBN978-601-07-1138-9. No TOC.",
+      "observedOn": "2026-10-20",
+      "currentAdmissionConfirmed": false
+    },
+    {
+      "url": "https://mektep.kz/catalog/show/kazak_adebieti_10_em",
+      "kind": "publisher-detail-or-preview",
+      "relatedCatalogueId": "216-96c5ffb8a6e422c2",
+      "observation": "Publisher detail inspected: grade10 STEM literature,same authors;2019;120pages;ISBN978-601-07-1137-2. Different textbook from humanities edition; track=both requires splitting edition identities, not merging TOCs. No TOC.",
+      "observedOn": "2026-10-20",
+      "currentAdmissionConfirmed": false
+    },
+    {
+      "url": "https://www.armanpv.com/_files/ugd/f18fa9_21d61dfda26f40f0890d6beffee3c3a1.pdf",
+      "kind": "publisher-detail-or-preview",
+      "relatedCatalogueId": "216-cb3b92c95068b284",
+      "observation": "Publisher PDF chunk0 inspected: grade10 humanities Қазақ тілі;Т.Н.Ермекова,Д.Ж.Рысқұлбек,Р.Н.Мұнасаева;2019;240pages;ISBN978-601-318-212-4. First section Тіл және Алаш идеясы;Сөз мәдениеті;§1 Әлихан Бөкейханов – ұлт көсемі observed. Preface topic list is not full TOC. No annual route or current admission inferred.",
+      "observedOn": "2026-10-20",
+      "currentAdmissionConfirmed": false
+    },
+    {
+      "kind": "search-outcome",
+      "query": "site.atamura.kz \"10\" \"Балтабаева\" \"2019\"",
+      "observation": "Search returned secondary answer sites, no exact primary textbook page. No secondary TOC admitted. Record216-dfdb75e873ad56db remains unresolved."
+    },
+    {
+      "kind": "search-outcome",
+      "query": "site.atamura.kz \"10\" \"Дәулетбекова\" \"2019\"",
+      "observation": "Publisher teacher-method guide found with different author form Юсуп rather than catalogue Рай. Not the textbook; do not merge or confirm record216-6b80a03080bf6807."
     }
   ]
 }

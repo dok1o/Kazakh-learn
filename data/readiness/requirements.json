@@ -14,7 +14,7 @@
     {
       "id": "catalogue",
       "status": "In Progress",
-      "evidence": "16/91 records have source observations; 75 searches remain.",
+      "evidence": "23/91 records have individual primary-source observations;68 remain without them. New exact publisher observations distinguish Arman/Mektep grade10 tracks and Atamura11 part1. No complete TOC/current-admission claim.",
       "phase": "A",
       "acceptance": "Scope must be exercised end-to-end; existence of metadata, SQL or UI does not suffice."
     },
@@ -28,14 +28,14 @@
     {
       "id": "expanded-lessons",
       "status": "In Progress",
-      "evidence": "23 long passage lessons; 106 compact foundations are separate.",
+      "evidence": "100 distinct passage lessons (23 existing+77 supplemental,7 per grade1–11),1260 distinct prompt/answer tasks;100 factory validations;77 new lessons launched in mobile browser. Editorial/human age/linguistic/methodical review pending; not official annual programmes.",
       "phase": "A",
       "acceptance": "Scope must be exercised end-to-end; existence of metadata, SQL or UI does not suffice."
     },
     {
       "id": "script",
       "status": "Locally Verified",
-      "evidence": "1106 technical checks; independent language review pending.",
+      "evidence": "1260 prompt/answer-distinct tasks;1106 legacy records unchanged (regression hash checked). Structural/property tests are not independent linguistic review.",
       "phase": "A",
       "acceptance": "Scope must be exercised end-to-end; existence of metadata, SQL or UI does not suffice."
     },
@@ -70,7 +70,7 @@
     {
       "id": "teacher",
       "status": "In Progress",
-      "evidence": "Local authoring/review exists; cloud role operations not verified.",
+      "evidence": "All100 school lessons can become new independent editable drafts;browser save/reload and source preservation verified. Exposure blocks no longer represented as repeat/listening. Server Live payload bounds and nullable-control bypass tested in PGlite. Cloud identity/roles/review/publish/WS acceptance still outstanding.",
       "phase": "A",
       "acceptance": "Scope must be exercised end-to-end; existence of metadata, SQL or UI does not suffice."
     },

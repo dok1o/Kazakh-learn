@@ -2,7 +2,7 @@
   "catalogueRecords": 91,
   "confirmedPartialTextbooks": 5,
   "fullTextbookStructures": 0,
-  "originalRunnablePassageLessons": 23,
+  "originalRunnablePassageLessons": 100,
   "textbookLessons": 12,
   "programScenarioLessons": 11,
   "programSectionsWithLessons": 13,
@@ -11,7 +11,7 @@
   "knowledgeUnits": 106,
   "knowledgeCategories": 15,
   "explicitNounParadigms": 106,
-  "distinctExercisePromptAnswers": 1106,
+  "distinctExercisePromptAnswers": 1260,
   "exerciseTypes": [
     "gap",
     "harmony",
@@ -35,7 +35,7 @@
     "comprehension",
     "dialogue"
   ],
-  "catalogueRecordsWithIndividualSourceObservations": 16,
+  "catalogueRecordsWithIndividualSourceObservations": 23,
   "fullYearRoutes": 0,
   "humanApproved": 0,
   "aiRequests": 0,
@@ -520,5 +520,9 @@
     "simile",
     "metaphor",
     "plot"
-  ]
+  ],
+  "originalSupplementaryLessons": 77,
+  "supplementaryGradeQuarterPlacement": "editorial-proposal-not-official-annual-programme",
+  "topicsScope": "Historical23textbook/program topic rows only;77supplementary topic IDs and actual generated coverage are in original-lessons.ts and curriculum:coverage output.",
+  "catalogueRecordsWithoutIndividualPrimaryObservation": 68
 }
