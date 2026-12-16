@@ -1,6 +1,19 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 import { z } from "zod";
+import {
+  cachedFactoryLesson,
+  confirmedTopicSpecs,
+  resolvePersonalTopic,
+  programUnitLessonIds,
+} from "@/modules/curriculum-engine/lesson-factory";
+import {
+  targetedPractice,
+  exerciseBank,
+} from "@/modules/curriculum-engine/exercise-bank";
+import PrivateTocReader from "@/modules/curriculum-engine/PrivateTocReader";
+import SchoolAudio from "@/modules/curriculum-engine/SchoolAudio";
+import books from "@/data/education/textbooks.json";
 import route from "@/data/education/route-11.json";
 import objectives from "@/data/education/objectives.json";
 import {
@@ -12,6 +25,10 @@ import { schoolScript } from "./school-script";
 
 const savedSchema = z.object({
   version: z.literal(1),
+  mode: z.enum(["book", "program", "private"]).default("book"),
+  personalTitle: z.string().max(500).default(""),
+  selectedPersonalTopic: z.string().max(500).default(""),
+  privateOrigin: z.enum(["private", "teacher"]).default("private"),
   lessonId: z.string(),
   seed: z.number().int().min(0).max(100000),
   answers: z.record(z.string(), z.string().max(10000)),
@@ -21,6 +38,10 @@ const savedSchema = z.object({
 type Saved = z.infer<typeof savedSchema>;
 const initial: Saved = {
   version: 1,
+  mode: "book",
+  personalTitle: "",
+  selectedPersonalTopic: "",
+  privateOrigin: "private",
   lessonId: "",
   seed: 0,
   answers: {},
@@ -36,6 +57,7 @@ export default function SchoolLearning({ bookId }: { bookId: string }) {
     [draft, setDraft] = useState(""),
     [importText, setImportText] = useState(""),
     [privateTopic, setPrivateTopic] = useState("");
+  const [reviewUnits, setReviewUnits] = useState<string[]>([]);
   const key = `til-school-learning-v1:${bookId}`;
   useEffect(() => {
     setReady(false);
@@ -48,7 +70,13 @@ export default function SchoolLearning({ bookId }: { bookId: string }) {
     setMode("book");
     try {
       const raw = localStorage.getItem(key);
-      if (raw) setSaved(savedSchema.parse(JSON.parse(raw)));
+      if (raw) {
+        const parsed = savedSchema.parse(JSON.parse(raw));
+        setSaved(parsed);
+        setMode(parsed.mode);
+        setDraft(parsed.personalTitle);
+        setPrivateTopic(parsed.selectedPersonalTopic);
+      }
     } catch {
       setError("Сохранение не распознано. Оно не перезаписано.");
     }
@@ -58,13 +86,23 @@ export default function SchoolLearning({ bookId }: { bookId: string }) {
   useEffect(() => {
     if (!ready || error) return;
     try {
-      localStorage.setItem(key, JSON.stringify(savedSchema.parse(saved)));
+      localStorage.setItem(
+        key,
+        JSON.stringify(
+          savedSchema.parse({
+            ...saved,
+            mode,
+            personalTitle: draft,
+            selectedPersonalTopic: privateTopic,
+          }),
+        ),
+      );
     } catch {
       setError(
         "Не удалось сохранить. Скопируйте письменную работу перед закрытием.",
       );
     }
-  }, [saved, key, ready, error]);
+  }, [saved, key, ready, error, mode, draft, privateTopic]);
   const edition = schoolEditions.find((e) => e.bookId === bookId);
   const available = schoolLessons
     .filter((l) =>
@@ -87,6 +125,34 @@ export default function SchoolLearning({ bookId }: { bookId: string }) {
     draft.trim()
       ? chosen
       : undefined;
+  const spec = confirmedTopicSpecs.find((t) => t.id === lesson?.id);
+  const factory = useMemo(
+    () => (spec ? cachedFactoryLesson(spec) : null),
+    [spec],
+  );
+  const selectedBook = books.find((b) => b.id === bookId);
+  const requestedTitle =
+    draft.trim() || privateTopic.replace(/^\d+[.)]\s*/, "").trim();
+  const personal = resolvePersonalTopic(
+    requestedTitle,
+    selectedBook?.grade ?? 11,
+    selectedBook?.subject ?? "Қазақ тілі мен әдебиеті",
+  );
+  const mistakes = exerciseBank.filter(
+    (q) =>
+      saved.answers[q.id] &&
+      normalizeSchoolAnswer(saved.answers[q.id]) !==
+        normalizeSchoolAnswer(q.answer),
+  );
+  const supplementary = factory
+    ? targetedPractice(
+        reviewUnits.length
+          ? reviewUnits
+          : [...spec!.knowledgeIds, ...factory.prerequisites],
+        saved.seed,
+        6,
+      )
+    : [];
   const exercises = schoolScript(saved.seed);
   const answer = (id: string, value: string) => {
     setSaved((s) => ({ ...s, answers: { ...s.answers, [id]: value } }));
@@ -95,6 +161,7 @@ export default function SchoolLearning({ bookId }: { bookId: string }) {
   const open = (id: string) => {
     setSaved((s) => ({ ...s, lessonId: id }));
     setChecked(false);
+    setReviewUnits([]);
   };
   const objectiveList = lesson
     ? objectives.filter((o) => lesson.objectiveIds.includes(o.id))
@@ -162,10 +229,8 @@ export default function SchoolLearning({ bookId }: { bookId: string }) {
         (exact ? (
           <>
             <p>
-              {edition?.bookId === "216-ru-11-2020-9"
-                ? "«Тіл-Байрақ», 11 класс"
-                : "«Бәйшешек», 6 класс"}{" "}
-              · {edition?.publisher} · {edition?.year}.{" "}
+              {selectedBook?.title} · {selectedBook?.grade} класс ·{" "}
+              {edition?.publisher} · {edition?.year}.{" "}
               {edition?.authors.join(", ")}.
             </p>
             <p className="content-note">
@@ -173,6 +238,7 @@ export default function SchoolLearning({ bookId }: { bookId: string }) {
               Нумерация повторяется в разных частях. Это частичный маршрут по
               темам учебника, не копия его содержания.
             </p>
+            <p className="content-note">{edition?.coverage}</p>
             {edition!.parts.map((p) => (
               <p key={p.part}>
                 <a
@@ -183,7 +249,7 @@ export default function SchoolLearning({ bookId }: { bookId: string }) {
                 >
                   Часть {p.part}: источник издателя
                 </a>{" "}
-                · ISBN {p.isbn} · {p.pages} с.
+                · ISBN {p.isbn} · {p.pages ?? "объём требует сверки"} с.
               </p>
             ))}
             <label className="field mt-4">
@@ -233,13 +299,11 @@ export default function SchoolLearning({ bookId }: { bookId: string }) {
                 {route.units.map((u) => (
                   <li className="py-2" key={u.id}>
                     {u.quarter} четверть · {u.title}
-                    {u.id === "g11-u01" || u.id === "g11-u07" ? (
+                    {programUnitLessonIds[u.id] ? (
                       <button
                         type="button"
                         className="underline ml-3"
-                        onClick={() =>
-                          open(u.id === "g11-u01" ? "tb11-p1-1" : "tb11-p2-5")
-                        }
+                        onClick={() => open(programUnitLessonIds[u.id])}
                       >
                         Открыть авторский урок по разделу
                       </button>
@@ -269,11 +333,26 @@ export default function SchoolLearning({ bookId }: { bookId: string }) {
             строку, до 200 тем. Оно останется личным и не будет опубликовано.
           </p>
           <p className="content-note">
-            OCR не подключён: фото автоматически не распознаётся и никуда не
-            отправляется. Перепишите темы либо воспользуйтесь OCR своего
-            устройства и вставьте результат для проверки. Не добавляйте имена
-            учеников и другие персональные данные.
+            OCR выполняется локально по вашему запросу. Файлы не отправляются
+            внешним сервисам. Не добавляйте имена учеников и другие персональные
+            данные.
           </p>
+          <label className="field mt-3">
+            Источник личного плана
+            <select
+              value={saved.privateOrigin}
+              onChange={(e) =>
+                setSaved((s) => ({
+                  ...s,
+                  privateOrigin: e.target.value as "private" | "teacher",
+                }))
+              }
+            >
+              <option value="private">Моё оглавление</option>
+              <option value="teacher">План преподавателя</option>
+            </select>
+          </label>
+          <PrivateTocReader onText={setImportText} />
           <label className="field">
             Разрешённый текстовый файл (.txt, UTF-8)
             <input
@@ -324,6 +403,7 @@ export default function SchoolLearning({ bookId }: { bookId: string }) {
                 value={privateTopic}
                 onChange={(e) => {
                   setPrivateTopic(e.target.value);
+                  setDraft("");
                   open("");
                 }}
               >
@@ -339,8 +419,8 @@ export default function SchoolLearning({ bookId }: { bookId: string }) {
           {privateTopic && (
             <p className="notice">
               Выбрано: {privateTopic}. Это личная тема, а не подтверждённый
-              номер учебника. Выберите подходящий подготовленный урок ниже
-              самостоятельно; автоматическое соответствие не заявляется.
+              номер учебника. Проверьте предложенное сопоставление и подтвердите
+              запуск отдельной кнопкой.
             </p>
           )}
         </div>
@@ -361,11 +441,57 @@ export default function SchoolLearning({ bookId }: { bookId: string }) {
         </p>
         {draft.trim() && (
           <p>
-            Личная тема: {draft}. Автоматическое сопоставление не выполнено.
-            Выберите материал, только если он подходит по содержанию.
+            Личная тема: {draft}. Подтвердите предложенный материал только если
+            он подходит по содержанию.
           </p>
         )}
       </details>
+      {requestedTitle && (
+        <div className="notice mt-4">
+          <p>
+            Класс: {selectedBook?.grade}; предмет: {selectedBook?.subject}.
+            Сопоставление по точному названию или проверяемому словарю
+            псевдонимов, не AI.
+          </p>
+          {personal.match ? (
+            <button
+              type="button"
+              className="btn-3d px-4 py-3 mt-3"
+              onClick={() => {
+                setMode("private");
+                open(personal.match!.baseLessonId);
+              }}
+            >
+              Сформировать урок: {personal.match.title}
+            </button>
+          ) : (
+            <>
+              <p>
+                Достаточного подтверждённого материала для этой темы нет. По
+                одному номеру урок не подменяется. Ближайшие доступные темы
+                этого класса:
+              </p>
+              <ul>
+                {personal.suggestions.map((t) => (
+                  <li key={t.id}>
+                    <button
+                      type="button"
+                      className="underline py-2"
+                      onClick={() => {
+                        setMode("private");
+                        setDraft(t.title);
+                        open(t.id);
+                      }}
+                    >
+                      {t.title}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+        </div>
+      )}
       {(mode === "private" || draft.trim()) && (
         <label className="field mt-4">
           Подготовленный материал TIL (выбор вручную)
@@ -389,7 +515,9 @@ export default function SchoolLearning({ bookId }: { bookId: string }) {
               ? "МАРШРУТ ПО ПРОГРАММЕ"
               : mode === "book"
                 ? "ТЕМЫ УЧЕБНИКА · ЧАСТИЧНЫЙ МАРШРУТ"
-                : "ЛИЧНЫЙ ВЫБОР МАТЕРИАЛА"}{" "}
+                : saved.privateOrigin === "teacher"
+                  ? "ПЛАН ПРЕПОДАВАТЕЛЯ — ЛОКАЛЬНЫЙ"
+                  : "ЛИЧНЫЙ ВЫБОР МАТЕРИАЛА"}{" "}
             · 35–45 МИНУТ
           </p>
           <h4 className="text-2xl mt-3">{lesson.title}</h4>
@@ -407,7 +535,9 @@ export default function SchoolLearning({ bookId }: { bookId: string }) {
               target="_blank"
               rel="noreferrer"
             >
-              Заголовок и диапазон уроков: PDF издателя
+              {lesson.bookId === route.id
+                ? "Название раздела: официальная программа"
+                : "Заголовок и диапазон уроков: PDF издателя"}
             </a>
             <p>
               Ниже — авторское сопоставление с целями программы, ожидающее
@@ -431,8 +561,9 @@ export default function SchoolLearning({ bookId }: { bookId: string }) {
             1. Мақсат пен тірек сөздер
           </h5>
           <p>
-            Мәтіндегі дерек пен пікірді ажырат; өз ойыңды дәлелде; тілдік үлгіні
-            қолдан.
+            {lesson.learningGoals.length
+              ? lesson.learningGoals.join("; ")
+              : "Мәтіндегі дерек пен пікірді ажырат; өз ойыңды дәлелде; тілдік үлгіні қолдан."}
           </p>
           <dl>
             {lesson.vocabulary.map(([term, meaning]) => (
@@ -457,12 +588,18 @@ export default function SchoolLearning({ bookId }: { bookId: string }) {
             жасырып, екі негізгі ойды жазып алыңыз. Оқып орындау тыңдалым
             нәтижесі ретінде бағаланбайды.
           </p>
+          <SchoolAudio
+            key={lesson.id}
+            text={lesson.text}
+            vocabulary={lesson.vocabulary}
+            dialogue={lesson.dialogue}
+          />
           <h5 className="text-xl font-semibold mt-5">
             5. Түсіну және қосымша жаттығулар
           </h5>
           <p>
-            Қосымша септік/үндестік тапсырмалары — тірек білімді қайталау,
-            11-сынып мақсатының толық бағалауы емес.
+            Қосымша септік/үндестік тапсырмалары — тірек білімді қайталау, оқу
+            мақсаттарының толық бағалауы емес.
           </p>
           {allQuestions.map((q, i) => (
             <label key={q.id} className="field mt-4">
@@ -570,6 +707,83 @@ export default function SchoolLearning({ bookId }: { bookId: string }) {
             техникалық толықтық шарты ғана; тіл сапасына автоматты баға
             қойылмайды. Алдыңғы сабақтар автоматты түрде аяқталмайды.
           </p>
+          {factory && (
+            <details className="mt-5">
+              <summary>Lesson Factory: опоры и целевая практика</summary>
+              <p>
+                Единая база знаний · {factory.version} · методическая проверка
+                ожидается. Опоры — рекомендации, а не блокировка темы.
+                Оригинальный текст переиспользован, не считается новым
+                произведением при каждой сборке.
+              </p>
+              {factory.explanations.map((x) => (
+                <div key={x.knowledgeId} className="mt-3">
+                  <strong>{x.knowledgeId}</strong>
+                  <p>{x.text}</p>
+                  <p>{x.examples.join(" · ")}</p>
+                  <p className="content-note">{x.limitations.join(" ")}</p>
+                </div>
+              ))}
+              {mistakes.length > 0 && (
+                <p>
+                  В выполненных дополнительных заданиях есть ошибки:{" "}
+                  {[...new Set(mistakes.map((q) => q.knowledgeId))].join(", ")}.{" "}
+                  <button
+                    type="button"
+                    className="underline py-2"
+                    onClick={() =>
+                      setReviewUnits([
+                        ...new Set(mistakes.map((q) => q.knowledgeId)),
+                      ])
+                    }
+                  >
+                    Практика по найденным ошибкам
+                  </button>
+                </p>
+              )}
+              {reviewUnits.length > 0 && (
+                <button
+                  type="button"
+                  className="underline py-2"
+                  onClick={() => setReviewUnits([])}
+                >
+                  Вернуться к опорам текущей темы
+                </button>
+              )}
+              {supplementary.map((q) => (
+                <label key={q.id} className="field mt-4">
+                  {q.prompt}
+                  <select
+                    value={saved.answers[q.id] ?? ""}
+                    onChange={(e) => answer(q.id, e.target.value)}
+                  >
+                    <option value="">Выберите ответ</option>
+                    {q.choices.map((c) => (
+                      <option key={c}>{c}</option>
+                    ))}
+                  </select>
+                  {saved.answers[q.id] && (
+                    <span>
+                      {normalizeSchoolAnswer(saved.answers[q.id]) ===
+                      normalizeSchoolAnswer(q.answer)
+                        ? "Дұрыс."
+                        : "Қайталап көр."}{" "}
+                      {q.explanation}
+                    </span>
+                  )}
+                </label>
+              ))}
+              <button
+                type="button"
+                className="underline py-3"
+                onClick={() =>
+                  setSaved((s) => ({ ...s, seed: (s.seed + 6) % 100001 }))
+                }
+              >
+                Другие целевые задания
+              </button>
+            </details>
+          )}
           <div className="flex flex-wrap gap-3 mt-4">
             {available
               .filter((l) => l.id !== lesson.id)

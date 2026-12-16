@@ -1,5 +1,10 @@
 import type { Locale } from "./i18n";
-const strings = {
+export const strings = {
+  schoolNav: ["Education", "Образование", "Білім"],
+  studioNav: ["Teacher Studio", "Студия преподавателя", "Мұғалім студиясы"],
+  liveNav: ["Join a lesson", "Подключиться к уроку", "Сабаққа қосылу"],
+  guest: ["Guest", "Гость", "Қонақ"],
+  navigation: ["Navigation", "Навигация", "Бөлімдер"],
   headline: [
     "Open Kazakhstan through its language.",
     "Открой Казахстан через его язык.",

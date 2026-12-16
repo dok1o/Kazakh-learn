@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import Curriculum from "./Curriculum";
+import FoundationLibrary from "../curriculum-engine/FoundationLibrary";
 import TextbookWorkspace from "./TextbookWorkspace";
 import Classroom from "./Classroom";
 import {
@@ -10,10 +11,10 @@ import {
   type SchoolPlan,
 } from "./model";
 import { useStore } from "@/lib/store";
+import { editorialText } from "@/lib/editorial-i18n";
 import { p } from "@/lib/product-i18n";
 export default function School() {
   const { state } = useStore();
-  const ru = state.locale !== "en";
   const [plan, setPlan] = useState<SchoolPlan>(initialPlan);
   const [ready, setReady] = useState(false);
   const [message, setMessage] = useState("");
@@ -31,25 +32,18 @@ export default function School() {
       try {
         localStorage.setItem("til-school-v1", JSON.stringify(plan));
       } catch {
-        setMessage(
-          ru
-            ? "Не удалось сохранить план. Освободите место в браузере."
-            : "Could not save the plan. Check browser storage.",
-        );
+        setMessage(editorialText(state.locale, "school.0"));
       }
-  }, [plan, ready, ru]);
+  }, [plan, ready, state.locale]);
   const update = (patch: Partial<SchoolPlan>) =>
     setPlan((s) => ({ ...s, ...patch }));
   return (
     <div className="workspace">
       <p className="eyebrow">TIL EDUCATION / {p(state.locale, "local")}</p>
       <h1 className="editorial-title mt-4">{p(state.locale, "education")}</h1>
-      <p className="notice mt-7">
-        {ru
-          ? "Личный учебный план, не официальная школьная программа. Ниже доступен частичный каталог метаданных и пилот 11 класса. Укажите тему вручную с преподавателем. Выбор класса сохраняет предпочтения, но не означает наличие готового курса для этого класса."
-          : "A personal study planner, not an official school curriculum. A partial metadata catalogue and grade 11 pilot are available below. Enter a topic with your teacher. Selecting a grade saves your preference; it does not imply a complete grade-specific course."}
-      </p>
+      <p className="notice mt-7">{editorialText(state.locale, "school.1")}</p>
       <TextbookWorkspace />
+      <FoundationLibrary />
       <Curriculum />
       <Classroom />
       <form
@@ -58,18 +52,14 @@ export default function School() {
           e.preventDefault();
           if (
             plan.tasks.length &&
-            !confirm(
-              ru
-                ? "Заменить задания? Существующие ответы будут потеряны."
-                : "Replace tasks? Existing responses will be lost.",
-            )
+            !confirm(editorialText(state.locale, "school.2"))
           )
             return;
           update({ tasks: createSkillTasks(plan.topic.trim()) });
         }}
       >
         <label className="field">
-          {ru ? "Класс" : "Grade"}
+          {editorialText(state.locale, "school.3")}
           <select
             value={plan.grade}
             onChange={(e) => update({ grade: Number(e.target.value) })}
@@ -80,7 +70,7 @@ export default function School() {
           </select>
         </label>
         <label className="field">
-          {ru ? "Язык обучения" : "Instruction language"}
+          {editorialText(state.locale, "school.4")}
           <select
             value={plan.instructionLanguage}
             onChange={(e) =>
@@ -92,11 +82,13 @@ export default function School() {
           >
             <option value="kk">Қазақша</option>
             <option value="ru">Русский</option>
-            <option value="other">{ru ? "Другой" : "Other"}</option>
+            <option value="other">
+              {editorialText(state.locale, "school.5")}
+            </option>
           </select>
         </label>
         <label className="field">
-          {ru ? "Предмет" : "Subject"}
+          {editorialText(state.locale, "school.6")}
           <select
             value={plan.subject}
             onChange={(e) =>
@@ -108,7 +100,7 @@ export default function School() {
           </select>
         </label>
         <label className="field">
-          {ru ? "Четверть" : "Quarter"}
+          {editorialText(state.locale, "school.7")}
           <select
             value={plan.quarter}
             onChange={(e) => update({ quarter: Number(e.target.value) })}
@@ -119,9 +111,7 @@ export default function School() {
           </select>
         </label>
         <label className="field sm:col-span-2">
-          {ru
-            ? "Учебник и издание (необязательно, ручной ввод)"
-            : "Textbook and edition (optional, manual entry)"}
+          {editorialText(state.locale, "school.8")}
           <input
             maxLength={300}
             value={plan.textbook}
@@ -129,7 +119,7 @@ export default function School() {
           />
         </label>
         <label className="field sm:col-span-2">
-          {ru ? "Тема от преподавателя" : "Teacher-provided topic"}
+          {editorialText(state.locale, "school.9")}
           <input
             required
             maxLength={300}
@@ -138,16 +128,12 @@ export default function School() {
           />
         </label>
         <button className="btn-3d btn-Forest px-5 py-3 justify-self-start">
-          {ru
-            ? "Создать план самостоятельной работы"
-            : "Create a self-study plan"}
+          {editorialText(state.locale, "school.10")}
         </button>
       </form>
       <p role="status">{message}</p>
       <section className="mt-10">
-        <p className="eyebrow">
-          {ru ? "Четыре навыка / Самооценка" : "Four skills / Self-assessment"}
-        </p>
+        <p className="eyebrow">{editorialText(state.locale, "school.11")}</p>
         {plan.tasks.map((task) => (
           <article className="border-b border-line py-7" key={task.id}>
             <div className="flex justify-between gap-4">
@@ -164,14 +150,12 @@ export default function School() {
                     })
                   }
                 />
-                {ru ? "Выполнено" : "Completed"}
+                {editorialText(state.locale, "school.12")}
               </label>
             </div>
             <p className="text-ink2 mt-3 leading-relaxed">{task.instruction}</p>
             <label className="field mt-4">
-              {ru
-                ? "Ваш ответ / заметки для обсуждения"
-                : "Your response / discussion notes"}
+              {editorialText(state.locale, "school.13")}
               <textarea
                 maxLength={10000}
                 value={task.response}
@@ -187,11 +171,7 @@ export default function School() {
           </article>
         ))}
       </section>
-      <p className="content-note">
-        {ru
-          ? "Задания являются авторскими рамками самостоятельной работы. Тексты и аудио подбираются с преподавателем. Автоматическая оценка устной речи не производится."
-          : "These are original self-study task frameworks. Texts and audio must be selected with a teacher. Spoken language is not automatically assessed."}
-      </p>
+      <p className="content-note">{editorialText(state.locale, "school.14")}</p>
     </div>
   );
 }

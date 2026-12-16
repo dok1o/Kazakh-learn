@@ -10,11 +10,12 @@ import {
 } from "./model";
 import { supabase } from "@/modules/auth/client";
 import Live from "./Live";
+import ReviewPanel from "./ReviewPanel";
 import LessonPlayer from "@/components/LessonPlayer";
 import { useStore } from "@/lib/store";
+import { editorialText } from "@/lib/editorial-i18n";
 export default function Studio() {
   const { state } = useStore();
-  const ru = state.locale !== "en";
   const [draft, setDraft] = useState<LessonDraft | null>(null);
   const [library, setLibrary] = useState<LessonDraft[]>([]);
   const [source, setSource] = useState("");
@@ -48,17 +49,9 @@ export default function Studio() {
       localStorage.setItem("til-drafts-v1", JSON.stringify(items));
       setLibrary(items);
       setDraft(next);
-      setMessage(
-        ru
-          ? "Черновик сохранён в этом браузере. Не опубликован."
-          : "Draft saved in this browser. Not published.",
-      );
+      setMessage(editorialText(state.locale, "studio.42"));
     } catch {
-      setMessage(
-        ru
-          ? "Хранилище переполнено. Экспортируйте JSON."
-          : "Storage is full. Export JSON.",
-      );
+      setMessage(editorialText(state.locale, "studio.43"));
     }
   };
   if (preview && draft)
@@ -74,7 +67,7 @@ export default function Studio() {
             onClick={() => setPreview(false)}
             className="btn-3d btn-Forest px-5 py-3"
           >
-            {ru ? "Вернуться к редактору" : "Back to editor"}
+            {editorialText(state.locale, "studio.44")}
           </button>
         )}
       />
@@ -83,23 +76,19 @@ export default function Studio() {
     <div className="workspace">
       <p className="eyebrow">TIL / TEACHER STUDIO / LOCAL DRAFTS</p>
       <h1 className="editorial-title mt-4">
-        {ru ? "Пространство преподавателя." : "Space to teach."}
+        {editorialText(state.locale, "studio.45")}
       </h1>
-      <p className="notice mt-7">
-        {ru
-          ? "Локальный редактор доступен для ознакомления, но не выдаёт преподавательских прав. Публикация, классы и ИИ требуют подтверждения роли на сервере. Никаких фиктивных учеников и результатов."
-          : "The local editor is open for exploration; it does not grant teacher permissions. Publishing, classes and AI require a server-verified role. No simulated students or results."}
-      </p>
+      <p className="notice mt-7">{editorialText(state.locale, "studio.46")}</p>
       <div className="flex flex-wrap gap-3 mt-7">
         <button
-          onClick={() => setDraft(emptyDraft())}
+          onClick={() => setDraft(emptyDraft(state.locale))}
           className="btn-3d btn-Forest px-5 py-3"
         >
           <Plus className="inline w-4 h-4 mr-2" />
-          {ru ? "Новый урок" : "New lesson"}
+          {editorialText(state.locale, "studio.47")}
         </button>
         <label className="btn-3d btn-ghost3d px-5 py-3 cursor-pointer">
-          {ru ? "Импорт JSON" : "Import JSON"}
+          {editorialText(state.locale, "studio.48")}
           <input
             type="file"
             accept=".json,application/json"
@@ -112,11 +101,7 @@ export default function Studio() {
                 setDraft(draftSchema.parse(JSON.parse(await file.text())));
                 setMessage("");
               } catch {
-                setMessage(
-                  ru
-                    ? "Файл не соответствует схеме урока."
-                    : "Invalid lesson schema.",
-                );
+                setMessage(editorialText(state.locale, "studio.49"));
               }
               e.target.value = "";
             }}
@@ -126,7 +111,7 @@ export default function Studio() {
       {library.length > 0 && (
         <section className="mt-7 border-y border-line py-4">
           <h2 className="font-semibold">
-            {ru ? "Моя локальная библиотека" : "My local library"}
+            {editorialText(state.locale, "studio.50")}
           </h2>
           {library.map((d) => (
             <button
@@ -146,7 +131,7 @@ export default function Studio() {
         <div className="grid gap-6 mt-8">
           <div className="grid sm:grid-cols-[1fr_100px] gap-4">
             <label className="field">
-              {ru ? "Тема" : "Title"}
+              {editorialText(state.locale, "studio.51")}
               <input
                 maxLength={300}
                 value={draft.title}
@@ -156,7 +141,7 @@ export default function Studio() {
               />
             </label>
             <label className="field">
-              {ru ? "Класс" : "Grade"}
+              {editorialText(state.locale, "studio.52")}
               <input
                 type="number"
                 min={1}
@@ -173,7 +158,7 @@ export default function Studio() {
             </label>
           </div>
           <label className="field">
-            {ru ? "Образовательные цели" : "Learning objectives"}
+            {editorialText(state.locale, "studio.53")}
             <textarea
               maxLength={3000}
               value={draft.objectives}
@@ -238,16 +223,10 @@ export default function Studio() {
               {(["title", "text", "explanation"] as const).map((key) => (
                 <label key={key} className="field">
                   {key === "title"
-                    ? ru
-                      ? "Заголовок"
-                      : "Heading"
+                    ? editorialText(state.locale, "studio.54")
                     : key === "text"
-                      ? ru
-                        ? "Материал / инструкция"
-                        : "Material / instruction"
-                      : ru
-                        ? "Объяснение и критерии"
-                        : "Explanation and rubric"}
+                      ? editorialText(state.locale, "studio.55")
+                      : editorialText(state.locale, "studio.56")}
                   <textarea
                     maxLength={
                       key === "text" ? 10000 : key === "title" ? 300 : 3000
@@ -266,9 +245,7 @@ export default function Studio() {
                 </label>
               ))}
               <label className="field">
-                {ru
-                  ? "Допустимые ответы, по одному на строке. Пусто — без автоматической оценки."
-                  : "Accepted answers, one per line. Empty = no automatic grading."}
+                {editorialText(state.locale, "studio.57")}
                 <textarea
                   value={b.accepted.join("\n")}
                   onChange={(e) =>
@@ -291,7 +268,7 @@ export default function Studio() {
               </label>
               <div className="grid sm:grid-cols-2 gap-4">
                 <label className="field">
-                  {ru ? "Навык" : "Skill"}
+                  {editorialText(state.locale, "studio.58")}
                   <select
                     value={b.kind}
                     onChange={(e) =>
@@ -314,7 +291,7 @@ export default function Studio() {
                   </select>
                 </label>
                 <label className="field">
-                  {ru ? "Минуты" : "Minutes"}
+                  {editorialText(state.locale, "studio.59")}
                   <input
                     type="number"
                     min={1}
@@ -343,13 +320,21 @@ export default function Studio() {
                 ...draft,
                 blocks: [
                   ...draft.blocks,
-                  { ...emptyDraft().blocks[0], title: "Новый блок" },
+                  {
+                    ...emptyDraft(state.locale).blocks[0],
+                    title:
+                      state.locale === "kk"
+                        ? "Жаңа блок"
+                        : state.locale === "en"
+                          ? "New block"
+                          : "Новый блок",
+                  },
                 ],
                 status: "draft",
               })
             }
           >
-            {ru ? "Добавить блок" : "Add block"}
+            {editorialText(state.locale, "studio.60")}
           </button>
           <label className="flex gap-3 items-center">
             <input
@@ -362,13 +347,11 @@ export default function Studio() {
                 })
               }
             />
-            {ru
-              ? "Я проверил материал (локальная отметка, не публикация)"
-              : "I reviewed the material (local label, not publication)"}
+            {editorialText(state.locale, "studio.61")}
           </label>
           <div className="flex flex-wrap gap-3">
             <button onClick={save} className="btn-3d btn-Forest px-5 py-3">
-              {ru ? "Сохранить версию" : "Save version"}
+              {editorialText(state.locale, "studio.62")}
             </button>
             <button
               className="btn-3d btn-ghost3d px-5 py-3"
@@ -378,7 +361,7 @@ export default function Studio() {
                 else setMessage(parsed.error.message);
               }}
             >
-              {ru ? "Предпросмотр" : "Preview"}
+              {editorialText(state.locale, "studio.63")}
             </button>
             <button
               className="btn-3d btn-ghost3d px-5 py-3"
@@ -394,20 +377,17 @@ export default function Studio() {
                 URL.revokeObjectURL(url);
               }}
             >
-              {ru ? "Экспорт JSON" : "Export JSON"}
+              {editorialText(state.locale, "studio.64")}
             </button>
           </div>
+          <ReviewPanel key={draft.id} draft={draft} />
           <Live draft={draft} />
           <section className="mt-4 border-t border-line pt-6">
             <h2 className="text-xl font-semibold">
-              {ru
-                ? "ИИ-ассистент / исходный план"
-                : "AI assistant / source plan"}
+              {editorialText(state.locale, "studio.65")}
             </h2>
             <p className="text-sm text-ink2 mt-3">
-              {ru
-                ? "Текст и TXT до 200 КБ. Не загружайте персональные данные учеников. PDF, DOCX и OCR пока не поддерживаются. ИИ доступен только после настройки серверной функции и подтверждения роли."
-                : "Paste text or TXT up to 200 KB. Do not upload student personal data. PDF, DOCX and OCR are not supported yet. AI needs a configured server function and a verified teacher role."}
+              {editorialText(state.locale, "studio.66")}
             </p>
             <input
               className="mt-4 max-w-full"
@@ -426,9 +406,7 @@ export default function Studio() {
               }}
             />
             <label className="field mt-4">
-              {ru
-                ? "План без персональных данных"
-                : "Plan without personal data"}
+              {editorialText(state.locale, "studio.67")}
               <textarea
                 maxLength={30000}
                 value={source}
@@ -456,11 +434,7 @@ export default function Studio() {
                   if (error) throw error;
                   const result = draftSchema.parse(data);
                   setDraft({ ...result, status: "draft" });
-                  setMessage(
-                    ru
-                      ? "ИИ-черновик: проверьте каждый блок перед использованием."
-                      : "AI draft: review every block before use.",
-                  );
+                  setMessage(editorialText(state.locale, "studio.68"));
                 } catch (e) {
                   setMessage(
                     e instanceof Error ? e.message : "Generation failed",
@@ -470,16 +444,13 @@ export default function Studio() {
                 }
               }}
             >
-              {busy ? "…" : ru ? "Создать ИИ-черновик" : "Generate AI draft"}
+              {busy ? "…" : editorialText(state.locale, "studio.69")}
             </button>
           </section>
         </div>
       )}
       <p role="status" className="notice mt-6">
-        {message ||
-          (ru
-            ? "Черновики хранятся на устройстве. Экспортируйте JSON для резервного копирования."
-            : "Drafts stay on this device. Export JSON for backup.")}
+        {message || editorialText(state.locale, "studio.70")}
       </p>
     </div>
   );

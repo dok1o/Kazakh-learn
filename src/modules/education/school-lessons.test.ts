@@ -24,8 +24,9 @@ describe("real school learning content", () => {
   it("does not invent topic 25 or erase part identity", () => {
     expect(schoolLessons.some((l) => l.numbers.includes(25))).toBe(false);
     expect(
-      schoolLessons.filter((l) => l.grade === 11 && l.numbers.includes(1)),
+      schoolLessons.filter((l) => l.bookId === tilBayraqEdition.bookId && l.numbers.includes(1)),
     ).toHaveLength(2);
+    expect(schoolLessons.find(l => l.id === "arman11-stem-founders")?.bookId).not.toBe(tilBayraqEdition.bookId);
     expect(tilBayraqEdition.parts.map((p) => p.isbn)).toEqual([
       "978-601-7817-33-6",
       "978-601-7817-35-0",

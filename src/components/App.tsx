@@ -209,11 +209,11 @@ function Shell() {
     { id: "stories", label: tr("stories"), icon: MessagesSquare },
     { id: "culture", label: p(state.locale, "culture"), icon: Globe },
     { id: "progress", label: tr("progress"), icon: ChartNoAxesColumn },
-    { id: "school", label: "Education", icon: GraduationCap },
-    { id: "studio", label: "Teacher Studio", icon: PanelTop },
+    { id: "school", label: p(state.locale, "schoolNav"), icon: GraduationCap },
+    { id: "studio", label: p(state.locale, "studioNav"), icon: PanelTop },
     {
       id: "live",
-      label: state.locale === "ru" ? "Подключиться к уроку" : "Join a lesson",
+      label: p(state.locale, "liveNav"),
       icon: PanelTop,
     },
     { id: "account", label: p(state.locale, "account"), icon: UserRound },
@@ -243,7 +243,7 @@ function Shell() {
           ))}
         </nav>
         <p className="text-xs text-ink2 mt-auto pt-8">
-          {state.name || (state.locale === "ru" ? "Гость" : "Guest")}
+          {state.name || p(state.locale, "guest")}
           <br />
           {p(state.locale, "local")}
         </p>
@@ -268,7 +268,7 @@ function Shell() {
             {p(state.locale, "account")}
           </button>
           <select
-            aria-label="Navigation"
+            aria-label={p(state.locale, "navigation")}
             className="mobile-destinations"
             value={view}
             onChange={(e) => open(e.target.value as View)}

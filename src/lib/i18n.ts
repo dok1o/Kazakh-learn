@@ -1,6 +1,6 @@
 export type Locale = "en" | "ru" | "kk";
 
-const dict = {
+export const dict = {
   en: {
     howItWorks: "How it works",
     course: "The course",
@@ -359,7 +359,7 @@ export function t(locale: Locale, key: MsgKey): string {
 }
 
 // Kazakh UI draft: requires editorial review. Legacy content remains EN/RU.
-const kk: Record<MsgKey, string> = {
+export const kk: Record<MsgKey, string> = {
   ...dict.ru,
   learn: "Оқу",
   practice: "Жаттығу",

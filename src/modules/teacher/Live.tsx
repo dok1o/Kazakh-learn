@@ -4,6 +4,7 @@ import { z } from "zod";
 import { supabase } from "@/modules/auth/client";
 import { draftSchema, type LessonDraft } from "./model";
 import { useStore } from "@/lib/store";
+import { editorialText } from "@/lib/editorial-i18n";
 const roomSchema = z.object({
   id: z.string(),
   title: z.string(),
@@ -38,7 +39,6 @@ const roomSchema = z.object({
 type Room = z.infer<typeof roomSchema>;
 export default function Live({ draft }: { draft?: LessonDraft }) {
   const { state } = useStore();
-  const ru = state.locale !== "en";
   const [roomId, setRoomId] = useState("");
   const [presentation, setPresentation] = useState(false);
   const [room, setRoom] = useState<Room | null>(null);
@@ -184,7 +184,7 @@ export default function Live({ draft }: { draft?: LessonDraft }) {
         </h2>
         {room.state === "Lobby" && (
           <p className="text-2xl mt-6">
-            {ru ? "Ожидаем начала занятия" : "Waiting for the lesson"}
+            {editorialText(state.locale, "live.15")}
           </p>
         )}
         {room.task && (
@@ -202,7 +202,7 @@ export default function Live({ draft }: { draft?: LessonDraft }) {
           <p className="text-xl mt-6 whitespace-pre-wrap">{room.explanation}</p>
         )}
         <p className="mt-6 text-lg">
-          {ru ? "Участников" : "Participants"}: {room.participants}
+          {editorialText(state.locale, "live.16")}: {room.participants}
         </p>
         <button
           className="underline mt-8 self-start text-base"
@@ -211,7 +211,7 @@ export default function Live({ draft }: { draft?: LessonDraft }) {
             if (document.fullscreenElement) void document.exitFullscreen();
           }}
         >
-          {ru ? "Выйти из презентации" : "Exit presentation"}
+          {editorialText(state.locale, "live.17")}
         </button>
       </section>
     );
@@ -219,13 +219,9 @@ export default function Live({ draft }: { draft?: LessonDraft }) {
     return (
       <section className="mt-8 notice">
         <h2 className="font-semibold">
-          {ru ? "Интерактивные занятия" : "Live lessons"}
+          {editorialText(state.locale, "live.18")}
         </h2>
-        <p>
-          {ru
-            ? "Нужны Supabase и миграция комнат. В этом режиме комната не создаётся и подключения учеников не имитируются."
-            : "Requires Supabase and the rooms migration. No room is created and no participants are simulated in local mode."}
-        </p>
+        <p>{editorialText(state.locale, "live.19")}</p>
       </section>
     );
   return (
@@ -235,12 +231,10 @@ export default function Live({ draft }: { draft?: LessonDraft }) {
     >
       <p className="eyebrow">TIL LIVE / CLOUD PILOT</p>
       <h2 className="text-2xl font-semibold mt-3">
-        {ru ? "Интерактивное занятие" : "Live lesson"}
+        {editorialText(state.locale, "live.20")}
       </h2>
       <p className="text-sm text-ink2 mt-3">
-        {ru
-          ? "Вход обязателен. Защищённые уведомления Realtime; состояние повторно читается из БД. При отсутствии соединения — резервный опрос раз в 30 секунд. Вернитесь после обрыва сети — текущее задание восстановится. Код действует 4 часа."
-          : "Sign-in required. Private Realtime invalidations; authoritative state is read from the database. A 30-second fallback runs only while disconnected. Reconnect after a network interruption to recover the current task. Codes expire after 4 hours."}
+        {editorialText(state.locale, "live.21")}
       </p>
       {!room && (
         <div className="grid gap-4 mt-6">
@@ -260,9 +254,7 @@ export default function Live({ draft }: { draft?: LessonDraft }) {
                 })
               }
             >
-              {ru
-                ? "Создать комнату из проверенного урока"
-                : "Create room from reviewed lesson"}
+              {editorialText(state.locale, "live.22")}
             </button>
           )}
           <form
@@ -274,18 +266,13 @@ export default function Live({ draft }: { draft?: LessonDraft }) {
                   p_code: code,
                 });
                 if (error) throw error;
-                if (!data)
-                  throw Error(
-                    ru
-                      ? "Код недействителен, истёк или превышен лимит попыток."
-                      : "Code invalid, expired or join attempt limit reached.",
-                  );
+                if (!data) throw Error(editorialText(state.locale, "live.23"));
                 connect(z.string().uuid().parse(data));
               });
             }}
           >
             <label className="field flex-1">
-              {ru ? "Код занятия" : "Lesson code"}
+              {editorialText(state.locale, "live.24")}
               <input
                 autoCapitalize="characters"
                 value={code}
@@ -299,7 +286,7 @@ export default function Live({ draft }: { draft?: LessonDraft }) {
               disabled={busy}
               className="btn-3d btn-Forest px-5 py-3 self-end"
             >
-              {ru ? "Подключиться" : "Join"}
+              {editorialText(state.locale, "live.25")}
             </button>
           </form>
         </div>
@@ -321,7 +308,7 @@ export default function Live({ draft }: { draft?: LessonDraft }) {
                 root.current?.requestFullscreen().catch(() => {});
               }}
             >
-              {ru ? "Режим доски" : "Presentation mode"}
+              {editorialText(state.locale, "live.26")}
             </button>
           </div>
           {room.teacher && (
@@ -331,7 +318,7 @@ export default function Live({ draft }: { draft?: LessonDraft }) {
                   width={180}
                   height={180}
                   src={qr}
-                  alt={ru ? "QR подключения" : "Join QR code"}
+                  alt={editorialText(state.locale, "live.27")}
                 />
               )}
               <div>
@@ -339,7 +326,7 @@ export default function Live({ draft }: { draft?: LessonDraft }) {
                   {room.code}
                 </p>
                 <p className="mt-3">
-                  {ru ? "Участников" : "Participants"}: {room.participants}
+                  {editorialText(state.locale, "live.28")}: {room.participants}
                 </p>
               </div>
             </div>
@@ -366,12 +353,8 @@ export default function Live({ draft }: { draft?: LessonDraft }) {
                 }
               >
                 {room.state === "Active"
-                  ? ru
-                    ? "Остановить ответы"
-                    : "Pause answers"
-                  : ru
-                    ? "Открыть ответы"
-                    : "Open answers"}
+                  ? editorialText(state.locale, "live.29")
+                  : editorialText(state.locale, "live.30")}
               </button>
               <button
                 disabled={busy || room.stage === 0}
@@ -392,7 +375,7 @@ export default function Live({ draft }: { draft?: LessonDraft }) {
                 className="btn-3d btn-ghost3d px-4 py-3"
                 onClick={() => control("Finished")}
               >
-                {ru ? "Завершить" : "Finish"}
+                {editorialText(state.locale, "live.31")}
               </button>
             </div>
           )}
@@ -413,7 +396,7 @@ export default function Live({ draft }: { draft?: LessonDraft }) {
               }}
             >
               <label className="field">
-                {ru ? "Ваш ответ" : "Your response"}
+                {editorialText(state.locale, "live.32")}
                 <textarea
                   required
                   maxLength={10000}
@@ -422,42 +405,33 @@ export default function Live({ draft }: { draft?: LessonDraft }) {
                 />
               </label>
               <button disabled={busy} className="btn-3d btn-Forest px-5 py-3">
-                {ru ? "Отправить" : "Submit"}
+                {editorialText(state.locale, "live.33")}
               </button>
             </form>
           )}
           {!room.teacher && (
             <p className="text-ink2 mt-5" role="status">
               {room.submitted
-                ? ru
-                  ? "Ответ сохранён. Ожидайте преподавателя."
-                  : "Response saved. Wait for your teacher."
+                ? editorialText(state.locale, "live.34")
                 : room.state === "Lobby"
-                  ? ru
-                    ? "Ожидаем начала занятия."
-                    : "Waiting for the lesson to start."
+                  ? editorialText(state.locale, "live.35")
                   : room.state !== "Active"
-                    ? ru
-                      ? "Приём ответов закрыт."
-                      : "Answers are closed."
+                    ? editorialText(state.locale, "live.36")
                     : ""}
             </p>
           )}
           {room.teacher && !!room.report?.length && (
             <section className="mt-7">
               <h3 className="text-xl">
-                {ru
-                  ? "Результаты класса — только агрегаты"
-                  : "Class results — aggregates only"}
+                {editorialText(state.locale, "live.37")}
               </h3>
               {room.report.map((r) => (
                 <p className="py-3 border-b border-line" key={r.stage}>
-                  {r.stage + 1}: {r.responses} {ru ? "ответов" : "responses"} ·{" "}
+                  {r.stage + 1}: {r.responses}{" "}
+                  {editorialText(state.locale, "live.38")} ·{" "}
                   {r.graded
-                    ? `${r.correct}/${r.graded} ${ru ? "по заданному критерию" : "met the defined criterion"}`
-                    : ru
-                      ? "без автоматической оценки"
-                      : "ungraded"}
+                    ? `${r.correct}/${r.graded} ${editorialText(state.locale, "live.39")}`
+                    : editorialText(state.locale, "live.40")}
                 </p>
               ))}
               <button
@@ -500,7 +474,7 @@ export default function Live({ draft }: { draft?: LessonDraft }) {
             sessionStorage.removeItem("til-room-id");
           }}
         >
-          {ru ? "Выйти из просмотра комнаты" : "Leave room view"}
+          {editorialText(state.locale, "live.41")}
         </button>
       )}
     </section>

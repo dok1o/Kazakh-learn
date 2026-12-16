@@ -1,4 +1,8 @@
 import { z } from "zod";
+import {
+  contentPacks,
+  assembleContentPack,
+} from "../curriculum-engine/content-packs.ts";
 
 export const schoolLessonSchema = z.object({
   id: z.string(),
@@ -9,6 +13,7 @@ export const schoolLessonSchema = z.object({
     .default(["reading", "writing", "speaking", "grammar"]),
   bookId: z.string().default("216-ru-11-2020-9"),
   grade: z.number().int().default(11),
+  subject: z.string().default("Қазақ тілі мен әдебиеті"),
   learningGoals: z.array(z.string()).default([]),
   title: z.string(),
   section: z.string(),
@@ -448,6 +453,7 @@ export const schoolLessons: SchoolLesson[] = z.array(schoolLessonSchema).parse([
     model:
       "Мен табиғатты зерттейтін маманмен сөйлескім келеді. Өз сұрақтарымды дайындаймын. Әркім жаңа нәрсе үйрене алады. Ешкім барлық істі бірден біліп тумайды.",
   },
+  ...contentPacks.map(assembleContentPack),
 ]);
 export const normalizeSchoolAnswer = (s: string) =>
   s
@@ -457,7 +463,14 @@ export const normalizeSchoolAnswer = (s: string) =>
     .replace(/[.!?]+$/u, "")
     .replace(/\s+/g, " ");
 
-export const schoolEditions = [
+export const schoolEditions: {
+  bookId: string;
+  year: number;
+  publisher: string;
+  authors: string[];
+  parts: { part: number; pages: number | null; isbn: string; source: string }[];
+  coverage: string;
+}[] = [
   tilBayraqEdition,
   {
     bookId: "216-5b4c537c1d9f8fe5",
@@ -489,3 +502,74 @@ export const schoolEditions = [
     coverage: "partial-confirmed-headings-not-full-toc",
   },
 ];
+
+// Separate identities: publisher metadata does not confer current legal admission.
+schoolEditions.push({
+  bookId: "216-b4f09a1560060df1",
+  year: 2019,
+  publisher: "Көкжиек-Горизонт",
+  authors: [
+    "Ф. Ш. Оразбаева",
+    "Ж. Т. Дәулетбекова",
+    "А. Қ. Рауандина",
+    "Р. С. Рахметова",
+    "Б. Қ. Мүкеева",
+  ],
+  parts: [
+    {
+      part: 1,
+      pages: 172,
+      isbn: "978-601-7832-91-9",
+      source:
+        "https://expert.study-inn.kz/media/attachments/2026/10/22/10--1-i.pdf",
+    },
+    {
+      part: 2,
+      pages: null,
+      isbn: "978-601-7832-92-6",
+      source:
+        "https://expert.study-inn.kz/media/attachments/2026/10/22/10--2-i.pdf",
+    },
+  ],
+  coverage:
+    "partial-headings; part2 bibliography contains conflicting 172/174 page statements",
+});
+schoolEditions.push({
+  bookId: "216-ru-5-2017-2",
+  year: 2017,
+  publisher: "Көкжиек-Горизонт",
+  authors: [
+    "Ф. Ш. Оразбаева",
+    "Ж. Т. Дәулетбекова",
+    "А. Қ. Рауандина",
+    "Р. С. Рахметова",
+    "Қ. С. Жайлаубаева",
+  ],
+  parts: [
+    {
+      part: 1,
+      pages: 132,
+      isbn: "978-601-7832-35-3",
+      source:
+        "https://expert.study-inn.kz/media/attachments/2026/10/22/5--1-i.pdf",
+    },
+  ],
+  coverage: "partial-confirmed-headings-not-full-toc",
+});
+
+schoolEditions.push({
+  bookId: "216-9e3d66c7025abd30",
+  year: 2020,
+  publisher: "Арман-ПВ",
+  authors: ["Т. Н. Ермекова", "К. Ә. Бертілеуова", "Р. Н. Мұнасаева"],
+  parts: [
+    {
+      part: 1,
+      pages: 144,
+      isbn: "978-601-318-295-7",
+      source:
+        "https://www.armanpv.com/_files/ugd/f18fa9_ecfdf098146a4f7bb2ca362b7b2aa3d4.pdf",
+    },
+  ],
+  coverage: "partial-first-section-and-first-heading-only; STEM; no full TOC",
+});
