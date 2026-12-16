@@ -43,7 +43,10 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Actual protected Preview browser acceptance
         if: always() && !cancelled()
-        run: npx playwright test --config tests/cloud/playwright.config.ts
+        run: PLAYWRIGHT_JSON_OUTPUT_FILE=.cache/ci-cloud-browser.json npx playwright test --config tests/cloud/playwright.config.ts --reporter=list,json
+      - name: Browser result annotations
+        if: always()
+        run: node scripts/staging-ci-summary.mjs .cache/ci-cloud-browser.json
       - name: Publish redacted assertions only
         if: always()
         uses: actions/upload-artifact@v4

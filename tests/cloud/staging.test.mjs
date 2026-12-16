@@ -33,6 +33,7 @@ after(async()=>{
  for(const c of Object.values(clients)) {await c.removeAllChannels();await c.auth.signOut();}
  // Delete only identities created by this invocation, never pre-existing resources.
  for(const id of created){const r=await admin.auth.admin.deleteUser(id);if(r.error)results.push({name:'synthetic cleanup',passed:false});}
+ console.log('::notice title=Staging authenticated assertions::'+JSON.stringify({serviceCredentialPresent:!!secret,results}));
  await mkdir('.cache/staging-results',{recursive:true});
  await writeFile('.cache/staging-results/authenticated-api.json',JSON.stringify({commit:process.env.GITHUB_SHA,results,limitations:['Admin-confirmed synthetic identities do not verify SMTP delivery or Google OAuth.','API tests do not replace browser persona acceptance.']},null,2));
 }, {timeout:120000});

@@ -19,6 +19,11 @@ await check('Preview protection / authorized access', async () => {
  return {passed:r.ok && html.includes('TIL'),status:r.status,automationCredentialPresent:!!bypass,reason:r.ok?'response-inspected':'protection-or-http-failure'};
 });
 for(const slug of ['generate-lesson','curriculum-lesson','delete-account']) {
+ await check(`${slug}: exact-origin CORS preflight`,async()=>{
+  const r=await fetch(`${backend}/functions/v1/${slug}`,{method:'OPTIONS',headers:{Origin:origin,'Access-Control-Request-Method':'POST'},signal:AbortSignal.timeout(20000)});
+  return {passed:r.ok&&r.headers.get('access-control-allow-origin')===origin,status:r.status};
+ });
+
  await check(`${slug}: unauthenticated request rejected`,async()=>{
   const r=await fetch(`${backend}/functions/v1/${slug}`,{method:'POST',headers:{apikey:process.env.TIL_STAGING_PUBLISHABLE_KEY,Origin:origin,'Content-Type':'application/json'},body:'{}',signal:AbortSignal.timeout(20000)});
   return {passed:r.status===401,status:r.status};
@@ -27,4 +32,5 @@ for(const slug of ['generate-lesson','curriculum-lesson','delete-account']) {
 await mkdir('.cache/staging-results',{recursive:true});
 await writeFile('.cache/staging-results/public-probe.json',JSON.stringify({commit:process.env.GITHUB_SHA??null,results},null,2));
 console.log(JSON.stringify(results));
+console.log("::notice title=Staging public probes::"+JSON.stringify(results));
 if(results.some(r=>!r.passed))process.exitCode=1;
