@@ -86,3 +86,19 @@ OCR, PDF, личный ҚМЖ/КТЖ и аудиофайлы остаются н
 - Все91 индивидуальные поиски источников приняты владельцем; новые повторные исследования без новых оснований не ведутся. Недоступные TOC не заменены выдуманными темами/полным годовым покрытием.
 - Методическое, языковое и культурное одобрение, разрешённые записи, собственная модель и физические устройства — отдельные внешние требования.
 - Нет разрешения на реальные данные несовершеннолетних, public production, платные ресурсы или merge main. Правовая проверка Казахстана/инфраструктуры/согласий обязательна перед реальными школами, но не перед синтетическим test stand.
+
+## Продолжение: минимальные действия владельца для удалённой приёмки
+
+Встроенного browser-control инструмента в этой сессии нет; Browser Connector lookup вернул unsupported. Доступен локальный Playwright, но его сеть ограничена. Поэтому **действительно запущен** отдельный GitHub Actions workflow `TIL isolated staging acceptance` на текущей ветке. Это обычный GitHub-hosted Ubuntu runner публичного репозитория, не платный браузерный сервис. Production/Pages workflow не используется. Полный тест намеренно не выдаёт success, если credentials отсутствуют.
+
+GitHub connection разрешает push/workflow runs/checks reads, но чтение repository Actions secrets/variables и permissions API возвращает403. Из этой сессии нельзя безопасно заполнить нужные GitHub secret stores или получить Google/provider credentials. Не присылайте значения в чат.
+
+**Единый минимум для реального cloud acceptance:**
+
+1. В существующем Vercel `til-staging-synthetic` → Settings → Deployment Protection → **Protection Bypass for Automation** получить предназначенный провайдером automation secret. Оставить Deployment Protection включённым. Не создавать публичный bypass endpoint/домен. Добавить значение напрямую в GitHub `dok1o/Kazakh-learn` → Settings → Secrets and variables → Actions → repository secret **`TIL_STAGING_VERCEL_AUTOMATION_BYPASS_SECRET`**. Это единственный разрешённый механизм доступа runner к защищённому Preview; header отправляется только точному origin Preview, не Supabase.
+2. В существующем Supabase `til-staging-synthetic` взять server-only secret/service_role key, предназначенный только этому синтетическому проекту. В том же GitHub Secret Manager добавить **`TIL_STAGING_SERVICE_KEY`**. Не использовать production key, database password или personal access token. Runner создаёт реальные временные synthetic Auth Admin identities, назначает тестовые роли через service backend и удаляет **только** собственных пользователей. Никаких SQL-auth identities и реальных учеников.
+3. После добавления сообщить только «secrets настроены», без значений. Агент повторит push-triggered run на закреплённой ветке; workflow_dispatch на non-default branch может быть недоступен до появления workflow в default branch, поэтому main ради запуска не менять. Для ручного retry можно Re-run jobs существующего запуска в Actions.
+
+Google OAuth: отдельно настроить Web OAuth client в Google Cloud с callback `https://mffvrgbwszdyasiumrso.supabase.co/auth/v1/callback`, затем ID/secret в Supabase Authentication → Sign In / Providers → Google. Разрешить точный staging app redirect. Этот provider не настраивается доступным connector update_auth_config; не просить ключ в чате и не выключать email confirmation ради демонстрации Google. Проверка реальной доставки email/recovery потребует разрешённого тестового inbox/SMTP; admin-generated recovery link не выдаётся за проверенную доставку.
+
+Собственная модель: вне GitHub/frontend поместить в Supabase Secret Manager KAZAKH_AI_BASE_URL (полныйHTTPS endpoint), KAZAKH_AI_API_KEY, KAZAKH_AI_MODEL и KAZAKH_AI_PROVIDER (rest/openai-compatible); подтвердить лимит расходов/retention/location и разрешение104-case benchmark. Пока не разрешено — generation flag false,0вызовов. Правовые/методические решения отдельны от этих двух технических secrets.
