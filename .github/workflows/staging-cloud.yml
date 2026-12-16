@@ -1,0 +1,54 @@
+name: TIL isolated staging acceptance
+on:
+  push:
+    branches: [arena/dbfc81db-kazakh-learn]
+    paths:
+      - '.github/workflows/staging-cloud.yml'
+      - 'tests/cloud/**'
+      - 'scripts/staging-*.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: til-isolated-staging-acceptance
+  cancel-in-progress: false
+jobs:
+  cloud:
+    if: github.ref == 'refs/heads/arena/dbfc81db-kazakh-learn'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      TIL_STAGING_URL: https://til-staging-synthetic-cvptvzbpr-path2-uni1.vercel.app
+      TIL_STAGING_SUPABASE_URL: https://mffvrgbwszdyasiumrso.supabase.co
+      TIL_STAGING_PUBLISHABLE_KEY: sb_publishable_uC8fx5_K0k92ZFjOkFrZkw_-3tBVjYJ
+      # Never available to build/client code, PR workflows, traces or artifacts.
+      TIL_STAGING_SERVICE_KEY: ${{ secrets.TIL_STAGING_SERVICE_KEY }}
+      VERCEL_AUTOMATION_BYPASS_SECRET: ${{ secrets.TIL_STAGING_VERCEL_AUTOMATION_BYPASS_SECRET }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Public network, protection and Edge negative-path probes
+        run: node scripts/staging-probe.mjs
+      - name: Actual authenticated API and WebSocket acceptance
+        if: always() && !cancelled()
+        run: node --test --test-concurrency=1 tests/cloud/staging.test.mjs
+      - name: Install Chromium
+        if: always() && !cancelled()
+        run: npx playwright install --with-deps chromium
+      - name: Actual protected Preview browser acceptance
+        if: always() && !cancelled()
+        run: npx playwright test --config tests/cloud/playwright.config.ts
+      - name: Publish redacted assertions only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: staging-assertions-${{ github.sha }}
+          path: .cache/staging-results/*.json
+          retention-days: 7
+          if-no-files-found: warn
