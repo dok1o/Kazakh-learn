@@ -1,3 +1,9 @@
+# Actual staging deployment / correction
+
+Separate test deployment523dd22f5463e7065fd818c02d36c1910383405b is READY/STAGED: https://til-staging-synthetic-cvptvzbpr-path2-uni1.vercel.app . Still **not cloud accepted**. Static export requires tracked framework:null with outputDirectory:out; nextjs preset plus out failed NEXT_NO_ROUTES_MANIFEST on real Vercel. Create deployments with explicit target staging (preview environment): first omitted target selected production in the new isolated test project and was canceled before alias assignment. Existing production/main/Pages unchanged. See OWNER_SETUP/current evidence for resource IDs,13migrations and blocked real-network acceptance. Do not infer production permission from READY or readiness:check.
+
+---
+
 # Release closure / test deployment — 2026-10-20
 
 Current authoritative setup: `OWNER_SETUP.md`. No cloud project/deployment/push has been performed. Apply migrations through0011, not only the historical list below; config.toml and guarded synthetic seed.sql are present. After connector authorization the agent obtains accessible parameters and creates isolated free test resources; owner need not pre-create them. No production/main/Pages or paid action is authorized. Cloud success remains unverified.

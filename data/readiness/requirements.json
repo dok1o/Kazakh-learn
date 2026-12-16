@@ -7,7 +7,7 @@
     "Legal Review Required",
     "Unfinished"
   ],
-  "phase": "C — awaiting connector authorization",
+  "phase": "C — staging deployed; real Auth/Realtime acceptance blocked by execution-network access",
   "gatePassed": true,
   "requirements": [
     {
@@ -153,7 +153,7 @@
     {
       "id": "phase-c",
       "status": "Unfinished",
-      "evidence": "Phase C has not started: awaits connector authorization. No test project, remote migration, deployed preview or real multi-context cloud result is claimed.",
+      "evidence": "Staging resources/migrations and Vercel READY deployment exist; CLOUD TECHNICALLY READY remains false pending real networked acceptance. PUBLIC RELEASE APPROVED=false. Existing production/main/Pages untouched.",
       "phase": "C",
       "acceptance": "Scope must be exercised end-to-end; existence of metadata, SQL or UI does not suffice."
     },
@@ -726,7 +726,7 @@
       "parent": "security",
       "phase": "A",
       "status": "Implemented—Cloud Verification Required",
-      "evidence": "26PGlite checks include independent review/self-approval prohibition, class/assignment/Live identity isolation, stale revisions, erasure and synthetic seed. Managed grants/Auth/RLS/private Realtime need real cloud verification.",
+      "evidence": "Hosted inspection discovered explicit default EXECUTE grants bypassing PUBLIC-only revocations on service AI jobs. Migration0012 restricts TIL named RPC ACLs; real hosted readback confirms anon/authenticated cannot claim jobs and authenticated cannot call internal base RPCs.27embedded SQL tests model hosted ACLs. Real JWT/PostgREST multiuser RLS still pending.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
     {
@@ -790,7 +790,7 @@
       "parent": "phase-b",
       "phase": "B",
       "status": "Implemented—Cloud Verification Required",
-      "evidence": "Root and /Kazakh-learn static builds/smokes pass with28resources/zero failures each. Vercel install/build/static out/security-header configuration prepared; no Vercel deployment claimed.",
+      "evidence": "Vercel staging deployment523dd22 READY after correcting static export framework preset to null, npm ci/npm run build/output out. Public Supabase variables are preview-only. Endpoint/browser validation blocked by execution-network restrictions; Pages prefix remains preserved and locally regression-tested.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
     {
@@ -805,16 +805,16 @@
       "id": "phase-c/connectors",
       "parent": "phase-c",
       "phase": "C",
-      "status": "Unfinished",
-      "evidence": "Phase C has not started: awaits connector authorization. No test project, remote migration, deployed preview or real multi-context cloud result is claimed.",
+      "status": "Completed & Locally Verified",
+      "evidence": "Both enabled connectors discovered and used. Supabase organization/projects and Vercel teams/projects read before changes; no existing production resource selected. Connector permissions do not include Auth Admin user creation or Google-provider credential configuration.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
     {
       "id": "phase-c/test-projects",
       "parent": "phase-c",
       "phase": "C",
-      "status": "Unfinished",
-      "evidence": "Phase C has not started: awaits connector authorization. No test project, remote migration, deployed preview or real multi-context cloud result is claimed.",
+      "status": "Completed & Locally Verified",
+      "evidence": "Created isolated til-staging-synthetic Supabase free project and separate Vercel Hobby staging project;13 migrations applied,33public tables RLS-enabled,0users/0buckets. Vercel staging deployment523dd22 READY. No classroom/user data fabricated; Auth Admin seed remains blocked by direct-network restriction.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
     {
@@ -830,7 +830,7 @@
       "parent": "phase-c",
       "phase": "C",
       "status": "Unfinished",
-      "evidence": "Phase C has not started: awaits connector authorization. No test project, remote migration, deployed preview or real multi-context cloud result is claimed.",
+      "evidence": "Unfinished: sandbox direct HTTPS to project Supabase endpoint fails SSL_ERROR_SYSCALL under outbound-host restriction. Connectors expose no Auth Admin/user-session or remote-browser request facility. No actual Auth/PostgREST/private WebSocket/sync multi-device success claimed; no SQL-created auth identities substituted.",
       "acceptance": "Do not close by presence alone; execute the stated journey and preserve evidence. Human/external approval cannot be self-assigned."
     },
     {

@@ -1,3 +1,64 @@
+# Cloud-integration regression and baseline — 2026-10-20
+
+## Release states
+
+- **LOCAL READY**: regression passed after cloud-specific minimal fixes.
+- **CLOUD TECHNICALLY READY**: **not passed**; real Auth/JWT/PostgREST/private WebSocket/multidevice acceptance blocked by sandbox outbound-host restriction.
+- **PUBLIC RELEASE APPROVED**: **no**; production/main/Pages untouched.
+
+Baseline was clean7c5875802652496b447e5a8cfffdcf09e223e3f0. Verified recovery Git bundle `.cache/recovery/baseline-7c58758.bundle`; dependency/lockfile and migration SHA256 inventories saved locally. Session restrictions prohibit creating/switching backup/release branches; only the fixed non-main session branch was pushed. No owner changes overwritten. No dependency/lockfile/educational content changes made.
+
+### Fresh executed results
+
+- Before code changes:155/155unit/integration,77/77browser,TypeScript,root build/static smoke passed.
+- After fixes: **156/156unit/integration across23files**, including **27embedded PostgreSQL tests**, and **77/77full browser scenarios** (3.5minutes) passed. No scenario removed/skipped to achieve green. Added hosted default-ACL regression.
+- Root and `/Kazakh-learn` builds/static smokes passed;28resources/0failures each; root export restored.375/1440locale/role-boundary axe/keyboard/text-resize scenarios included; existing OCR1280scenario retained. Sizes emulated, not physical devices.
+-3Deno entrypoints checked,2HTTP/CORS tests passed. Curriculum/engine/104case benchmark validation passed;0AI calls. npm audit0vulnerabilities. Local actual static export secret-pattern scan0findings; no remote-artifact scan claimed.
+-10local screenshots (onboarding,Education,Explore Kazakhstan,Teacher Studio,Account at375/1440) in `docs/evidence/screenshots/`. Captures wait for actual loaded heading; first premature loading capture was replaced. They are **local screenshots, not cloud screenshots**.
+
+### Real connector evidence
+
+Created isolated Supabase free `til-staging-synthetic` / mffvrgbwszdyasiumrso and Vercel Hobby project / prj_SnuE4N1OZOChKK7tW1j1gfzNSraX.13existing/additive migrations applied in source order, baseline through0012. Hosted metadata confirms33public tables RLS-enabled,0auth users,0Storage buckets/policies. All provider-reported Auth/DB/REST/Storage services healthy. Realtime health reports healthy but db_connected=false/replication_connected=false with no connected clients: **not proof of a working private WebSocket**.
+
+Hosted explicit default client grants exposed service-only AI job functions. Migration0012fix was first tested under equivalent local default ACLs, then applied only to new staging. Hosted ACL readback: anon snapshot=false, authenticated/anon claim-job=false, service claim-job=true, authenticated snapshot=true, authenticated base-room=false. Rollback-only hosted SQL probe verifies insufficient-privilege for client claim-job and Authentication required for snapshot without identity. This is real hosted database evidence, **not authenticated multi-user RLS acceptance**.
+
+Migration name → provider version (provider clock metadata):
+
+```
+legacy_baseline       20261216184054
+til2                  20261216184148
+room_realtime         20261216184206
+assignments           20261216184242
+curriculum_engine     20261216184315
+live_draft_bounds     20261216184339
+editorial_workflow    20261216184423
+class_management      20261216184443
+live_roster           20261216184455
+account_erasure       20261216184502
+generated_review_roles 20261216184512
+snapshot_sync         20261216184523
+explicit_rpc_grants   20261216184724
+```
+
+Remote SQL submitted with comments/formatting compacted, preserving source statements; connector assigns versions rather than accepting historical filename IDs. Reconcile history before future CLI use; do not replay blindly. Baseline was a new empty project; no existing application data needed backup and none was destroyed.
+
+Vercel staging deployment **READY/STAGED** at commit523dd22f5463e7065fd818c02d36c1910383405b:
+https://til-staging-synthetic-cvptvzbpr-path2-uni1.vercel.app
+
+First omitted-target deployment selected production in the NEW test project and was immediately canceled before aliases assigned. Explicit staging correctly maps to preview environment. First staging build failed NEXT_NO_ROUTES_MANIFEST; fixed `vercel.json` framework:null so Next static export is served as static out, without changing Next architecture. Subsequent deployment READY; existing products/domains untouched. Build logs confirm source SHA and public configuration presence; no private key supplied to Vercel. Deployment protection remains enabled; no access-control bypass.
+
+Preview public variables: NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY. Edge manager: ALLOWED_ORIGINS exact staging origin and CURRICULUM_GENERATION_ENABLED=false. Auth exact site/redirect, email confirmation and refresh rotation configured; Google unconfigured. delete-account/generate-lesson ACTIVE with verify_jwt=true (local source with shared code bundled/inlined for single-body connector). curriculum-lesson not yet deployed; no model credentials/requests/results invented.
+
+### Exact remaining queue / objective blocker
+
+Sandbox direct HTTPS request to staging Supabase fails SSL_ERROR_SYSCALL; outbound access is limited to allowed source/package hosts. Supabase/Vercel connectors have no remote browser or Auth Admin/session-request operation. Do not bypass the network restriction using proxies, remote test bridges or SQL-created auth.users. Required next capability is authorized network-enabled execution reaching the staging Supabase HTTPS/WSS and Vercel preview, including legitimate deployment-protection access.
+
+Then: deploy existing curriculum-lesson bundle; create5synthetic users through real Auth Admin; apply guarded seed; verify email registration/confirmation/recovery/session-expiry/account-switch/delete; run independent contexts through Classroom/review/Live/private WebSocket/CAS conflict/offline-retry and all9personas; inspect remote client artifact for secrets; verify safe accepted-artifact rollback. Current connector health/SQL/READY status cannot close these gates. No user/model/minor data sent.
+
+Google-provider credentials/configuration require protected owner provider setup unavailable through this connector. Own Kazakh-model parameters/credential must be in Supabase Secret Manager; expense authorization needed before real104case benchmark. Independent linguistic/methodological/physical-device/legal approval remains unchanged. Existing110registry:46local,28cloud,13external,16human,5legal,2Phase-C unfinished. Current gate checker remains only a local-to-test-cloud eligibility checker, not a production approval mechanism.
+
+---
+
 # Local release closure evidence — 2026-10-20
 
 ## Scope and honesty

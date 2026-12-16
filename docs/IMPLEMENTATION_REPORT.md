@@ -1,3 +1,25 @@
+# Cloud integration increment — execution record 2026-10-20
+
+**LOCAL READY: yes; CLOUD TECHNICALLY READY: no; PUBLIC RELEASE APPROVED: no.** Provider resource timestamps report December16; those are retained as provider metadata, not substituted for the session date or used to infer future legal/source verification.
+
+Verified baseline HEAD7c5875802652496b447e5a8cfffdcf09e223e3f0, clean worktree;155/155unit and77/77browser tests rerun before code changes. Recovery bundle verified locally. Session branch is fixed: no backup/release branch was created; a Git bundle is the non-destructive recovery substitute. Only arena/dbfc81db-kazakh-learn was pushed; main/Pages and existing Vercel products were not modified.
+
+Created separate free Supabase `til-staging-synthetic` (mffvrgbwszdyasiumrso) and Vercel Hobby project of the same name.13migrations applied in order: legacy baseline through0011 plus reviewed0012explicit_rpc_grants. Managed schema:33public tables with RLS,0auth users,0Storage buckets/policies. Do not report synthetic-user/Classroom/Live acceptance: no users have yet been created via Auth Admin.
+
+Actual cloud ACL inspection exposed a real defect absent from the original harness: Supabase's explicit anon/authenticated default EXECUTE grants survived REVOKE FROM PUBLIC. Fixed by additive0012allowlisting only existing TIL function names, preserving authenticated UI RPCs and service-only AI jobs. New harness models hosted default grants;27SQL tests pass. Hosted readback and rollback-only SQL privilege tests confirm denied service-job/internal-base access and unauthenticated snapshot refusal. This is database evidence, not JWT/PostgREST/browser acceptance.
+
+Vercel initially chose production when target omitted: immediately canceled dpl_DU6GFRZHa6PuHWUSQbrZJTVUZXC1 before alias assignment in the newly created test project. Explicit staging maps to environment preview. First staging build revealed NEXT_NO_ROUTES_MANIFEST from nextjs preset + out; corrected tracked vercel.json framework:null (Next itself/static export unchanged). Deployment dpl_AWudVpQZMPd5vELUd4S4xowX4KsQ of523dd22f5463e7065fd818c02d36c1910383405b is READY/STAGED:
+
+https://til-staging-synthetic-cvptvzbpr-path2-uni1.vercel.app
+
+This is an actual deployed staging URL, **not a fully browser-verified working cloud product**. Vercel account deployment protection may require owner sign-in; no bypass/access policy was weakened. Preview-only public Supabase URL/publishable-key variables configured. Auth exact redirect/site URL, confirmation-on email and rotation configured. delete-account and generate-lesson Edge functions deployed with JWT verification; CORS exact staging origin and CURRICULUM_GENERATION_ENABLED=false set. Own-model parameters absent;0model calls. curriculum-lesson is not deployed yet (multi-file source bundle remains prepared locally), and no curriculum AI success is claimed.
+
+Objective blocker: sandbox direct HTTPS to mffvrgbwszdyasiumrso.supabase.co fails SSL_ERROR_SYSCALL under outbound-host restrictions. Neither connector exposes browser sessions/Auth Admin requests. No proxy, fake Auth, SQL-created auth identities, polling-as-WebSocket or production test fallback used. Real email delivery/recovery/OAuth, multicontext RLS/Classroom/review/Live/CAS/account deletion, deployed bundle scan and browser screenshots remain pending network-capable execution. Google credentials/provider setup and own-model Secret Manager configuration/spend agreement also remain external.
+
+Screenshots in docs/evidence/screenshots are explicitly local baseline375/1440px, not Vercel/cloud evidence. Existing110registry retained:46local/28cloud/13external/16human/5legal/2unfinished (PhaseC acceptance). No linguistic/methodological approval changed. Further integration acceptance requires network access to the staging Supabase/Realtime and Vercel hosts; do not request production approval yet.
+
+---
+
 # Final local release disposition — 2026-10-20
 
 Supersedes historical progress snapshots below. Local test-cloud gate is open, not production approval. Same110registry IDs:44Completed & Locally Verified,28Implemented—Cloud Verification Required,13External Dependency Required,16Human Review Required,5Legal Review Required,4Unfinished (Phase C authorization/deployment only). No unfinished local row; `npm run readiness:check` succeeds.

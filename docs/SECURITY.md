@@ -1,3 +1,9 @@
+# Hosted ACL correction — integration increment
+
+Migration202610200012_explicit_rpc_grants.sql closes hosted Supabase default-ACL exposure discovered on the isolated empty test project. PUBLIC revocation alone did not revoke explicit anon/authenticated grants. All existing TIL function signatures are narrowed to explicit intended roles; service job claim/enqueue/finish and internal base RPCs are not client-callable.27embedded SQL tests now model hosted default grants; hosted ACL readback/rollback-only denial probes pass. No destructive changes or RLS weakening. Real multiuser JWT/PostgREST and private WebSocket acceptance remains blocked by execution-network access. See current evidence report; production was not touched.
+
+---
+
 # Current release closure — 2026-10-20
 
 This section supersedes historical statements below. Personal snapshot sync is now explicitly opt-in per sign-in session, serialized and revision/CAS-protected (`202610200011_snapshot_sync.sql`). Conflict stops writes; account changes invalidate pending responses and disable consent. Manual restore disables sync. Browser storage read failures preserve original data; write failures show a localized recovery warning. Classroom work/grades are separate from untrusted personal snapshots. No managed-cloud or multi-device success is claimed.

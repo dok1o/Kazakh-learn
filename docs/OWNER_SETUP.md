@@ -1,3 +1,21 @@
+# Existing synthetic cloud — current handoff
+
+Staging is now created, not hypothetical: Supabase `til-staging-synthetic` / mffvrgbwszdyasiumrso (free); Vercel `til-staging-synthetic` / prj_SnuE4N1OZOChKK7tW1j1gfzNSraX (Hobby). No real user data. Existing production projects/main/Pages unchanged.
+
+Deployment commit523dd22f5463e7065fd818c02d36c1910383405b, staging target (preview environment), READY: https://til-staging-synthetic-cvptvzbpr-path2-uni1.vercel.app . Treat as **unaccepted**, not CLOUD TECHNICALLY READY. Session branch arena/dbfc81db-kazakh-learn is the only pushed branch. Baseline recovery is verified local Git bundle; do not reset/force-push.
+
+Migrations applied:202610190000 and202610200001–0012. Connector records generated20261216versions rather than source filenames; ordered names are preserved. Do not replay them blindly with CLI before reconciling migration metadata.0012is essential: default hosted ACLs explicitly granted client roles service-only AI jobs until it was applied. No down/reset/destructive cleanup is authorized.
+
+Configured **preview only**: NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY. Server manager: ALLOWED_ORIGINS exact deployment origin, CURRICULUM_GENERATION_ENABLED=false. Supabase supplies its server credentials. No own-model secrets copied or invented. Auth site/redirect exact deployment URL; email confirmation enabled, refresh rotation enabled; Google disabled/unconfigured. Edge delete-account/generate-lesson ACTIVE with verify_jwt=true; curriculum-lesson deployment pending. No real API/AI success claimed.
+
+Needed capability: a network-enabled browser/test runner reaching staging *.supabase.co (HTTPS and WSS) and the exact *.vercel.app preview, plus access through Vercel's deployment protection. Current sandbox cannot reach Supabase directly; connector has SQL/config but no Auth Admin/user-session/browser operations. Do not put real users into auth.users with SQL as a substitute. Once network access is available, create five synthetic Auth Admin identities and apply the guarded seed below, then execute the full real multicontext queue. Google Cloud OAuth credentials must be supplied/configured in the provider's protected console; connector cannot configure that provider. Own-model endpoint/model/protocol and API credential belong only in Supabase Secret Manager; approve benchmark costs before requests.
+
+Safe recovery verified so far: baseline bundle integrity; hosted security tests within rollback-only transaction; canceled unintended first test deployment before alias assignment. Actual data-restore and accepted-artifact rollback cannot be claimed: new database has0users and no prior accepted Vercel artifact. Leave failed/canceled deployment records for diagnosis. Keep0012security fix; frontend rollback must never undo RPC restrictions. Do not delete/reset test resources. If stopping tests, leave the isolated projects inactive in use and generation disabled; pausing/deleting requires separate deliberate action.
+
+The historical setup below is superseded where it says resources have not been created, only12migrations exist or no branch push occurred. It remains the reproduction/seed/privacy reference, not a directive to recreate resources.
+
+---
+
 # TIL — тестовое облако и границы допуска
 
 ## Текущий допуск — 20.10.2026
