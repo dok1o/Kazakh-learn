@@ -1,3 +1,5 @@
+> Current population supersedes the historical small-graph counts below: **106 shared foundation units,1106 school exercises,23 passage lessons**. Twelve original Explore cultural modules now reuse the shared vocabulary/assessment/session/SRS engine with36new vocabulary records; they remain editorial modules, not100full lessons or verified book routes. School catalogue/programme coverage is still incomplete; zero complete verified TOCs/publication manifests. See `IMPLEMENTATION_REPORT.md` and the working readiness registry. Cultural lessons resolve through `lessonById` but are intentionally not appended to the mandatory sequential `LESSONS` path. Personal writing is ungraded; audio-free reading never creates listening credit.
+
 # TIL Adaptive Curriculum Engine
 
 Технический срез: **20.10.2026**. Реализованный гибридный движок, а не заявление о полном школьном контенте или о проведённых экспериментах.

@@ -1,0 +1,37 @@
+
+> til-learn-Kazakh@1.0.0 test
+> vitest run
+
+
+ RUN  v5.1.2 /home/user/Kazakh-learn
+
+ ✓ src/modules/teacher/database.test.ts (18 tests) 2901ms
+ ✓ src/modules/curriculum-engine/database.test.ts (8 tests) 2451ms
+ ✓ src/modules/curriculum-engine/population.test.ts (4 tests) 381ms
+   ✓ educational population integrity (4)
+     ✓ property: every explicit noun has eight distinct keyed tasks and no accidental wrong alternatives 304ms
+ ✓ src/modules/curriculum-engine/lesson-factory.test.ts (6 tests) 302ms
+ ✓ src/modules/assessment/integration.test.tsx (4 tests) 244ms
+ ✓ src/lib/public-config.test.ts (5 tests) 173ms
+ ✓ src/modules/curriculum-engine/engine.test.ts (23 tests) 81ms
+ ✓ src/modules/education/school-lessons.test.ts (4 tests) 83ms
+ ✓ src/modules/curriculum-engine/private-ocr.test.ts (6 tests) 68ms
+ ✓ src/modules/ai/provider.test.ts (16 tests) 48ms
+ ✓ src/lib/translation-completeness.test.ts (1 test) 23ms
+ ✓ src/modules/education/culture.test.ts (3 tests) 13ms
+ ✓ src/modules/teacher/review-workflow.test.ts (1 test) 12ms
+ ✓ src/modules/education/trajectory.test.ts (9 tests) 14ms
+ ✓ src/modules/assessment/events.test.ts (7 tests) 11ms
+ ✓ src/modules/teacher/model.test.ts (4 tests) 12ms
+ ✓ src/modules/practice/session.test.ts (4 tests) 6ms
+ ✓ src/lib/core.test.ts (6 tests) 6ms
+ ✓ src/modules/education/curriculum.test.ts (1 test) 4ms
+
+ Test Files  19 passed (19)
+      Tests  130 passed (130)
+   Start at  09:09:26
+   Duration  11.88s (tests 72%, import 16%, environment 8%, transform 4%, worker 1%)
+
+    Isolate  19 workers spawned · ~152ms startup each (spawn + environment, per file)
+             at least ~2.73s faster with isolate: false — reuses workers across files instead of one per file
+

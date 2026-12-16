@@ -1,3 +1,25 @@
+# Final-completion request — current local Phase A status
+
+**Not production-ready. Phase A remains open; no Phase B independent acceptance or Phase C cloud work has been claimed.** The earlier reports below are historical snapshots, not cumulative proof of completion.
+
+New executable work in this increment:
+
+- Replaced four ephemeral Culture miniatures with **12 standalone original cultural modules**: first encounter, Almaty, Astana, hospitality, dastarkhan, Green Bazaar, Nauryz, Turkestan, Jetisu, nature, music and modern city. Each has distinct kk/ru/en story, language explanation, three contextual words, dialogue, comprehension and mixed practice, open writing/speaking prompts. This is **not** a claim of 12 additional substantial school lessons.
+- Registered **36 cultural vocabulary entries** and shared lesson-player sessions. No forced sequential prerequisites, no points/lives, no fabricated audio/listening. Actual first-attempt errors enter the shared history; reading exposures do not count as correct answers. Cultural lessons do not silently append to the core sequential syllabus.
+- Per-module writing/selected module persist across reload, manual dictionary save/remove uses the global notebook, translation/transliteration preferences are reused. Personal writing exports locally; no automatic cloud upload. All original language/cultural material remains **pending independent review**. Export: `npm run review:culture` → `docs/review/CULTURE_KK.md`.
+- Local OCR now supports cancellation, terminates active recognition, releases image resources and refuses to replace corrected text after abort/failure. Added actual three-page **text PDF** browser check (select pages2–3), out-of-range/corrupt-file preservation, plus unit tests for unsupported/oversized/range/blank/cancel cleanup. Prior actual image/raster-PDF checks retained.
+- Fixed blank preferred Supabase key masking legacy anon key. Shared public-config inspection rejects malformed/non-origin/insecure remote URLs and known privileged public keys. Safe doctor runs **before build/dev**; diagnostics never print configuration values. This shape check is not JWT signature validation or proof that every possible secret is absent.
+- Added a **working requirements registry** and conservative `readiness:check` (expected exit2). It explicitly distinguishes unfinished software/research from external/human verification. The registry is not yet declared exhaustive, and the final14-condition contractual gate has not passed.
+- Added `docs/OWNER_SETUP.md` and clarified `.env.example`: public build keys vs server secrets vs OAuth console settings vs unavailable TTS/ASR. No unimplemented service variable is advertised.
+
+Local evidence: **130/130 unit/integration checks,19 files; root and `/Kazakh-learn` static builds passed; production dependency audit0vulnerabilities.** The full browser regression passed **71/71**; after the final Kazakh-definition fix all12culture checks passed again. Precise revision scope and retained console results are in `docs/evidence/LOCAL_READINESS_TESTS.md`. These are this agent's local checks, not independent Phase B QA or physical-device evidence.
+
+Coverage remains **23 original long passage lessons +106 compact foundation units**, **1106 school exercises**, **91 catalogue records /16 individually observed /75 remaining**, **0 complete verified TOCs /0 full-year verified book routes**. Culture modules and exposure screens are not used to inflate these school counts. The ministry index was accessible through `fetch_page`; remaining75searches are unfinished research, not a proven network impossibility. No new catalogue records were marked individually researched by that access check.
+
+Open work is explicitly queued in `data/readiness/requirements.json` and `docs/OWNER_SETUP.md`: at least77additional substantial school lessons, complete edition/programme mapping, full teacher/class/assignment/review/publish and Live journeys, whole-platform localization, native audio/TTS-ASR, own-model scenarios, independent8persona audit/security/privacy/realSupabase acceptance and eventual test-only cloud showcase. No push/merge/production deploy or paid/model API requests in this increment.
+
+---
+
 # TIL 2.0 — отчёт о реализации
 
 ## Автономное наполнение — актуальное состояние текущей ветки

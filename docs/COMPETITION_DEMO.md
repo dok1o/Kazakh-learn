@@ -1,3 +1,5 @@
+> **Current showcase constraint:** not a connected production demonstration. Twelve original cultural modules can be opened from the landing culture CTA; choose any, read the original story, save a word, write and download a personal response, then launch mixed practice. No AI response/audio performance/verified methodical approval should be narrated unless actually connected and demonstrated. SchoolOCR25 requires a confirmed title, not guessed numbering. Teacher QR/privateWS remains an unaccepted journey; do not replace it with a scripted success. PhaseA/Bgate remains closed. The scripts below are not evidence of a completed3/5/10minute connected show.
+
 # Конкурсный показ — без подмены результата
 
 Показ в этой ветке локальный. Реальный подключённый showcase с seeded аккаунтами и измеренной аналитикой ещё не принят. Не изображать прохождение ученика, AI или активных участников видеозаготовкой/счётчиком. Все примеры учеников — синтетические.

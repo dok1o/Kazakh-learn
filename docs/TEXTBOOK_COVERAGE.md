@@ -1,3 +1,5 @@
+> Final-completion Phase A increment: catalogue totals are **unchanged** (91records,16individuallyobserved,75stillrequiringresearch). A repeated successful fetch of the historical ministry index is only an access check, not75individual searches/current-admission verification. Twelve new original cultural modules are not edition-specific textbook coverage or additional full-year book routes. The working readiness registry continues to mark catalogue/programme population unfinished.
+
 # Образовательное покрытие TIL — фактический срез
 
 ## Что наполнено и запускается

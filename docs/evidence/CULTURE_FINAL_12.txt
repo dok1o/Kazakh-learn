@@ -1,0 +1,21 @@
+
+> til-learn-Kazakh@1.0.0 test:e2e:sandbox
+> node scripts/e2e-sandbox.mjs tests/e2e/culture.spec.ts
+
+
+Running 12 tests using 1 worker
+
+  ✓   1 tests/e2e/culture.spec.ts:4:3 › twelve independent cultural journeys and private notes at 320px (4.7s)
+  ✓   2 tests/e2e/culture.spec.ts:4:3 › twelve independent cultural journeys and private notes at 375px (3.2s)
+  ✓   3 tests/e2e/culture.spec.ts:4:3 › twelve independent cultural journeys and private notes at 390px (3.6s)
+  ✓   4 tests/e2e/culture.spec.ts:4:3 › twelve independent cultural journeys and private notes at 430px (3.4s)
+  ✓   5 tests/e2e/culture.spec.ts:4:3 › twelve independent cultural journeys and private notes at 768px (3.0s)
+  ✓   6 tests/e2e/culture.spec.ts:4:3 › twelve independent cultural journeys and private notes at 1024px (3.0s)
+  ✓   7 tests/e2e/culture.spec.ts:4:3 › twelve independent cultural journeys and private notes at 1440px (3.6s)
+  ✓   8 tests/e2e/culture.spec.ts:71:1 › culture reading feeds actual mistakes into personal practice without listening credit (3.6s)
+  ✓   9 tests/e2e/culture.spec.ts:131:3 › culture interface and writing export in kk (2.1s)
+  ✓  10 tests/e2e/culture.spec.ts:131:3 › culture interface and writing export in ru (1.8s)
+  ✓  11 tests/e2e/culture.spec.ts:131:3 › culture interface and writing export in en (1.9s)
+  ✓  12 tests/e2e/culture.spec.ts:192:1 › culture module automated accessibility (1.5s)
+
+  12 passed (36.7s)

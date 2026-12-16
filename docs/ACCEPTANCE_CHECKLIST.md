@@ -1,3 +1,19 @@
+## Current request: predeploy gate remains CLOSED
+
+- [x]130unit/integration checks across19files;71/71full browser regression plus12/12post-fix culture checks; updated root andPages static builds.
+- [x]12independent culture modules at320/375/390/430/768/1024/1440; persistent writing/dictionary and actual-error/reload checks.
+- [x]Culture kk/ru/en interface and real local writing download; automated axe check scoped to main content.
+- [x]Actual multipage textPDF extraction/range/damaged-file preservation; cancellation/blank/size cleanup unit checks; existing PNG/rasterPDF checks retained.
+- [x]Public-config shape/key safety checker and prebuild guard; no diagnostic values printed.
+- [ ]Exhaustively reconcile every historical subrequirement; working registry is not final acceptance.
+- [ ]Complete substantive school content, full official programmes/edition research and remaining software described in OWNER_SETUP.
+- [ ]Independent PhaseB8persona QA and explicit14condition gate.
+- [ ]All required real cloud/privateRealtime/Auth/Google/storage/migrations evidence. No remote work before localgate.
+
+New local evidence is scoped in `evidence/LOCAL_READINESS_TESTS.md`; old checklist items below retain their original limited meaning. Completed local tests do not turn the product status into Completed.
+
+---
+
 # Приёмка продолжения TIL 2.0
 
 Дата 20.10.2026. **Не полная приёмка 22 разделов задания.** [x] означает только конкретную выполненную проверку, не весь продукт.

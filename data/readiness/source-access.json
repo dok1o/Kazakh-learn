@@ -1,0 +1,8 @@
+{
+  "tool": "fetch_page",
+  "url": "https://www.gov.kz/org/edu/press/article/details/98056?directionId=3599&lang=kk",
+  "result": "success",
+  "scope": "Read chunk0 of9; historical index declares publication/update6October2022. Access check only, not current admission proof or75new individual searches.",
+  "newIndividuallyObservedCatalogueRecords": 0,
+  "shellAllowlistDoesNotProveFetchToolUnavailable": true
+}
